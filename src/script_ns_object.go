@@ -211,9 +211,6 @@ func (typ nsObjType) Create(p ns4.Positioner) ns4.Obj {
 		return nil
 	}
 	obj := typ.s.Objs.NewObject(typ.t)
-	if obj == nil {
-		return nil
-	}
 	typ.s.CreateObjectAt(obj, nil, p.Pos())
 	return typ.s.noxScriptP().toObj(obj)
 }

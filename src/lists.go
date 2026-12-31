@@ -28,12 +28,6 @@ func (l *listHead[T, P]) Append(p P) {
 
 	// FIXME: in some cases 'it' is null, which suggests that some lists are not initialized properly
 	//        auto-initializing them however leads to more serious issues like double-free
-	if false {
-		if it == nil && l.next == nil && l.head == nil {
-			l.Clear()
-			it = l.prev
-		}
-	}
 
 	cur.next = &l.listItem
 	cur.prev = it

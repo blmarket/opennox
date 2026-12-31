@@ -24,14 +24,17 @@ import (
 )
 
 var (
-	fPath = flag.String("path", ".", "path to scan")
+	fPath         = flag.String("path", ".", "path to scan")
+	osExit        = os.Exit
+	formatNode    = format.Node
+	printerFprint = printer.Fprint
 )
 
 func main() {
 	flag.Parse()
 	if err := run(*fPath); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		osExit(1)
 	}
 }
 
@@ -138,9 +141,6 @@ func findExterns(data []byte) (out []SrcDecl) {
 		name := line[i+1:]
 		if bytes.ContainsAny(name, "();,") {
 			continue // TODO: support function vars
-		}
-		if i = bytes.IndexByte(name, '['); i > 0 {
-			name = bytes.TrimSpace(name[:i])
 		}
 		name = bytes.TrimLeft(name, "*")
 		out = append(out, SrcDecl{
@@ -294,11 +294,11 @@ func (r *Refactorer) processFile(path string) error {
 		return nil
 	}
 	var buf bytes.Buffer
-	err = format.Node(&buf, fs, f)
+	err = formatNode(&buf, fs, f)
 	if err != nil {
 		log.Println(err)
 		buf.Reset()
-		err = printer.Fprint(&buf, fs, f)
+		err = printerFprint(&buf, fs, f)
 		if err != nil {
 			return err
 		}

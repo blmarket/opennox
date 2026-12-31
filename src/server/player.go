@@ -452,9 +452,6 @@ func (s *serverPlayers) Nox_xxx_netMarkMinimapObject_417190(pind ntype.PlayerInd
 		}
 	}
 	m, _ := alloc.New(MinimapItem{})
-	if m == nil {
-		return 0
-	}
 	m.Field4 = obj
 	m.Field0 = flags
 	if pl.Field4580 != nil {
@@ -531,7 +528,7 @@ func (s *serverPlayers) Nox_xxx_netMinimapUnmark4All_417430(obj *Object) {
 }
 
 func (s *serverPlayers) Sub_4172C0(pind ntype.PlayerInd) *Object {
-	if pind < 0 && pind >= common.MaxPlayers {
+	if pind < 0 || pind >= common.MaxPlayers {
 		return nil
 	}
 	pl := s.ByIndRaw(pind)

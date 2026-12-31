@@ -160,13 +160,13 @@ func TestUseDropPickupLateBoundAndGCSafety(t *testing.T) {
 	who := cls.NewObject()
 	item := cls.NewObject()
 	item.Use = useFuncPotion
-	who.Drop = dropFuncAudEvent
+	item.Drop = dropFuncAudEvent
 	item.Pickup = pickupFuncAudEvent
 
 	runtime.GC()
 	runtime.GC()
 
-	if item.Use != useFuncPotion || who.Drop != dropFuncAudEvent || item.Pickup != pickupFuncAudEvent {
+	if item.Use != useFuncPotion || item.Drop != dropFuncAudEvent || item.Pickup != pickupFuncAudEvent {
 		t.Fatalf("descriptors changed after GC")
 	}
 	if !item.CallUse(who) || useCalls != 1 {

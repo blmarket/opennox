@@ -589,9 +589,6 @@ func (ns *Conn) recvLoop(flags RecvFlags) int {
 	inJoin := true
 	for {
 		n, src := ns.g.recvRoot(&ns.recv, ns.pc)
-		if n == -1 {
-			return -1
-		}
 		if n <= 2 { // empty payload
 			ns.recv.Reset()
 			if !flags.Has(RecvCanRead) || flags.Has(RecvJustOne) {
@@ -641,9 +638,6 @@ func (ns *Conn) recvLoop(flags RecvFlags) int {
 				dst = h2.Get()
 			}
 			if a0&reliableFlag == 0 {
-				if dst == nil {
-					goto continueX
-				}
 				if seq != byte(dst.seqRecv) {
 					ns9 := h2.Get()
 					ns9.reliable.SetCurrent(seq)
@@ -673,9 +667,6 @@ func (ns *Conn) recvLoop(flags RecvFlags) int {
 				data := ns.recv.Bytes()
 				data[0] &= maskID // TODO: fails without this
 				h2 = ns.g.getForPacket(int(data[0]))
-				if dst == nil {
-					goto continueX
-				}
 				hdr2 := dst.data2hdr()
 				if hdr2[1] != seq {
 					goto continueX

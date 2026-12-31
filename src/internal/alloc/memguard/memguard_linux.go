@@ -4,6 +4,8 @@ package memguard
 
 import "syscall"
 
+var munmapFunc = syscall.Munmap
+
 func newPage(size int) ([]byte, func()) {
 	page := PageSize()
 	num := size / page
@@ -15,7 +17,7 @@ func newPage(size int) ([]byte, func()) {
 		panic(err)
 	}
 	return b[:size], func() {
-		if err := syscall.Munmap(b); err != nil {
+		if err := munmapFunc(b); err != nil {
 			panic(err)
 		}
 	}

@@ -139,9 +139,6 @@ func (p *Pinger) read() {
 			continue
 		}
 		g := convGameInfo(addr, m, buf)
-		if g == nil {
-			continue
-		}
 		select {
 		case <-p.stop:
 			return
@@ -183,13 +180,10 @@ func encodeGameDiscovery(token uint32) []byte {
 	data := make([]byte, 2, 12)
 	data[0] = 0
 	data[1] = 0
-	data, err := netmsg.Append(data, &discover.MsgDiscover{
+	data, _ = netmsg.Append(data, &discover.MsgDiscover{
 		Token: token,
 		// TODO: set the rest of the fields?
 	})
-	if err != nil {
-		panic(err)
-	}
 	return data
 }
 

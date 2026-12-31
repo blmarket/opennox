@@ -47,9 +47,6 @@ func (c *Client) clientFXDeathRay(p1, p2 image.Point) {
 	dx := p2.X - p1.X
 	dy := p2.Y - p1.Y
 	dist := int(math.Sqrt(float64(dx*dx+dy*dy))) + 1
-	if dist < 0 {
-		return
-	}
 	if spellDRayVioletSpark == 0 {
 		spellDRayVioletSpark = c.Things.IndByID("VioletSpark")
 	}

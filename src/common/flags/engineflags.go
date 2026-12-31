@@ -3,7 +3,6 @@ package noxflags
 import (
 	"encoding/json"
 	"fmt"
-	"math/bits"
 	"strconv"
 	"strings"
 )
@@ -192,9 +191,6 @@ func (f EngineFlag) GoString() string {
 	case EnginePause:
 		return pkg + ".EnginePause"
 	}
-	if bits.OnesCount(uint(f)) == 1 {
-		return fmt.Sprintf(pkg+".EngineFlag(0x%x)", uint(f))
-	}
 	return strings.Join(f.SplitGoString(), " | ")
 }
 
@@ -264,9 +260,6 @@ func (f EngineFlag) String() string {
 		return "Sleep"
 	case EnginePause:
 		return "Pause"
-	}
-	if bits.OnesCount(uint(f)) == 1 {
-		return fmt.Sprintf("EngineFlag(0x%x)", uint(f))
 	}
 	return strings.Join(f.SplitString(), " | ")
 }

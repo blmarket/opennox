@@ -3,6 +3,7 @@ package opennox
 import (
 	"context"
 	"fmt"
+	"image"
 	"image/png"
 	"io"
 	"os"
@@ -26,13 +27,21 @@ func cmdScreenshot(ctx context.Context, c *console.Console, tokens []string) boo
 	return true
 }
 
-var screenshotSeq uint32
+var (
+	screenshotSeq     uint32
+	screenshotCapture = func(ctx context.Context) (image.Image, error) {
+		return noxClient.Screenshot(ctx)
+	}
+	screenshotOpenFile = func(name string) (io.WriteCloser, error) {
+		return os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+	}
+)
 
 func makeScreenshot() {
 	// Screenshot will wait for the next clean frame, so must run in a goroutine
 	go func() {
 		log := noxClient.Log
-		img, err := noxClient.Screenshot(context.Background())
+		img, err := screenshotCapture(context.Background())
 		if err != nil {
 			log.Error("cannot take screenshot", "err", err)
 			return
@@ -41,7 +50,7 @@ func makeScreenshot() {
 		var w io.WriteCloser
 		for {
 			i := atomic.AddUint32(&screenshotSeq, 1)
-			f, err := os.OpenFile(fmt.Sprintf("%s%d.png", base, i), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+			f, err := screenshotOpenFile(fmt.Sprintf("%s%d.png", base, i))
 			if os.IsExist(err) {
 				continue
 			} else if err != nil {

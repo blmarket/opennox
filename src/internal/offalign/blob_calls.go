@@ -102,9 +102,6 @@ func parseOffSum(data []byte) (BlobOffSum, bool) {
 		if m.Sum.Zero() {
 			res.Static += m.Static
 			continue
-		} else if m.Sum.StaticOnly() {
-			res.Static += m.Static * m.Sum.Static
-			continue
 		}
 		res.AddMult(m)
 	}
@@ -118,9 +115,6 @@ func parseOffSum(data []byte) (BlobOffSum, bool) {
 }
 
 func parseOffMult(data []byte) (BlobOffMult, bool) {
-	if len(data) == 0 {
-		return BlobOffMult{}, false
-	}
 	sub := splitToken(data, '*')
 	if len(sub) == 0 {
 		return BlobOffMult{}, false

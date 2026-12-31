@@ -264,9 +264,6 @@ func (s *serverObjTypes) ReadObjectType(thg *things.Thing) error {
 		}
 	}
 	if thg.Health != nil {
-		if typ.health != nil {
-			alloc.Free(typ.health)
-		}
 		data, _ := alloc.New(HealthData{})
 		typ.health = data
 		data.Cur = uint16(*thg.Health)
@@ -307,12 +304,8 @@ func (s *serverObjTypes) ReadObjectType(thg *things.Thing) error {
 	if err := typ.parseUse(thg.OnUse); err != nil {
 		return err
 	}
-	if err := typ.parseDamage(thg.OnDamage); err != nil {
-		return err
-	}
-	if err := typ.parseDamageSound(thg.DamageSound); err != nil {
-		return err
-	}
+	typ.parseDamage(thg.OnDamage)
+	typ.parseDamageSound(thg.DamageSound)
 	if err := typ.parseDeath(thg.OnDie); err != nil {
 		return err
 	}
@@ -535,8 +528,6 @@ func (s *serverObjTypes) checkObjSizes() error {
 		} else if shape.Kind == ShapeKindBox {
 			shape.Box.Calc()
 			if sz := shape.Box.RightTop - shape.Box.LeftBottom2; sz >= 85.0 {
-				return fmt.Errorf("object %q is too large: %v >= %v", typ.ID(), sz, maxSize)
-			} else if sz = shape.Box.RightTop2 - shape.Box.LeftBottom; sz >= 85.0 {
 				return fmt.Errorf("object %q is too large: %v >= %v", typ.ID(), sz, maxSize)
 			}
 		}
@@ -929,20 +920,18 @@ func (t *ObjectType) parseUse(d *things.ProcFunc) error {
 	return nil
 }
 
-func (t *ObjectType) parseDamage(d *things.ProcFunc) error {
+func (t *ObjectType) parseDamage(d *things.ProcFunc) {
 	if d == nil {
-		return nil
+		return
 	}
 	t.Damage = damageFuncs[d.Name]
-	return nil
 }
 
-func (t *ObjectType) parseDamageSound(name string) error {
+func (t *ObjectType) parseDamageSound(name string) {
 	if name == "" {
-		return nil
+		return
 	}
 	t.DamageSound = damageSoundFuncs[name]
-	return nil
 }
 
 func (t *ObjectType) parseDeath(d *things.ProcFunc) error {

@@ -23,6 +23,7 @@ import (
 var (
 	thingsLog        = log.New("things")
 	ThingDrawDefault *DrawFunc
+	parseExtent      = things.ParseExtent
 )
 
 type ThingFieldFunc func(typ *ObjectType, f *binfile.MemFile, str string, buf []byte) error
@@ -57,17 +58,17 @@ func (c *clientObjTypes) IndByID(id string) int {
 	return c.TypeByID(id).Index()
 }
 
-func (c *clientObjTypes) parseThing(f *binfile.MemFile, buf []byte, typ *ObjectType) error {
+func (c *clientObjTypes) parseThing(f *binfile.MemFile, buf []byte, typ *ObjectType) {
 	for {
 		line, err := f.ReadString8()
 		if err == io.EOF {
-			return nil
+			return
 		} else if err != nil {
 			thingsLog.Println(err)
-			return nil
+			return
 		}
 		if len(line) == 0 {
-			return nil
+			return
 		}
 		attr := firstWord(line)
 		fnc := clientThingParseFuncs[attr]
@@ -101,9 +102,7 @@ func (c *clientObjTypes) ReadType(thg *binfile.MemFile, buf []byte) error {
 	typ.DrawFunc = ThingDrawDefault
 	typ.ZSizeMin = 0
 	typ.ZSizeMax = 30.0
-	if err := c.parseThing(thg, buf, typ); err != nil {
-		return fmt.Errorf("cannot parse object type %q: %w", id, err)
-	}
+	c.parseThing(thg, buf, typ)
 	typ.ObjNext = c.first
 	c.first = typ
 	c.byID[strings.ToLower(id)] = typ
@@ -225,7 +224,7 @@ var clientThingParseFuncs = map[string]ThingFieldFunc{
 		return nil
 	},
 	"EXTENT": func(typ *ObjectType, f *binfile.MemFile, str string, buf []byte) error {
-		v, err := things.ParseExtent(str)
+		v, err := parseExtent(str)
 		if err != nil {
 			return fmt.Errorf("cannot parse %q: %w", str, err)
 		}

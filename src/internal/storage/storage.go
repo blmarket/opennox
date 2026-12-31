@@ -97,6 +97,8 @@ func (t *fileStorage) keyPath(key string) string {
 	return filepath.Join(t.dir, escapeKey(key)+".json")
 }
 
+var onFileStorageMiss func()
+
 func (t *fileStorage) Get(key string) ([]byte, error) {
 	t.mu.RLock()
 	val, ok := t.cache[key]
@@ -106,6 +108,9 @@ func (t *fileStorage) Get(key string) ([]byte, error) {
 			return nil, nil
 		}
 		return append([]byte{}, val...), nil
+	}
+	if onFileStorageMiss != nil {
+		onFileStorageMiss()
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()

@@ -45,17 +45,10 @@ func (m *MapIO) MergePendingTiles(dx, dy int32) int {
 	transPtr := m.h.TransparentFloorIdxPtr()
 	if *transPtr == -1 {
 		defCnt := m.h.TileDefCount()
-		if defCnt > 0 {
-			found := 0
-			for i := 0; i < defCnt; i++ {
-				if m.h.TileDefName(i) == "TransparentFloor" {
-					*transPtr = int32(i)
-					found = i
-					break
-				}
-			}
-			if found == -1 {
-				return 0
+		for i := 0; i < defCnt; i++ {
+			if m.h.TileDefName(i) == "TransparentFloor" {
+				*transPtr = int32(i)
+				break
 			}
 		}
 	}

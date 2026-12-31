@@ -51,12 +51,14 @@ func defaultLogDir() string {
 	return filepath.Join(logDir, "logs")
 }
 
+var logIsDedicatedServer = isDedicatedServer
+
 func writeLogsToDir(dir string) error {
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err
 	}
 	name := "opennox.log"
-	if isDedicatedServer {
+	if logIsDedicatedServer {
 		name = "opennox-server.log"
 	}
 	f, err := os.Create(filepath.Join(dir, name))

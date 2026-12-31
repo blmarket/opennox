@@ -137,7 +137,11 @@ func (s *Server) CallOnMapEvent(typ script.EventType) {
 }
 
 func (obj *Object) getHandlers() *objectHandlers {
-	return &obj.GetExt().objectHandlers
+	ext := obj.GetExt()
+	if ext == nil {
+		return nil
+	}
+	return &ext.objectHandlers
 }
 
 func (obj *Object) getOrNewHandlers() *objectHandlers {

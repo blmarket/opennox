@@ -123,6 +123,9 @@ func (g *GUI) NewWindowRaw(parent *Window, status StatusFlags, px, py, w, h int,
 		g.alloc = alloc.NewClassT("Window", Window{}, 576)
 	}
 	win := g.alloc.NewObject()
+	if win == nil {
+		return nil
+	}
 	setExt(win, &windowExt{GUI: g})
 	if parent != nil {
 		win.setParent(parent)

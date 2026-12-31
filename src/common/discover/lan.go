@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"math/rand"
 	"net"
+	"net/netip"
 	"time"
 
 	"github.com/opennox/libs/common"
@@ -13,6 +14,16 @@ import (
 const (
 	lanTimeout = 400 * time.Millisecond
 )
+
+type lanConn interface {
+	Close() error
+	WriteTo(b []byte, addr net.Addr) (int, error)
+	ReadFromUDPAddrPort(b []byte) (int, netip.AddrPort, error)
+}
+
+var lanListen = func() (lanConn, error) {
+	return listenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
+}
 
 func init() {
 	rnd := rand.New(rand.NewSource(time.Now().UnixNano()))
@@ -26,7 +37,7 @@ func init() {
 			}
 		}
 		// we don't care about our own port here, because we don't need to port-forward for LAN
-		l, err := net.ListenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
+		l, err := lanListen()
 		if err != nil {
 			return err
 		}

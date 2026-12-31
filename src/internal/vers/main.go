@@ -12,13 +12,14 @@ import (
 var (
 	fNoNewLine = flag.Bool("n", false, "do not add newline")
 	fOut       = flag.String("o", "", "output file")
+	osExit     = os.Exit
 )
 
 func main() {
 	flag.Parse()
 	if err := run(flag.Args()); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		osExit(1)
 	}
 }
 

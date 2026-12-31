@@ -33,11 +33,7 @@ func (ns *Conn) SendReliable(buf []byte) (seq int, err error) {
 	if len(buf) == 0 {
 		return -2, errors.New("empty buffer")
 	}
-	seq, err = ns.reliable.Send(ns.data2hdr()[0], buf)
-	if err != nil || seq < 0 {
-		return -1, err
-	}
-	return seq, nil
+	return ns.reliable.Send(ns.data2hdr()[0], buf)
 }
 
 func (ns *Conn) SendReliableMsg(msg netmsg.Message) (int, error) {

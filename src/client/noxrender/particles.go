@@ -86,6 +86,10 @@ func genParticle(opt particleOpt) *Image {
 	data = data[4:]
 	data = data[1:] // skip
 
+	if rr == 0 {
+		return NewRawImage(8, pdata)
+	}
+
 	c1R := uint32((blur*opt.color.R)&0xffff) >> 8
 	c1G := uint32((blur*opt.color.G)&0xffff) >> 8
 	c1B := uint32((blur*opt.color.B)&0xffff) >> 8
@@ -98,9 +102,6 @@ func genParticle(opt particleOpt) *Image {
 	c3B := c1B << 16
 	c4B := c3B
 	c2B := int((((uint32(intens*opt.color.B)>>8)&0xFF)-c1B)<<16) / rr
-	if rr == 0 {
-		return NewRawImage(8, pdata)
-	}
 
 	for i := 0; i < 2*rr; i++ {
 		v7 := -rr + i

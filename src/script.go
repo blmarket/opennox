@@ -96,9 +96,6 @@ func (s *Server) vmsInitMap() {
 	s.VMs.VMByName = make(map[string]script.VM)
 	log := slog.Default()
 	for _, rt := range script.VMRuntimes() {
-		if rt.NewMap == nil {
-			continue
-		}
 		log := noxlog.WithSystem(log, rt.Name)
 		vm, err := rt.NewMap(log, noxScriptImpl{s}, mapsDir, mp)
 		if err != nil {

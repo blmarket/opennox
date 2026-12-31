@@ -201,9 +201,6 @@ func nox_game_showMainMenu4A1C00() bool {
 	topMenu := menuWin.ChildByID(110)
 	topMenu.SetFunc94(nox_xxx_windowMainMenuProc_4A1DC0)
 	winMainMenuAnimTop = nox_gui_makeAnimation(topMenu, 0, 0, 0, -270, 0, 20, 0, -40)
-	if winMainMenuAnimTop == nil {
-		return false
-	}
 	winMainMenuAnimTop.StateID = client.StateMainMenu
 	_ = winMainMenuAnimOutStartFnc
 	winMainMenuAnimTop.Func12Ptr = legacy.Get_winMainMenuAnimOutStartFnc()
@@ -212,9 +209,6 @@ func nox_game_showMainMenu4A1C00() bool {
 	bottomMenu := menuWin.ChildByID(120)
 	bottomMenu.SetFunc94(nox_xxx_windowMainMenuProc_4A1DC0)
 	winMainMenuAnimBottom = nox_gui_makeAnimation(bottomMenu, 0, 270, 0, 510, 0, -20, 0, 40)
-	if winMainMenuAnimBottom == nil {
-		return false
-	}
 	guiSetBackButtonText("OptsBack.wnd:Quit")
 	nox_xxx_unknown_libname_11_4D1650()
 	sub_578CD0()

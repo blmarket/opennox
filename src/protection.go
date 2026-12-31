@@ -7,8 +7,13 @@ import (
 	"github.com/opennox/opennox/v1/legacy"
 )
 
+var (
+	protectCreateInt   = legacy.Nox_xxx_protectionCreateStructForInt_56F280
+	protectCreateFloat = legacy.Nox_xxx_protectionCreateStructForFloat_56F480
+)
+
 func protectInt(v int) uint32 { // nox_xxx_protectionCreateInt_56F400
-	if legacy.Nox_xxx_protectionCreateStructForInt_56F280(legacy.Get_dword_5d4594_2516356(), v) != 0 {
+	if protectCreateInt(legacy.Get_dword_5d4594_2516356(), v) != 0 {
 		cur := uint32(legacy.Get_dword_5d4594_2516356())
 		legacy.Inc_dword_5d4594_2516356()
 		return cur
@@ -17,7 +22,7 @@ func protectInt(v int) uint32 { // nox_xxx_protectionCreateInt_56F400
 }
 
 func protectFloat32(v float32) uint32 { // nox_xxx_protectionCreateFloat_56F440
-	if legacy.Nox_xxx_protectionCreateStructForFloat_56F480(legacy.Get_dword_5d4594_2516356(), v) != 0 {
+	if protectCreateFloat(legacy.Get_dword_5d4594_2516356(), v) != 0 {
 		cur := uint32(legacy.Get_dword_5d4594_2516356())
 		legacy.Inc_dword_5d4594_2516356()
 		return cur

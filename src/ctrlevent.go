@@ -22,7 +22,10 @@ import (
 )
 
 var (
-	allowEmotionsInSolo = true
+	allowEmotionsInSolo  = true
+	ctrlItemAmountDialog = legacy.Get_nox_gui_itemAmount_dialog_1319228
+	ctrlOrderCreature    = legacy.Nox_client_orderCreature
+	ctrlServerOptsLoad   = legacy.Nox_xxx_guiServerOptsLoad_457500
 )
 
 func init() {
@@ -127,9 +130,6 @@ func (c *CtrlEventHandler) nox_xxx_clientControl_42D6B0_orientation(mpos image.P
 
 	// represent as integer
 	ang := int((rad+2*math.Pi)*128.0/math.Pi + 0.5)
-	if ang < 0 {
-		ang += int((uint(255-ang) >> 8) << 8)
-	}
 	if ang >= 256 {
 		ang -= int((uint(ang) >> 8) << 8)
 	}
@@ -348,22 +348,22 @@ func (c *CtrlEventHandler) nox_xxx_clientControl_42D6B0_A(a4 *CtrlEventBinding) 
 			case keybind.EventCreaturesBanish:
 				if inputKeyCheckTimeout(k, fps/4) {
 					inputSetKeyTimeout(k)
-					legacy.Nox_client_orderCreature(0, 0)
+					ctrlOrderCreature(0, 0)
 				}
 			case keybind.EventCreaturesGuard:
 				if inputKeyCheckTimeout(k, fps/4) {
 					inputSetKeyTimeout(k)
-					legacy.Nox_client_orderCreature(0, 3)
+					ctrlOrderCreature(0, 3)
 				}
 			case keybind.EventCreaturesEscort:
 				if inputKeyCheckTimeout(k, fps/4) {
 					inputSetKeyTimeout(k)
-					legacy.Nox_client_orderCreature(0, 4)
+					ctrlOrderCreature(0, 4)
 				}
 			case keybind.EventCreaturesHunt:
 				if inputKeyCheckTimeout(k, fps/4) {
 					inputSetKeyTimeout(k)
-					legacy.Nox_client_orderCreature(0, 5)
+					ctrlOrderCreature(0, 5)
 				}
 			case keybind.EventAcceptItemsBatch:
 				if inputKeyCheckTimeout(k, fps/4) {
@@ -376,7 +376,7 @@ func (c *CtrlEventHandler) nox_xxx_clientControl_42D6B0_A(a4 *CtrlEventBinding) 
 }
 
 func clientAcceptTradeOrDrop() {
-	dialog := legacy.Get_nox_gui_itemAmount_dialog_1319228()
+	dialog := ctrlItemAmountDialog()
 	if dialog == nil {
 		return
 	}
@@ -536,7 +536,7 @@ func (c *CtrlEventHandler) nox_xxx_clientControl_42D6B0_B() {
 			ce.Active = false
 		case player.CCServerOptions:
 			if !(noxflags.HasGame(noxflags.GameFlag4) || !noxflags.HasGame(noxflags.GameOnline)) {
-				legacy.Nox_xxx_guiServerOptsLoad_457500()
+				ctrlServerOptsLoad()
 			}
 			ce.Active = false
 		case player.CCLaugh:

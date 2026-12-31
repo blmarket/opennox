@@ -14,8 +14,10 @@ import (
 	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
+var guiIsDedicatedServer = isDedicatedServer
+
 func nox_new_window_from_file(name string, fnc gui.WindowFunc) *gui.Window {
-	if isDedicatedServer {
+	if guiIsDedicatedServer {
 		panic("server should not load GUI")
 	}
 	win := newWindowFromFile(noxClient.GUI, name, fnc)

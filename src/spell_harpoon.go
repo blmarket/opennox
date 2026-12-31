@@ -74,22 +74,16 @@ func (a *abilityHarpoon) getHarpoonData(u *server.Object) *harpoonData {
 }
 
 func (a *abilityHarpoon) Do(u *server.Object) {
-	nox_xxx_playerSetState_4FA020(u, server.PlayerState32)
-	if u == nil {
-		return
-	}
 	d := a.getHarpoonData(u)
 	if d == nil {
 		return
 	}
+	nox_xxx_playerSetState_4FA020(u, server.PlayerState32)
 	a.createBolt(u)
 	d.frame35 = 0
 }
 
 func (a *abilityHarpoon) createBolt(u *server.Object) {
-	if u == nil {
-		return
-	}
 	d := a.getHarpoonData(u)
 	if d == nil {
 		return
@@ -140,9 +134,6 @@ func (a *abilityHarpoon) UpdatePlayer(u *server.Object) {
 }
 
 func (a *abilityHarpoon) breakForOwner(u *server.Object, emitSound bool) {
-	if u == nil {
-		return
-	}
 	d := a.getHarpoonData(u)
 	if d == nil {
 		return
@@ -219,9 +210,6 @@ func (a *abilityHarpoon) Update(bolt *server.Object) {
 		return
 	}
 	d := a.getHarpoonData(owner)
-	if d == nil {
-		return
-	}
 	if d.target == nil {
 		if obj4 == nil {
 			aim := d.getAim()

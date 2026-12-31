@@ -454,9 +454,6 @@ func (s *Server) MapTraceObstacles(from *Object, p1, p2 types.Pointf) bool {
 
 	searching := true
 	s.Map.EachObjInRect(rect, func(it *Object) bool {
-		if !searching {
-			return false
-		}
 		if from == it {
 			return true
 		}

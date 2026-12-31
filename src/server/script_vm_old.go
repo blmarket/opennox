@@ -499,9 +499,6 @@ func (s *NoxScriptVM) CallFuncInd(fnc int, args []uint32) (uint32, error) {
 		return 0, errors.New("function not found")
 	}
 	sc := &scripts[fnc]
-	if sc == nil {
-		return 0, fmt.Errorf("function %q not found", fnc)
-	}
 	return s.callFuncPtr(sc, args)
 }
 

@@ -309,9 +309,6 @@ func (s *Server) Nox_xxx_damageToMap_534BC0(gx, gy int, dmg int, dtyp object.Dam
 	if wl == nil {
 		return 0
 	}
-	if wl.Flags4.Has(wall.FlagBroken) {
-		return 0
-	}
 	if !wl.Flags4.Has(wall.FlagBreakable) {
 		s.Sub_532FE0(s.Walls.DefByInd(int(wl.Tile1)).Field36, who)
 		return 0

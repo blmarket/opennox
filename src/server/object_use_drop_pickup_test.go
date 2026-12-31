@@ -66,13 +66,14 @@ func TestUseDropPickupDescriptors(t *testing.T) {
 		t.Fatalf("expected nil Use to return false")
 	}
 
-	who.Drop = d1
+	item.Drop = d1
 	pos := types.Ptf(12, 34)
 	if !who.CallDrop(&item, pos) || who.PosVec != pos || item.Field34 != 33 {
 		t.Fatalf("CallDrop failed: pos=%v Field34=%d", who.PosVec, item.Field34)
 	}
-	who.Drop = nil
-	if who.CallDrop(&item, pos) {
+	item.Drop = nil
+	who.Drop = d1 // A holder callback must never substitute for the item callback.
+	if who.CallDrop(&item, pos) || who.CallDrop(nil, pos) {
 		t.Fatalf("expected nil Drop to return false")
 	}
 

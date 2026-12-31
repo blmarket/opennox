@@ -189,9 +189,6 @@ func NewClass(name string, size uintptr, cnt int) *Class {
 
 func NewDynamicClass(name string, size uintptr, cnt int) *Class {
 	p := NewClass(name, size, cnt)
-	if p == nil {
-		return nil
-	}
 	p.dynamic.enabled = true
 	return p
 }

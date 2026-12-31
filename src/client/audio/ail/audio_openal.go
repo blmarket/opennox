@@ -21,8 +21,14 @@ import (
 )
 
 var (
-	audioLog     = log.New("audio")
-	audioDebug   = os.Getenv("NOX_DEBUG_AUDIO") == "true"
+	audioLog            = log.New("audio")
+	audioDebug          = os.Getenv("NOX_DEBUG_AUDIO") == "true"
+	isE2E               = env.IsE2E
+	openalErr           = openal.Err
+	openalOpenDevice    = openal.OpenDevice
+	openalCreateContext = func(dev *openal.Device) *openal.Context {
+		return dev.CreateContext()
+	}
 	audioSamples struct {
 		sync.RWMutex
 		byHandle map[Sample]*audioSample
@@ -197,7 +203,7 @@ type audioTimer struct {
 }
 
 func audioCheckError() bool {
-	if err := openal.Err(); err != nil {
+	if err := openalErr(); err != nil {
 		audioLog.Println(err)
 		return false
 	}
@@ -233,7 +239,7 @@ func (s *audioStream) unqueueBuffers() {
 }
 
 func (dig Driver) AllocateSample() Sample {
-	if env.IsE2E() {
+	if isE2E() {
 		h := handles.New()
 		return Sample(h)
 	}
@@ -303,7 +309,7 @@ func (dig Driver) OpenStream(name string) Stream {
 	if audioDebug {
 		audioLog.Println("AIL_open_stream")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		h := handles.New()
 		return Stream(h)
 	}
@@ -349,7 +355,7 @@ func (h Stream) Close() error {
 	if audioDebug {
 		audioLog.Println("AIL_close_stream")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		handles.AssertValid(uintptr(h))
 		return nil
 	}
@@ -368,7 +374,7 @@ func RegisterTimer(f func(u uint32)) Timer {
 	if audioDebug {
 		audioLog.Println("AIL_register_timer")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		h := handles.New()
 		return Timer(h)
 	}
@@ -395,7 +401,7 @@ func (h Timer) Release() {
 }
 
 func (h Sample) GetSource() *uint32 {
-	if env.IsE2E() {
+	if isE2E() {
 		return nil
 	}
 	s := h.get()
@@ -409,7 +415,7 @@ func (h Sample) End() {
 	if audioDebug {
 		audioLog.Println("AIL_end_sample")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -429,7 +435,7 @@ func (h Sample) Init() {
 	if audioDebug {
 		audioLog.Println("AIL_init_sample")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -465,7 +471,7 @@ func (h Sample) LoadBuffer(num uint32, buf []byte) {
 	if audioDebug {
 		audioLog.Printf("AIL_load_sample_buffer: [%d]", len(buf))
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -484,7 +490,7 @@ func (h Stream) Pause(pause bool) {
 	if audioDebug {
 		audioLog.Println("AIL_pause_stream")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -499,7 +505,7 @@ func (h Sample) RegisterEOBCallback(f func()) {
 	if audioDebug {
 		audioLog.Println("AIL_register_EOB_callback")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -513,7 +519,7 @@ func (h Sample) RegisterEOSCallback(f func()) {
 	if audioDebug {
 		audioLog.Println("AIL_register_EOS_callback")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -527,7 +533,7 @@ func (h Sample) BufferReady() int {
 	if audioDebug {
 		audioLog.Println("AIL_sample_buffer_ready")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return -1
 	}
 	s := h.get()
@@ -554,7 +560,7 @@ func (h Sample) UserData() any {
 	if audioDebug {
 		audioLog.Println("AIL_sample_user_data")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return nil
 	}
 	s := h.get()
@@ -589,7 +595,7 @@ func (h Sample) SetADPCMBlockSize(block uint32) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_adpcm_block_size")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -603,7 +609,7 @@ func (h Sample) SetPan(pan int) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_pan")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -619,7 +625,7 @@ func (h Sample) SetPlaybackRate(rate int) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_playback_rate")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -633,7 +639,7 @@ func (h Sample) SetType(format int32, flags uint32) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_type")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -651,7 +657,7 @@ func (h Sample) SetUserData(value any) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_user_data")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -665,7 +671,7 @@ func (h Sample) SetVolume(volume int) {
 	if audioDebug {
 		audioLog.Println("AIL_set_sample_volume")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -679,7 +685,7 @@ func (h Stream) SetPosition(offset int) {
 	if audioDebug {
 		audioLog.Println("AIL_set_stream_position")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -695,7 +701,7 @@ func (h Stream) SetVolume(volume int) {
 	if audioDebug {
 		audioLog.Println("AIL_set_stream_volume", int(volume))
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -709,7 +715,7 @@ func (h Timer) SetFrequency(hertz uint) {
 	if audioDebug {
 		audioLog.Println("AIL_set_timer_frequency")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	t := h.get()
@@ -723,7 +729,7 @@ func (h Stream) Start() {
 	if audioDebug {
 		audioLog.Println("AIL_start_stream")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -737,7 +743,7 @@ func (h Timer) Start() {
 	if audioDebug {
 		audioLog.Println("AIL_start_timer")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	t := h.get()
@@ -761,7 +767,7 @@ func Shutdown() {
 	if audioDebug {
 		audioLog.Println("AIL_shutdown")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	audioTimers.Lock()
@@ -784,7 +790,7 @@ func (h Sample) Stop() {
 	if audioDebug {
 		audioLog.Println("AIL_stop_sample")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	s := h.get()
@@ -798,7 +804,7 @@ func (h Timer) Stop() {
 	if audioDebug {
 		audioLog.Println("AIL_stop_timer")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return
 	}
 	t := h.get()
@@ -814,7 +820,7 @@ func (h Stream) Position() int {
 	if audioDebug {
 		audioLog.Println("AIL_stream_position")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return -1
 	}
 	s := h.get()
@@ -825,7 +831,7 @@ func (h Stream) Position() int {
 }
 
 func (h Stream) Status() int {
-	if env.IsE2E() {
+	if isE2E() {
 		return 2
 	}
 	s := h.get()
@@ -842,7 +848,7 @@ func (dig Driver) Close() error {
 	if audioDebug {
 		audioLog.Println("AIL_waveOutClose")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return nil
 	}
 	d := dig.get()
@@ -998,15 +1004,15 @@ func WaveOutOpen() Driver {
 	if audioDebug {
 		audioLog.Println("AIL_waveOutOpen")
 	}
-	if env.IsE2E() {
+	if isE2E() {
 		return 0
 	}
 	h := Driver(handles.New())
 
 	d := &audioDriver{h: h}
-	d.dev = openal.OpenDevice("")
+	d.dev = openalOpenDevice("")
 	if d.dev == nil {
-		if err := openal.Err(); err != nil {
+		if err := openalErr(); err != nil {
 			audioLog.Println("error opening device:", err)
 		} else {
 			audioLog.Println("cannot open device")
@@ -1014,9 +1020,9 @@ func WaveOutOpen() Driver {
 		return 0
 	}
 	audioLog.Println("device ok")
-	d.ctx = d.dev.CreateContext()
+	d.ctx = openalCreateContext(d.dev)
 	if d.ctx == nil {
-		if err := openal.Err(); err != nil {
+		if err := openalErr(); err != nil {
 			audioLog.Println("error creating context:", err)
 		} else {
 			audioLog.Println("cannot create context")
@@ -1025,7 +1031,7 @@ func WaveOutOpen() Driver {
 	}
 	audioLog.Println("context ok")
 	d.ctx.Activate()
-	if err := openal.Err(); err != nil {
+	if err := openalErr(); err != nil {
 		audioLog.Println("error activating context:", err)
 		return 0
 	}

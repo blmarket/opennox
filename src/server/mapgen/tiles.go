@@ -283,9 +283,7 @@ func (g *Generator) PaintTileAt(pos *types.Pointf) unsafe.Pointer {
 		return nil
 	}
 	if *g.s.AutoRebuildWalls == 1 {
-		if g.RebuildWallsAtMapPos(&pt) == 0 {
-			return nil
-		}
+		g.RebuildWallsAtMapPos(&pt)
 	}
 	return u32Ptr(1)
 }

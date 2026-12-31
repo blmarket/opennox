@@ -35,6 +35,11 @@ func (s *Server) GetExtIP(conn *netstr.Conn) netip.Addr {
 	return conn.IP()
 }
 
+var (
+	natExternalIPFunc  = nat.ExternalIP
+	natInternalIPsFunc = nat.InternalIPs
+)
+
 func (s *Server) Listen(ctx context.Context, narg *netstr.Options) error {
 	s.OwnIPStr = ""
 	lis, err := s.NetStr.Listen(narg)
@@ -43,10 +48,10 @@ func (s *Server) Listen(ctx context.Context, narg *netstr.Options) error {
 		return err
 	}
 	s.SetServerPort(narg.Port)
-	if ip, err := nat.ExternalIP(ctx); err == nil {
+	if ip, err := natExternalIPFunc(ctx); err == nil {
 		s.OwnIP, _ = netip.AddrFromSlice(ip.To4())
 		s.OwnIPStr = ip.String()
-	} else if ips, err := nat.InternalIPs(ctx); err == nil && len(ips) != 0 {
+	} else if ips, err := natInternalIPsFunc(ctx); err == nil && len(ips) != 0 {
 		ip = ips[0].IP
 		s.OwnIP, _ = netip.AddrFromSlice(ip.To4())
 		s.OwnIPStr = ip.String()
@@ -59,9 +64,7 @@ func (s *Server) StartServices(dedicated bool) error {
 		return err
 	}
 	if dedicated || s.Announce {
-		if err := s.startNAT(); err != nil {
-			return err
-		}
+		s.startNAT()
 	} else {
 		s.stopNAT()
 	}

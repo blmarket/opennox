@@ -128,14 +128,10 @@ func loadFont(path string, size int) (font.Face, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", filepath.Base(f.Name()), err)
 		}
-		face, err := opentype.NewFace(fnt, &opentype.FaceOptions{
+		return opentype.NewFace(fnt, &opentype.FaceOptions{
 			Size: float64(size), DPI: 72,
 			Hinting: font.HintingNone,
 		})
-		if err != nil {
-			return nil, err
-		}
-		return face, nil
 	}
 	f, err = ifs.Open(path + noxfont.Ext)
 	if err != nil {

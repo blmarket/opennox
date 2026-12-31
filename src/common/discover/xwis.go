@@ -12,13 +12,42 @@ import (
 	"github.com/opennox/xwis"
 )
 
+type xwisGame interface {
+	Update(ctx context.Context, info xwis.GameInfo) error
+}
+
+type xwisClient interface {
+	Close() error
+	ListRooms(ctx context.Context) ([]xwis.Room, error)
+	RegisterGame(ctx context.Context, info xwis.GameInfo) (xwisGame, error)
+}
+
+type xwisClientAdapter struct {
+	*xwis.Client
+}
+
+func (c xwisClientAdapter) RegisterGame(ctx context.Context, info xwis.GameInfo) (xwisGame, error) {
+	return c.Client.RegisterGame(ctx, info)
+}
+
+var (
+	xwisAddress   = xwis.DefaultAddress
+	newXWISClient = func(ctx context.Context, login, pass string) (xwisClient, error) {
+		cli, err := xwis.NewClientWithAddress(ctx, xwisAddress, login, pass)
+		if err != nil {
+			return nil, err
+		}
+		return xwisClientAdapter{cli}, nil
+	}
+)
+
 func init() {
 	xwisRand := rand.New(rand.NewSource(time.Now().UnixNano()))
 	xwisName := fmt.Sprintf("jack%06x", xwisRand.Intn(0x1000000))
 	const backend = "xwis"
 	RegisterFallback("xwis", func(ctx context.Context, log *slog.Logger, out chan<- Server) error {
 		log.Info("using name", "user", xwisName)
-		cli, err := xwis.NewClient(ctx, xwisName, xwisName)
+		cli, err := newXWISClient(ctx, xwisName, xwisName)
 		if err != nil {
 			return err
 		}

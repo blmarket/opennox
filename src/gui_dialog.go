@@ -444,6 +444,9 @@ func guiNPCDialogSetText(text string) {
 			str1115324 = line[:v6]
 			strW = c.r.GetStringSizeWrapped(font, str1115324, 0).X
 		}
+		if v6 > len(line) {
+			v6 = len(line)
+		}
 		str1115324 = line[:v6]
 		line = strings.TrimPrefix(line[v6:], " ")
 		if v11 >= int(*(*int16)(wd)) {

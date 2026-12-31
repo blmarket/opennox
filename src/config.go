@@ -12,7 +12,11 @@ import (
 )
 
 func init() {
-	wd, err := os.Getwd()
+	initConfigPaths(os.Getwd)
+}
+
+func initConfigPaths(getwd func() (string, error)) {
+	wd, err := getwd()
 	if err != nil {
 		wd = "."
 	}

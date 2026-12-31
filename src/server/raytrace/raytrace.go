@@ -32,9 +32,6 @@ func Trace(from, to types.Pointf, lookup Lookup) (hit Hit, clear bool) {
 		if to.Y < from.Y {
 			step = -1
 		}
-		if wy1 == wy2+step {
-			return Hit{}, true
-		}
 		for yi := wy1; yi != wy2+step; yi += step {
 			pi := image.Pt(wx1, yi)
 			if pos, ok := intersectCell(pi, from, to, lookup); ok {
@@ -47,9 +44,6 @@ func Trace(from, to types.Pointf, lookup Lookup) (hit Hit, clear bool) {
 		step := +1
 		if to.X < from.X {
 			step = -1
-		}
-		if wx1 == wx2+step {
-			return Hit{}, true
 		}
 		for xi := wx1; xi != wx2+step; xi += step {
 			pi := image.Pt(xi, wy1)

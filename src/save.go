@@ -42,6 +42,11 @@ var (
 	dword_5d4594_1563088           uint32
 	dword_5d4594_1559960           string
 	saveName1557900                string
+
+	saveCryptKey    = crypt.SaveKey
+	openSaveBinfile = binfile.BinfileOpen
+	saveIsE2E       = env.IsE2E
+	saveSub45D9B0   = legacy.Sub_45D9B0
 )
 
 func clientLoadCoopGame(name string) bool {
@@ -164,7 +169,7 @@ func clientSavePlayerChar(path string, data []byte) int {
 		saveLog.Printf("SavePlayerOnClient: Unable to open file %q\n", path)
 		return 0
 	}
-	if err := f.SetKey(crypt.SaveKey); err != nil {
+	if err := f.SetKey(saveCryptKey); err != nil {
 		_ = f.Close()
 		saveLog.Printf("SavePlayerOnClient: Unable to key file %q: %v\n", path, err)
 		return 0
@@ -332,7 +337,7 @@ func sub_4DCC10(u *server.Object) int {
 	if u.Flags().Has(object.FlagDead) {
 		v = false
 	}
-	if legacy.Sub_45D9B0() == 1 {
+	if saveSub45D9B0() == 1 {
 		return 0
 	}
 	return bool2int(v)
@@ -426,7 +431,7 @@ func nox_xxx_SavePlayerDataFromClient_41CD70(path string, data []byte) bool {
 		return false
 	}
 	defer f.Close()
-	if err := f.SetKey(crypt.SaveKey); err != nil {
+	if err := f.SetKey(saveCryptKey); err != nil {
 		saveLog.Printf("SavePlayerDataFromClient: Can't key file %q: %v\n", path, err)
 		return false
 	}
@@ -462,8 +467,8 @@ func loadCoopGame(name string) bool {
 	if name == "" {
 		return false
 	}
-	if noxflags.HasGame(noxflags.GameClient) && sub_4738D0() == 0 {
-		return false
+	if noxflags.HasGame(noxflags.GameClient) {
+		sub_4738D0()
 	}
 	s := noxServer
 	s.sub_4DB9C0()
@@ -597,7 +602,7 @@ func nox_xxx_computeServerPlayerDataBufferSize_41CC50(path string) int64 {
 		return 0
 	}
 	defer f.Close()
-	if err = f.SetKey(crypt.SaveKey); err != nil {
+	if err = f.SetKey(saveCryptKey); err != nil {
 		networkLogPrintf("computeServerPlayerDataBufferSize: Can't key file '%s': %v\n", path, err)
 		return 0
 	}
@@ -699,7 +704,7 @@ func savePlayerClientData(path string) bool {
 }
 
 func savePlayerClientDataTo(cf *cryptfile.CryptFile) bool {
-	if legacy.Sub_45D9B0() != 0 {
+	if saveSub45D9B0() != 0 {
 		legacy.Sub_45D870()
 	}
 
@@ -725,14 +730,14 @@ func sub41CFA0(a1 string, a2 ntype.PlayerInd) bool {
 	if sz == 0 {
 		return false
 	}
-	f, err := binfile.BinfileOpen(a1, binfile.ReadOnly)
+	f, err := openSaveBinfile(a1, binfile.ReadOnly)
 	if err != nil {
 		saveLog.Printf("SendPlayerSaveDataToClient: Can't open file %q: %v\n", a1, err)
 		return false
 
 	}
 	defer f.Close()
-	if err := f.SetKey(crypt.SaveKey); err != nil {
+	if err := f.SetKey(saveCryptKey); err != nil {
 		saveLog.Printf("SavePlayerOnClient: Unable to key file %q: %v\n", a1, err)
 		return false
 	}
@@ -791,7 +796,7 @@ func SaveCoopX(name string, a3 int) {
 }
 
 func saveCoopGame(name string) bool {
-	if env.IsE2E() {
+	if saveIsE2E() {
 		defer e2eOnSave(name)
 	}
 	sub_478000()

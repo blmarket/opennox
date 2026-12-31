@@ -162,21 +162,12 @@ func (s *serverWalls) ResetSprites() {
 func (s *serverWalls) Init() int {
 	byPosStorage, _ := alloc.NewT[[wallsPerBucket * WallGridSize]*Wall]()
 	s.byPos = byPosStorage[:]
-	if s.byPos == nil {
-		return 0
-	}
 
 	indexYStorage, _ := alloc.NewT[[WallGridSize]*Wall]()
 	s.indexY = indexYStorage[:]
-	if s.indexY == nil {
-		return 0
-	}
 	s.head = nil
 	for i := 0; i < wallsPerBucket*WallGridSize; i++ {
 		ptr, _ := alloc.New(Wall{})
-		if ptr == nil {
-			return 0
-		}
 		ptr.Next20 = s.freeList
 		s.freeList = ptr
 	}

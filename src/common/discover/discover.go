@@ -39,8 +39,9 @@ type Server struct {
 type SearchFunc func(ctx context.Context, log *slog.Logger, out chan<- Server) error
 
 var (
-	backends = make(map[string]SearchFunc)
-	fallback = make(map[string]SearchFunc)
+	backends  = make(map[string]SearchFunc)
+	fallback  = make(map[string]SearchFunc)
+	listenUDP = net.ListenUDP
 )
 
 // RegisterBackend register a new server discovery backend.
@@ -106,7 +107,7 @@ func EachServer(ctx context.Context, log *slog.Logger, fnc ServerFunc) error {
 // If pc is provided, it will be used to make ping requests and receive responses.
 func PingEachServer(ctx context.Context, log *slog.Logger, pc *net.UDPConn, fnc ServerFunc) error {
 	if pc == nil {
-		l, err := net.ListenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
+		l, err := listenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
 		if err != nil {
 			return err
 		}
@@ -208,11 +209,8 @@ func eachServerWith(ctx context.Context, log *slog.Logger, pc *net.UDPConn, fnc 
 				return nil
 			})
 		}
-		err := wg.Wait()
+		_ = wg.Wait()
 		close(final)
-		if err != nil {
-			return 0, err
-		}
 	}
 
 	n := 0
@@ -234,7 +232,7 @@ func eachServerWith(ctx context.Context, log *slog.Logger, pc *net.UDPConn, fnc 
 }
 
 func ListServers(ctx context.Context, log *slog.Logger) ([]Server, error) {
-	l, err := net.ListenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
+	l, err := listenUDP("udp4", &net.UDPAddr{IP: nil, Port: 0})
 	if err != nil {
 		return nil, err
 	}

@@ -53,9 +53,14 @@ func sub_4A1BE0(a1 int) int {
 	return legacy.Nox_xxx_wnd_46ABB0(guiOptsBack, a1)
 }
 
+var (
+	getReconFlag528256      = legacy.Get_dword_5d4594_528256
+	getDialogFocusWin830232 = legacy.Get_dword_5d4594_830232
+)
+
 func sub_41E300(a1 int) int {
 	if a1 == 11 && noxflags.HasGame(noxflags.GameFlag29) {
-		if legacy.Get_dword_5d4594_528256() != 0 {
+		if getReconFlag528256() != 0 {
 			legacy.Sub_41E470()
 		} else {
 			legacy.Nox_xxx_reconStart_41E400()
@@ -99,14 +104,7 @@ func sub_4A50D0() int {
 		nox_client_guiXxxDestroy_4A24A0()
 		return 1
 	}
-	if true {
-		nox_xxx_serverHost_43B4D0()
-		return 1
-	}
-	if false {
-		sub_43B670()
-		return 1
-	}
+	nox_xxx_serverHost_43B4D0()
 	return 1
 }
 
@@ -126,9 +124,6 @@ func nox_xxx_particlesLoadColor_4313E0() {
 func nox_client_initScreenParticles_431390() {
 	if legacy.Get_nox_alloc_screenParticles_806044() == nil {
 		legacy.Set_nox_alloc_screenParticles_806044(alloc.NewClass("ScreenParticles", unsafe.Sizeof(legacy.Nox_screenParticle{}), 2000).UPtr())
-		if legacy.Get_nox_alloc_screenParticles_806044() == nil {
-			panic("cannot init particles")
-		}
 	}
 	nox_client_resetScreenParticles_431510()
 }
@@ -238,8 +233,8 @@ func sub_44A400() {
 		win1.StackPop()
 		win1.Capture(false)
 		win1.Destroy()
-		if legacy.Get_dword_5d4594_830232() != nil {
-			win1.GUI().Focus(legacy.Get_dword_5d4594_830232())
+		if focusWin := getDialogFocusWin830232(); focusWin != nil {
+			win1.GUI().Focus(focusWin)
 		}
 		nox_gui_curDialog_830224 = nil
 		dword_5d4594_830228 = nil
@@ -271,9 +266,6 @@ func nox_game_showSelChar4A4DB0() bool {
 	win.SetFunc93(gui.WrapFuncC(legacy.Get_sub_4A18E0()))
 	anim := nox_gui_makeAnimation(win, 0, 0, 0, -440, 0, 20, 0, -40)
 	nox_wnd_xxx_1307748 = anim
-	if anim == nil {
-		return false
-	}
 	anim.StateID = client.StateCharSelect
 	anim.Func12Ptr = legacy.Get_sub_4A50A0()
 	anim.FncDoneOutPtr = legacy.Get_sub_4A50D0()

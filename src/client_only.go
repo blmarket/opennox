@@ -22,12 +22,14 @@ func sub_4349C0(cl [3]uint32) {
 	})
 }
 
+var isShopDialogOpen = legacy.Sub_478030
+
 func (c *Client) nox_xxx_gameClearAll_467DF0(a1 bool) {
 	sub_4460A0(0)
 	if legacy.Sub_47A260() == 1 {
 		guiCloseNPCDialog()
 	}
-	if legacy.Sub_478030() == 1 {
+	if isShopDialogOpen() == 1 {
 		legacy.Sub_479280()
 	}
 	legacy.Sub_45D810()
@@ -65,12 +67,9 @@ func sub_43CCA0() {
 			legacy.Sub_43CEB0()
 			v2 := memmap.Uint64(0x5D4594, 815740) + memmap.Uint64(0x587000, 91880)/uint64(sub_43C790())
 			if platformTicks() >= v2 {
-				buf, err := netmsg.Append(nil, &noxnet.MsgFullTimestamp{
+				buf, _ := netmsg.Append(nil, &noxnet.MsgFullTimestamp{
 					T: noxnet.Timestamp(s.Frame()) + 1,
 				})
-				if err != nil {
-					panic(err)
-				}
 				c.nox_xxx_netOnPacketRecvCli48EA70(server.HostPlayerIndex, buf)
 			}
 		}
@@ -93,9 +92,6 @@ func sub_43CCA0() {
 		dword_5d4594_815704 = true
 		legacy.Sub_4AB4A0(1)
 		ticks815732 = platformTicks()
-	}
-	if lastCliHandlePackets == 0 {
-		return
 	}
 
 	if dt := platformTicks() - lastCliHandlePackets; dt <= 20000 || dword_5d4594_815708 {

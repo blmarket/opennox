@@ -19,6 +19,9 @@ import (
 var (
 	inputKeyTimeoutsOld = make(map[byte]uint32)
 	inputKeyTimeoutsNew = make(map[keybind.Event]uint32)
+	inputCursorInvMode  = legacy.Sub_4675B0
+	inputCursorShopMode = legacy.Sub_479590
+	inputCursorHoverWin = legacy.Get_dword_5d4594_1062452
 )
 
 func sub_416120(key byte) bool {
@@ -199,10 +202,10 @@ func (c *CtrlEventHandler) nox_xxx_input_42D220(inp *input.Handler) {
 		}
 		for _, k1 := range it1.keys {
 			for it2 := first; it2 != nil; it2 = it2.field20 {
-				if !it2.flag22 || it2 != it1 {
+				if !it2.flag22 || it2 == it1 {
 					continue
 				}
-				for j := 0; j >= len(it2.keys); j++ {
+				for j := 0; j < len(it2.keys); j++ {
 					if k1 == it2.keys[j] {
 						if len(it1.keys) >= len(it2.keys) {
 							it2.flag22 = false
@@ -284,7 +287,7 @@ func (c *Client) nox_xxx_cursorUpdate_46B740_sprites(v63 bool, v66 []int) {
 	if legacy.Nox_xxx_clientIsObserver_4372E0() != 0 {
 		return
 	}
-	v42 := legacy.Sub_4675B0()
+	v42 := inputCursorInvMode()
 	if v42 == 5 {
 		c.Nox_client_setCursorType(gui.CursorIdentify)
 		return
@@ -295,16 +298,16 @@ func (c *Client) nox_xxx_cursorUpdate_46B740_sprites(v63 bool, v66 []int) {
 	}
 	sprite := legacy.Nox_xxx_clientGetSpriteAtCursor_476F90()
 	if sprite == nil {
-		if legacy.Sub_479590() == 2 {
+		if inputCursorShopMode() == 2 {
 			c.Nox_client_setCursorType(gui.CursorBuy)
-		} else if legacy.Sub_479590() == 3 {
+		} else if inputCursorShopMode() == 3 {
 			c.Nox_client_setCursorType(gui.CursorSell)
 		}
 		return
 	}
 	var v65 image.Point
 	if sprite.Class()&0x400006 == 0 || legacy.Nox_xxx_sprite_4C3220(sprite) != 0 || sprite.Class()&2 != 0 && sprite.SubClass()&8 != 0 || sprite.Class()&2 != 0 && sprite.Flags70()&0x10 != 0 {
-		v46 := legacy.Get_dword_5d4594_1062452()
+		v46 := inputCursorHoverWin()
 		for v47 := c.GUI.Last(); v47 != nil; v47 = v47.Prev() {
 			if v47.Flags.Has(gui.StatusHidden) {
 				continue
@@ -420,9 +423,6 @@ func (c *Client) nox_xxx_cursorUpdate_46B740() {
 				continue
 			}
 			if child == nil {
-				if gui.EventRespBool(c.GUI.Captured().Func93(&gui.WindowMouseState{State: input.MouseStateCode(v9), Pos: mpos})) {
-					states[btn] = 0
-				}
 				continue
 			}
 			for v10 := child; v10 != nil; v10 = v10.Parent() {

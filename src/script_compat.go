@@ -102,7 +102,6 @@ func (obj scrObject) Guard() {
 
 func (obj scrObject) Destroy() {
 	panic("implement me")
-	obj.Delete()
 }
 
 func (obj scrObject) Say(text string, dur script.Duration) {

@@ -42,8 +42,10 @@ var (
 	guiOptsBack *gui.Window
 )
 
+var guiOptionsHighRes = noxHighRes
+
 func getResolutionOptions() []image.Point {
-	if noxHighRes {
+	if guiOptionsHighRes {
 		return []image.Point{
 			{640, 480},
 			{800, 600},

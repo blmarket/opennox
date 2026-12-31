@@ -258,15 +258,8 @@ func (c *Codec) ReadWriteObjData(obj *server.Object, ver int32) int {
 		obj.ScriptIDVal = c.h.NextObjectScriptID()
 	}
 	if ro {
-		if subVer < 4 {
-			var ipos [2]int32
-			c.rw(unsafe.Pointer(&ipos[0]), 8)
-			obj.PosVec.X = float32(float64(ipos[0]))
-			obj.PosVec.Y = float32(float64(ipos[1]))
-		} else {
-			c.rw(unsafe.Pointer(&obj.PosVec.X), 4)
-			c.rw(unsafe.Pointer(&obj.PosVec.Y), 4)
-		}
+		c.rw(unsafe.Pointer(&obj.PosVec.X), 4)
+		c.rw(unsafe.Pointer(&obj.PosVec.Y), 4)
 		obj.NewPos = obj.PosVec
 	} else {
 		c.rw(unsafe.Pointer(&obj.PosVec.X), 4)

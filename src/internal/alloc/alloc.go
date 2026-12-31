@@ -174,11 +174,7 @@ func AllocPinned(n, size uintptr) unsafe.Pointer {
 	if n > 0 && size > maxAllocBytes/n {
 		return nil
 	}
-	total := n * size
-	if total > maxAllocBytes {
-		return nil
-	}
-	_, ptr := newOwnedBlock(total, allocLegacy)
+	_, ptr := newOwnedBlock(n*size, allocLegacy)
 	return ptr
 }
 

@@ -6,11 +6,14 @@ import (
 	"github.com/opennox/libs/env"
 )
 
-var e2eFast = os.Getenv("NOX_E2E_FAST") != "false"
+var (
+	e2eFast = os.Getenv("NOX_E2E_FAST") != "false"
+	isE2E   = env.IsE2E
+)
 
 // IsE2EFast reports whether E2E mode shortens fades, intros and GUI animations.
 func IsE2EFast() bool {
-	return env.IsE2E() && e2eFast
+	return isE2E() && e2eFast
 }
 
 // IntroScreenDuration is the number of frames for the intro fade.

@@ -5,70 +5,87 @@ import (
 	"flag"
 	"fmt"
 	"image"
+	"io"
 	"log/slog"
 	"os"
 
 	"github.com/opennox/libs/client/seat/sdl"
 
-	"github.com/opennox/opennox/v1/client/noxmovie"
 	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/client/noxmovie"
 	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
 var (
 	fMovie = flag.String("i", "intro.vqa", "movie file to open")
+
+	flagParse      = flag.Parse
+	osExit         = os.Exit
+	stderr         io.Writer = os.Stderr
+	handlesInit    = handles.Init
+	handlesRelease = handles.Release
+	sdlNew         = sdl.New
+	winClose       = (*sdl.Window).Close
+	ailStartup     = ail.Startup
+	ailWaveOutOpen = ail.WaveOutOpen
+	ailLastError   = ail.LastError
+	ailShutdown    = ail.Shutdown
+	newPlayer      = noxmovie.NewPlayer
+	playerClose    = (*noxmovie.MoviePlayer).Close
+	playerStart    = (*noxmovie.MoviePlayer).Start
+	playerPlay     = (*noxmovie.MoviePlayer).Play
 )
 
 func main() {
-	flag.Parse()
+	flagParse()
 	if err := run(*fMovie); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		fmt.Fprintln(stderr, err)
+		osExit(1)
 	}
 }
 
 func run(fname string) error {
 	// Handles needed for communication with C (currently used by audio backend).
 	// TODO: move them to engine instead
-	handles.Init()
-	defer handles.Release()
+	handlesInit()
+	defer handlesRelease()
 
 	// Initialize SDL window.
 	sz := image.Pt(640, 480)
-	win, err := sdl.New(slog.Default(), "Nox Movie Player", sz)
+	win, err := sdlNew(slog.Default(), "Nox Movie Player", sz)
 	if err != nil {
 		return err
 	}
-	defer win.Close()
+	defer winClose(win)
 
 	// Initialize audio.
-	ail.Startup()
+	ailStartup()
 
-	drv := ail.WaveOutOpen()
-	if e := ail.LastError(); e != "" {
+	drv := ailWaveOutOpen()
+	if e := ailLastError(); e != "" {
 		return errors.New(e)
 	}
 
-	plr, err := noxmovie.NewPlayer(fname, win, drv)
+	plr, err := newPlayer(fname, win, drv)
 	if err != nil {
 		return err
 	}
 
-	defer plr.Close()
+	defer playerClose(plr)
 
-	plr.Start()
-	plr.Play()
+	playerStart(plr)
+	playerPlay(plr)
 
-	plr2, err := noxmovie.NewPlayer(fname, win, drv)
+	plr2, err := newPlayer(fname, win, drv)
 	if err != nil {
 		return err
 	}
 
-	defer plr2.Close()
+	defer playerClose(plr2)
 
-	plr2.Start()
-	plr2.Play()
+	playerStart(plr2)
+	playerPlay(plr2)
 
-	ail.Shutdown()
+	ailShutdown()
 	return nil
 }

@@ -1,7 +1,6 @@
 package blobs
 
 import (
-	"bufio"
 	"bytes"
 	"fmt"
 	"os"
@@ -202,53 +201,21 @@ func (b *Blobs) readMemmapC() error {
 }
 
 func (b *Blobs) writeMemmapC() error {
-	f, err := os.Create(Path(memmapC))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	if _, err = f.Write(b.mapc.pre); err != nil {
-		return err
-	}
-	bw := bufio.NewWriter(f)
-	if _, err = bw.WriteString("\n\n"); err != nil {
-		return err
-	}
+	var buf bytes.Buffer
+	buf.Write(b.mapc.pre)
+	buf.WriteString("\n\n")
 	for _, b := range b.mapc.blobs1 {
-		_, err = fmt.Fprintf(bw, "extern unsigned char byte_%X[%d];\n", b.Blob, b.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "extern unsigned char byte_%X[%d];\n", b.Blob, b.Size)
 	}
-	if err = bw.Flush(); err != nil {
-		return err
-	}
-	if _, err = f.Write(b.mapc.mid); err != nil {
-		return err
-	}
-	if _, err = bw.WriteString("\n"); err != nil {
-		return err
-	}
+	buf.Write(b.mapc.mid)
+	buf.WriteString("\n")
 	for _, b := range b.mapc.blobs2 {
-		_, err = fmt.Fprintf(bw, "\tcase 0x%[1]X:\n\t\tif (off+size <= sizeof(byte_%[1]X))\n\t\t\treturn &byte_%[1]X[off];\n", b.Blob, b.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "\tcase 0x%[1]X:\n\t\tif (off+size <= sizeof(byte_%[1]X))\n\t\t\treturn &byte_%[1]X[off];\n", b.Blob, b.Size)
 	}
-	if _, err = bw.WriteString("\t"); err != nil {
-		return err
-	}
-	if err = bw.Flush(); err != nil {
-		return err
-	}
-	if _, err = f.Write(b.mapc.post); err != nil {
-		return err
-	}
-	if _, err = f.WriteString("\n"); err != nil {
-		return err
-	}
-	return f.Close()
+	buf.WriteString("\t")
+	buf.Write(b.mapc.post)
+	buf.WriteString("\n")
+	return os.WriteFile(Path(memmapC), buf.Bytes(), 0666)
 }
 
 func (b *Blobs) readMemmapGo1() error {
@@ -312,47 +279,20 @@ func (b *Blobs) readMemmapGo1() error {
 }
 
 func (b *Blobs) writeMemmapGo1() error {
-	f, err := os.Create(Path(memmapGo1))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	if _, err = f.Write(b.mapg1.pre); err != nil {
-		return err
-	}
-	bw := bufio.NewWriter(f)
+	var buf bytes.Buffer
+	buf.Write(b.mapg1.pre)
 	for _, b := range b.mapg1.blobs1 {
-		_, err = fmt.Fprintf(bw, "extern unsigned char byte_%X[%d];\n", b.Blob, b.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "extern unsigned char byte_%X[%d];\n", b.Blob, b.Size)
 	}
-	if err = bw.Flush(); err != nil {
-		return err
-	}
-	if _, err = f.Write(b.mapg1.mid); err != nil {
-		return err
-	}
+	buf.Write(b.mapg1.mid)
 	for _, b := range b.mapg1.blobs2 {
-		_, err = fmt.Fprintf(bw, "\tmemmap.RegisterBlobData(0x%[1]X, \"byte_%[1]X\", unsafe.Slice((*byte)(unsafe.Pointer(&C.byte_%[1]X[0])), int(unsafe.Sizeof(C.byte_%[1]X))))\n", b.Blob, b.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "\tmemmap.RegisterBlobData(0x%[1]X, \"byte_%[1]X\", unsafe.Slice((*byte)(unsafe.Pointer(&C.byte_%[1]X[0])), int(unsafe.Sizeof(C.byte_%[1]X))))\n", b.Blob, b.Size)
 	}
-	if err = bw.Flush(); err != nil {
+	buf.Write(b.mapg1.post)
+	if err := os.WriteFile(Path(memmapGo1), buf.Bytes(), 0666); err != nil {
 		return err
 	}
-	if _, err = f.Write(b.mapg1.post); err != nil {
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	if err := goFormat(memmapGo1); err != nil {
-		return err
-	}
-	return nil
+	return goFormat(memmapGo1)
 }
 
 func (b *Blobs) readMemmapGo2() error {
@@ -396,35 +336,16 @@ func (b *Blobs) readMemmapGo2() error {
 }
 
 func (b *Blobs) writeMemmapGo2() error {
-	f, err := os.Create(Path(memmapGo2))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	if _, err = f.Write(b.mapg2.pre); err != nil {
-		return err
-	}
-	bw := bufio.NewWriter(f)
+	var buf bytes.Buffer
+	buf.Write(b.mapg2.pre)
 	for _, b := range b.mapg2.blobs {
-		_, err = fmt.Fprintf(bw, "\tmemmap.RegisterBlob(0x%[1]X, \"byte_%[1]X\", %[2]d)\n", b.Blob, b.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "\tmemmap.RegisterBlob(0x%[1]X, \"byte_%[1]X\", %[2]d)\n", b.Blob, b.Size)
 	}
-	if err = bw.Flush(); err != nil {
+	buf.Write(b.mapg2.post)
+	if err := os.WriteFile(Path(memmapGo2), buf.Bytes(), 0666); err != nil {
 		return err
 	}
-	if _, err = f.Write(b.mapg2.post); err != nil {
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	if err := goFormat(memmapGo2); err != nil {
-		return err
-	}
-	return nil
+	return goFormat(memmapGo2)
 }
 
 func (b *Blobs) readData() error {
@@ -489,66 +410,31 @@ func (b *Blobs) readData() error {
 }
 
 func (b *Blobs) writeData() error {
-	f, err := os.Create(Path(dataC))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	if _, err = f.Write(b.data.pre); err != nil {
-		return err
-	}
-	bw := bufio.NewWriter(f)
-	if err = bw.WriteByte('\n'); err != nil {
-		return err
-	}
+	var buf bytes.Buffer
+	buf.Write(b.data.pre)
+	buf.WriteByte('\n')
 	for _, v := range b.data.blobs {
-		_, err = fmt.Fprintf(bw, "\nunsigned char byte_%X[%d] = {", v.Blob, v.Size)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "\nunsigned char byte_%X[%d] = {", v.Blob, v.Size)
 		if len(v.Data) == 0 {
-			_, err = bw.WriteString("0};\n")
-			if err != nil {
-				return err
-			}
+			buf.WriteString("0};\n")
 			continue
 		}
 		for i, b := range v.Data {
 			if i%20 == 0 {
-				if _, err = bw.WriteString("\n\t"); err != nil {
-					return err
-				}
+				buf.WriteString("\n\t")
 			} else {
-				if err = bw.WriteByte(' '); err != nil {
-					return err
-				}
+				buf.WriteByte(' ')
 			}
-			_, err = fmt.Fprintf(bw, "0x%02x", b)
-			if err != nil {
-				return err
-			}
+			fmt.Fprintf(&buf, "0x%02x", b)
 			if i+1 < len(v.Data) {
-				if err = bw.WriteByte(','); err != nil {
-					return err
-				}
+				buf.WriteByte(',')
 			}
 		}
-		_, err = bw.WriteString("\n};\n")
-		if err != nil {
-			return err
-		}
+		buf.WriteString("\n};\n")
 	}
-	if err = bw.WriteByte('\n'); err != nil {
-		return err
-	}
-	if err = bw.Flush(); err != nil {
-		return err
-	}
-	if _, err = f.Write(b.data.post); err != nil {
-		return err
-	}
-	return f.Close()
+	buf.WriteByte('\n')
+	buf.Write(b.data.post)
+	return os.WriteFile(Path(dataC), buf.Bytes(), 0666)
 }
 
 func (b *Blobs) parseBytes(p []byte, size int) ([]byte, error) {

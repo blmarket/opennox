@@ -9,6 +9,8 @@ import (
 	"time"
 )
 
+var timeSince = time.Since
+
 // RewriteAccess rewrite blob accesses in Path using provided function.
 // The function must change a pointer value and return true if the change must be persisted.
 func RewriteAccess(fnc func(a *Access) (bool, error)) error {
@@ -60,7 +62,7 @@ func RewriteAccess(fnc func(a *Access) (bool, error)) error {
 							return err
 						}
 					}
-					if dt := time.Since(start); dt > time.Second {
+					if dt := timeSince(start); dt > time.Second {
 						log.Println("rewriting", path, ":", dt)
 					}
 				}

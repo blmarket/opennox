@@ -23,12 +23,14 @@ func isCtxTimeout(err error) bool {
 	return err != nil && (errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded))
 }
 
+var discoverListServersWith = discover.ListServersWith
+
 // discoverAndPingServers discovers game servers and sends them to the UI.
 // It should run in a goroutine, and will communicate via discoverDone channel.
 func discoverAndPingServers(ctx context.Context, log *slog.Logger) {
 	log = noxlog.WithSystem(log, "discover")
 	start := time.Now()
-	list, err := discover.ListServersWith(ctx, log, lobbyBroadcast)
+	list, err := discoverListServersWith(ctx, log, lobbyBroadcast)
 	if err != nil && !isCtxTimeout(err) {
 		log.Error("discover failed", "err", err)
 	}

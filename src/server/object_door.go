@@ -24,32 +24,18 @@ func (s *serverDoors) Sub_4D72B0(a1 bool) {
 func (s *Server) PlayersHaveSilverKey() *Object {
 	var found *Object
 	for pl := s.Players.First(); pl != nil; pl = s.Players.Next(pl) {
-		if !pl.IsActive() {
-			continue
-		}
 		u := pl.PlayerUnit
 		if u == nil {
 			continue
 		}
-		cnt := 0
 		for it := u.FirstItem(); it != nil; it = it.NextItem() {
 			if int(it.TypeInd) == s.Types.SilverKeyID() {
-				cnt++
+				found = it
+				break
 			}
 		}
-		if cnt > 0 {
-			found = u
-		}
 	}
-	if found == nil {
-		return nil
-	}
-	for it := found.FirstItem(); it != nil; it = it.NextItem() {
-		if int(it.TypeInd) == s.Types.SilverKeyID() {
-			return it
-		}
-	}
-	return nil
+	return found
 }
 
 func (s *Server) DoorCheckKey(u, door *Object) *Object {

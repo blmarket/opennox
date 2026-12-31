@@ -70,7 +70,7 @@ var (
 	}
 )
 
-func init() {
+func initQuestEnv() {
 	if str := os.Getenv("NOX_QUEST_LVL_INC"); str != "" {
 		v, err := strconv.ParseUint(str, 10, 32)
 		if err != nil {
@@ -89,6 +89,10 @@ func init() {
 			questLevelWarpInc = int(v)
 		}
 	}
+}
+
+func init() {
+	initQuestEnv()
 	noxCmdSet.Register(noxCmdSetQuest)
 	noxConsole.Register(&console.Command{
 		Token: "startSoloQuest", HelpID: "nohelp",

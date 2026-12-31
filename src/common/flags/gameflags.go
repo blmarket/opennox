@@ -3,7 +3,6 @@ package noxflags
 import (
 	"encoding/json"
 	"fmt"
-	"math/bits"
 	"strconv"
 	"strings"
 )
@@ -230,9 +229,6 @@ func (f GameFlag) GoString() string {
 	case GameFlag32:
 		return pkg + ".GameFlag32"
 	}
-	if bits.OnesCount(uint(f)) == 1 {
-		return fmt.Sprintf(pkg+".GameFlag(0x%x)", uint(f))
-	}
 	return strings.Join(f.SplitGoString(), " | ")
 }
 
@@ -302,9 +298,6 @@ func (f GameFlag) String() string {
 		return "Flag31"
 	case GameFlag32:
 		return "Flag32"
-	}
-	if bits.OnesCount(uint(f)) == 1 {
-		return fmt.Sprintf("GameFlag(0x%x)", uint(f))
 	}
 	return strings.Join(f.SplitString(), " | ")
 }

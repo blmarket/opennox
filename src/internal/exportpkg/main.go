@@ -12,15 +12,16 @@ import (
 )
 
 var (
-	fDir  = flag.String("dir", ".", "source directory")
-	fMode = flag.String("mode", "", "processing mode (export)")
+	fDir   = flag.String("dir", ".", "source directory")
+	fMode  = flag.String("mode", "", "processing mode (export)")
+	osExit = os.Exit
 )
 
 func main() {
 	flag.Parse()
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		osExit(1)
 	}
 }
 

@@ -3,13 +3,14 @@ package netstr
 import (
 	"encoding"
 	"errors"
-	"fmt"
 	"net"
 	"net/netip"
 	"time"
 
 	"github.com/opennox/libs/noxnet/netmsg"
 )
+
+var lookupIP = net.LookupIP
 
 type Client struct {
 	*Conn
@@ -21,18 +22,15 @@ func (g *Streams) NewClient(narg *Options) (*Client, error) {
 		return nil, NewConnectErr(-2, errors.New("empty options"))
 	}
 	ns := g.newStream(0, narg)
-	if ns == nil {
-		return nil, NewConnectErr(-8, errors.New("no more slots for net structs"))
-	}
 	return &Client{ns}, nil
 }
 
 func (ns *Client) Dial(host string, port int, cport int, opts encoding.BinaryMarshaler) error {
-	if ns.g.Debug {
-		ns.g.Log.Println("NET_CONNECT", host, port)
-	}
 	if ns == nil {
 		return NewConnectErr(-3, errors.New("no net struct"))
+	}
+	if ns.g.Debug {
+		ns.g.Log.Println("NET_CONNECT", host, port)
 	}
 	if len(host) == 0 {
 		return NewConnectErr(-4, errors.New("empty hostname"))
@@ -42,7 +40,7 @@ func (ns *Client) Dial(host string, port int, cport int, opts encoding.BinaryMar
 	}
 	var ip netip.Addr
 	if host[0] < '0' || host[0] > '9' {
-		list, err := net.LookupIP(host)
+		list, err := lookupIP(host)
 		if err != nil || len(list) == 0 {
 			Log.Printf("error: cannot find ip for a host %q: %v", host, err)
 
@@ -72,10 +70,7 @@ func (ns *Client) Dial(host string, port int, cport int, opts encoding.BinaryMar
 	}
 	ns.g.Responded = false
 	var v12 [1]byte // TODO: sending zero, is that correct? if so, set explicitly here
-	seq, err := ns.SendReliable(v12[:])
-	if err != nil {
-		return fmt.Errorf("cannot send data: %w", err)
-	}
+	seq, _ := ns.SendReliable(v12[:])
 
 	retries, counter := 60, 0
 	for {

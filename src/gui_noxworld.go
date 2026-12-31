@@ -3,7 +3,6 @@ package opennox
 import (
 	"context"
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"image"
 	"log/slog"
@@ -313,9 +312,6 @@ func sendToServer(addr netip.AddrPort, data []byte) (int, error) {
 	if len(data) < 2 {
 		return 0, nil
 	}
-	if lobbyBroadcast == nil {
-		return 0, errors.New("no broadcast socket")
-	}
 	return lobbyBroadcast.WriteTo(data, net.UDPAddrFromAddrPort(addr))
 }
 
@@ -327,6 +323,8 @@ func nox_client_setConnError_43AFA0(err noxnet.ConnectError) {
 	legacy.Sub_43AF90(2)
 }
 
+var getNoxWorld87408 = legacy.Get_dword_587000_87408
+
 func sub_4373A0() {
 	c := noxClient
 	if win := legacy.Get_dword_5d4594_815000(); !win.GetFlags().IsHidden() {
@@ -335,7 +333,7 @@ func sub_4373A0() {
 		win.StackPop()
 		legacy.Get_nox_wol_wnd_world_814980().Focus()
 	}
-	if legacy.Get_dword_587000_87408() == 1 || legacy.Get_dword_587000_87412() == -1 {
+	if getNoxWorld87408() == 1 || legacy.Get_dword_587000_87412() == -1 {
 		if legacy.Get_nox_game_createOrJoin_815048() == 1 {
 			legacy.Set_nox_game_createOrJoin_815048(0)
 			c.SetMouseBounds(image.Rect(0, 0, nox_win_width-1, nox_win_height-1))

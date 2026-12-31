@@ -9,18 +9,20 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 )
 
+var natMapFunc = nat.Map
+
 type natService struct {
 	stop func()
 }
 
-func (s *Server) startNAT() error {
+func (s *Server) startNAT() {
 	if !s.UseNAT || !noxflags.HasGame(noxflags.GameOnline) || env.IsE2E() {
-		return nil
+		return
 	}
 	port, hport := s.ServerPort(), s.HTTPPort()
 	ctx, cancel := context.WithCancel(context.Background())
 	go func() {
-		stop, _ := nat.Map(ctx, []nat.Port{
+		stop, _ := natMapFunc(ctx, []nat.Port{
 			{Port: port, Proto: "udp", Desc: "Nox game port"},
 			{Port: hport, Proto: "tcp", Desc: "Nox HTTP port"},
 		})
@@ -30,7 +32,6 @@ func (s *Server) startNAT() error {
 		}
 	}()
 	s.nat.stop = cancel
-	return nil
 }
 
 func (s *Server) stopNAT() {

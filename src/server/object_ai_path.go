@@ -451,10 +451,8 @@ func (s *serverAIPaths) Sub_50AC20(node *AIVisitNode, out *[2]uint16) int32 {
 		class = object.ClassTransporter
 	case p.Flags8&AIIndexElevator != 0:
 		class = object.ClassElevator
-	case p.Flags8&AIIndexElevatorShaft != 0:
-		class = object.ClassElevatorShaft
 	default:
-		return 0
+		class = object.ClassElevatorShaft
 	}
 	obj := s.s.Map.Sub517B70byClass(pos, class)
 	if obj == nil || obj.UpdateData == nil || obj.ObjFlags&0x1000000 == 0 {

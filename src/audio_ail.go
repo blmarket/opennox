@@ -25,8 +25,10 @@ var (
 )
 
 var (
-	audioTimer93944 ail.Timer = math.MaxUint32
-	audioDev        ail.Driver
+	audioTimer93944  ail.Timer = math.MaxUint32
+	audioDev         ail.Driver
+	ailRegisterTimer = ail.RegisterTimer
+	ailWaveOutOpen   = ail.WaveOutOpen
 )
 
 func sub_43EFD0(a1 unsafe.Pointer) int {
@@ -83,7 +85,7 @@ type audioDriverState struct {
 
 func sub_43E940(a1 unsafe.Pointer) int {
 	ail.Startup()
-	audioTimer93944 = ail.RegisterTimer(func(u uint32) {
+	audioTimer93944 = ailRegisterTimer(func(u uint32) {
 		sub_486EF0()
 		legacy.MusicModule.Sub_43D2D0()
 		(*interp.TimerGroup)(legacy.Get_dword_587000_127004()).ClearUpdated()
@@ -151,7 +153,7 @@ func sub_43EA90(format *legacy.AudioFormat) *audioStruct1 {
 }
 
 func sub_43EAD0(a1 *audioStruct1) ail.Driver {
-	if dr := ail.WaveOutOpen(); dr != 0 {
+	if dr := ailWaveOutOpen(); dr != 0 {
 		return dr
 	}
 	_ = ail.LastError()
@@ -352,10 +354,6 @@ func sub_4866F0(path1 string, path2 string) *audioStructXxx {
 
 	p, _ := alloc.New(audioStructXxx{})
 	p.bagfile268 = legacy.NewFileHandle(binfile.NewFile(fb))
-	if p.bagfile268 == nil {
-		p.Free()
-		return nil
-	}
 	var hdr [12]byte
 	if _, err := bf1.Read(hdr[:12]); err != nil {
 		p.Free()
@@ -397,9 +395,6 @@ func sub_4866F0(path1 string, path2 string) *audioStructXxx {
 	p.field276 = 0
 	if path2 != "" {
 		alloc.StrCopyZero(p.path2_8[:], path2)
-		if i := alloc.StrLenS(p.path2_8[:]); p.path2_8[i] == '\\' {
-			p.path2_8[i] = 0
-		}
 		var find legacy.WIN32_FIND_DATAA
 
 		if h := legacy.FindFirstFileA(&p.path2_8[0], &find); int(h) != -1 {
@@ -415,11 +410,9 @@ func sub_4866F0(path1 string, path2 string) *audioStructXxx {
 			}
 			legacy.FindClose(h)
 		}
-		// TODO: strlen()-1 ?
-		if i := alloc.StrLenS(p.path2_8[:]); p.path2_8[i] != '\\' {
-			p.path2_8[i] = '\\'
-			p.path2_8[i+1] = 0
-		}
+		i := alloc.StrLenS(p.path2_8[:])
+		p.path2_8[i] = '\\'
+		p.path2_8[i+1] = 0
 	}
 	return p
 }

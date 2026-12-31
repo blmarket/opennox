@@ -1456,9 +1456,6 @@ func sub_57BA30(p1, p2 *image.Point, r image.Rectangle) int {
 			fy |= 1
 		}
 		if fy&fx != 0 {
-			if swap {
-				*p1, *p2 = *p2, *p1
-			}
 			return 0
 		}
 		if fx == 0 {
@@ -1513,18 +1510,8 @@ func (c *clientSight) sub_498380(ss1 *SightObject, ss2 *SightObject) {
 		}
 		if ss1.DistSq32 < ss2.DistSq32 {
 			v7 := c.copyStruct(ss2)
-			v8 := v7.Ang44
-			v9 := ss1.Ang44 + 1
-			v7.Ang40 = v9
-			if v9 > v8 {
-				v7.Field48 = 0
-			}
-			v10 := ss1.Ang40 - 1
-			v11 := ss2.Ang40
-			ss2.Ang44 = v10
-			if v11 > v10 {
-				ss2.Field48 = 0
-			}
+			v7.Ang40 = ss1.Ang44 + 1
+			ss2.Ang44 = ss1.Ang40 - 1
 			c.addListZzz(v7)
 			return
 		}
@@ -1563,12 +1550,7 @@ func (c *clientSight) sub_498380(ss1 *SightObject, ss2 *SightObject) {
 			ss1.Field48 = 0
 			return
 		}
-		v19 := ss2.Ang44
-		v20 := v5 + 1
-		ss2.Ang40 = v20
-		if v20 > v19 {
-			ss2.Field48 = 0
-		}
+		ss2.Ang40 = v5 + 1
 	}
 }
 func sub_427C80(r1, r2 image.Rectangle) bool {

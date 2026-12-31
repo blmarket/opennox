@@ -29,8 +29,10 @@ type gameControlHTTP struct {
 	allowMapChange bool
 }
 
+var controlPanelGetGameInfo = getGameInfo
+
 func (g *gameControlHTTP) GameInfo() (octl.Info, error) {
-	resp, err := getGameInfo(context.Background())
+	resp, err := controlPanelGetGameInfo(context.Background())
 	if err != nil {
 		return octl.Info{}, err
 	}

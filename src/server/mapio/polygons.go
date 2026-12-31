@@ -415,9 +415,6 @@ func (m *MapIO) PointNearPolygon(pt *Int2, poly *MapPolygon, dist float32) bool 
 	edge.MinX = int32(v0.X)
 	edge.MinY = int32(v0.Y)
 	cnt := int(poly.Count)
-	if cnt < 1 {
-		return false
-	}
 	for i := 1; i <= cnt; i++ {
 		v := verts[ids[i%cnt]]
 		if (i & 1) != 0 {

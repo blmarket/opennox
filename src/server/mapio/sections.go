@@ -82,9 +82,7 @@ func (m *MapIO) RWPolygons(corners *MapCorners) int {
 		for i := uint32(1); i <= cnt; i++ {
 			m.rw(unsafe.Pointer(&fileInd), 4)
 			m.rw(unsafe.Pointer(&pt[0]), 8)
-			if m.SetVertex(math.Float32bits(pt[0]), math.Float32bits(pt[1]), i, fileInd) == nil {
-				return 0
-			}
+			m.SetVertex(math.Float32bits(pt[0]), math.Float32bits(pt[1]), i, fileInd)
 			if int16(ver) < 3 {
 				m.rw(unsafe.Pointer(&unused), 4)
 			}

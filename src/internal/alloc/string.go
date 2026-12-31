@@ -46,11 +46,14 @@ func InternCString(s string) *byte {
 	}
 	smu8.Lock()
 	defer smu8.Unlock()
-	p = strings8[s]
-	if p != nil {
+	return internCStringLocked(s)
+}
+
+func internCStringLocked(s string) *byte {
+	if p := strings8[s]; p != nil {
 		return p
 	}
-	p, _ = CString(s)
+	p, _ := CString(s)
 	strings8[s] = p
 	return p
 }

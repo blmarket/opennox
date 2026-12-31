@@ -19,13 +19,17 @@ import (
 var (
 	fDir         = flag.String("dir", "", "project root directory")
 	fNoTranslate = flag.Bool("noconv", false, "do not run cxgo to convert C source; assume it's already done")
+
+	osExit      = os.Exit
+	filepathAbs = filepath.Abs
+	openFile    = os.Open
 )
 
 func main() {
 	flag.Parse()
 	if err := run(*fDir); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		osExit(1)
 	}
 }
 
@@ -36,7 +40,7 @@ func run(root string) error {
 	if _, err := exec.LookPath("cxgo"); err != nil {
 		return fmt.Errorf("cxgo is not installed")
 	}
-	root, err := filepath.Abs(root)
+	root, err := filepathAbs(root)
 	if err != nil {
 		return err
 	}
@@ -114,7 +118,7 @@ func run(root string) error {
 				return nil
 			}
 			fs := token.NewFileSet()
-			f, err := os.Open(path)
+			f, err := openFile(path)
 			if err != nil {
 				return err
 			}
@@ -163,22 +167,7 @@ func run(root string) error {
 			return
 		}
 		seenNode[name] = struct{}{}
-		typ := ""
-		switch {
-		case strings.HasPrefix(name, "C."):
-			typ = "cgo"
-		case strings.HasPrefix(name, "legacy."):
-			typ = "legacy"
-		case strings.HasPrefix(name, "main.Client."):
-			typ = "client"
-		case strings.HasPrefix(name, "main.Server."):
-			typ = "server"
-		case strings.HasPrefix(name, "main."):
-			typ = "main"
-		default:
-			typ = "other"
-		}
-		cwnodes.Write([]string{name, name, file, typ})
+		cwnodes.Write([]string{name, name, file, nodeType(name)})
 	}
 
 	// =======================================
@@ -404,6 +393,23 @@ func run(root string) error {
 		log.Printf("candidate for removal: %s", name)
 	}
 	return nil
+}
+
+func nodeType(name string) string {
+	switch {
+	case strings.HasPrefix(name, "C."):
+		return "cgo"
+	case strings.HasPrefix(name, "legacy."):
+		return "legacy"
+	case strings.HasPrefix(name, "main.Client."):
+		return "client"
+	case strings.HasPrefix(name, "main.Server."):
+		return "server"
+	case strings.HasPrefix(name, "main."):
+		return "main"
+	default:
+		return "other"
+	}
 }
 
 func isCgoExport(d *ast.FuncDecl) bool {

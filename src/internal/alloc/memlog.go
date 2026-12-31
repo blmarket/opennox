@@ -20,6 +20,10 @@ var (
 )
 
 func init() {
+	initMemlog()
+}
+
+func initMemlog() {
 	if os.Getenv("NOX_MEMLOG") == "1" {
 		EnableMemlog(true)
 	}

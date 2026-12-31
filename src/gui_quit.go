@@ -69,9 +69,6 @@ func sub_446190() {
 		dword_5d4594_825752 = 0
 		dword_5d4594_825768 = noxServer.Frame()
 		if noxflags.HasGame(noxflags.GameHost) {
-			if false && noxflags.HasGame(noxflags.GameFlag15|noxflags.GameFlag16) {
-				sub_416150(15, 0)
-			}
 			legacy.Sub_509CB0()
 		}
 		if noxflags.HasGame(noxflags.GameHost) {

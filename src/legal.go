@@ -14,6 +14,9 @@ import (
 var (
 	nox_win_legalBg_1522892 *gui.Window
 	nox_win_legalBg_timer   int
+	legalIsDev              = version.IsDev
+	legalIsLatest           = version.IsLatest
+	legalLatest             = version.Latest
 )
 
 func sub_4CC6F0(win *gui.Window, draw *gui.WindowData) int {
@@ -74,8 +77,8 @@ func nox_game_showLegal_4CC4E0() {
 	v0.SetPos(image.Pt(0, 477-v9))
 	vers := version.ClientVersion()
 	versText := win.ChildByID(9999)
-	if !version.IsDev() && !version.IsLatest() {
-		vers += "\n\nRelease " + version.Latest() + " is now available!"
+	if !legalIsDev() && !legalIsLatest() {
+		vers += "\n\nRelease " + legalLatest() + " is now available!"
 		versText.SetPos(versText.Offs().Add(image.Pt(0, 10)))
 	}
 	versText.Func94(&gui.StaticTextSetText{Str: vers})
@@ -96,9 +99,9 @@ func nox_client_onShowLegal(win *gui.Window) {
 	// original version text color is grey, we change it to yellow
 	// when the new release is available - highlight with green
 	// and if it's a dev build - make the text red
-	if version.IsDev() {
+	if legalIsDev() {
 		draw.SetTextColor(noxcolor.RGB5551Color(255, 0, 0))
-	} else if !version.IsLatest() {
+	} else if !legalIsLatest() {
 		draw.SetTextColor(noxcolor.RGB5551Color(0, 242, 0))
 	} else {
 		draw.SetTextColor(noxcolor.RGB5551Color(242, 218, 0))

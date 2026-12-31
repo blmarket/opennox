@@ -9,8 +9,10 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 )
 
+var isE2EFunc = env.IsE2E
+
 func platformTicks() uint64 {
-	if env.IsE2E() {
+	if isE2EFunc() {
 		return uint64(platform.Ticks())
 	}
 	return uint64(platform.Ticks() / time.Millisecond)

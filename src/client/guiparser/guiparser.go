@@ -239,11 +239,7 @@ func (p *Parser) parseWindowRoot(fnc gui.WindowFunc) *gui.Window {
 		if field == "DATA" {
 			p.skipToken() // skip '='
 			sdata, _ := p.nextToken()
-			d, ok := p.parseDataField(typ, sdata)
-			if !ok {
-				return nil
-			}
-			data = d
+			data = p.parseDataField(typ, sdata)
 		} else if field == "END" || field == "" {
 			if win != nil {
 				return win
@@ -298,7 +294,7 @@ func (p *Parser) parseWinFields(win *gui.Window) bool {
 	return p.parentsPop() == win
 }
 
-func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
+func (p *Parser) parseDataField(typ string, buf string) gui.WidgetData {
 	var (
 		s string
 		v uint
@@ -316,7 +312,7 @@ func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
 		d.Max = uint32(v)
 		d.Field2 = 0
 		d.Field3 = 0
-		return d, true
+		return d
 	case "SCROLLLISTBOX":
 		if p.widgets.scrollBox == nil {
 			p.widgets.scrollBox, _ = alloc.New(gui.ScrollListBoxData{})
@@ -337,7 +333,7 @@ func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
 		d.Field_4 = uint32(v)
 		v, buf = gui.ParseNextUintField(buf)
 		d.Field_5 = uint32(v)
-		return d, true
+		return d
 	case "ENTRYFIELD":
 		if p.widgets.entryField == nil {
 			p.widgets.entryField, _ = alloc.New(gui.EntryFieldData{})
@@ -371,7 +367,7 @@ func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
 			d.Field_1032 = 0
 			d.Field_1036 = 0
 		}
-		return d, true
+		return d
 	case "STATICTEXT":
 		if p.widgets.staticText == nil {
 			p.widgets.staticText, _ = alloc.New(gui.StaticTextData{})
@@ -385,7 +381,7 @@ func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
 		s, buf = gui.ParseNextField(buf)
 		text := p.lookupString(s, "C:\\NoxPost\\src\\Client\\Gui\\GameWin\\psscript.c")
 		d.Text = alloc.InternCString16(text)
-		return d, true
+		return d
 	case "RADIOBUTTON":
 		if p.widgets.radioButton == nil {
 			p.widgets.radioButton, _ = alloc.New(gui.RadioButtonData{})
@@ -399,9 +395,9 @@ func (p *Parser) parseDataField(typ string, buf string) (gui.WidgetData, bool) {
 		}
 		d2 := p.widgets.staticText
 		d2.Center = bool2u32(p.widgets.staticText.Center != 0)
-		return d, true
+		return d
 	}
-	return nil, true
+	return nil
 }
 
 func (p *Parser) parseWindowOrWidget(typ string, id uint, status gui.StatusFlags, px, py, w, h int, drawData *gui.WindowData, data gui.WidgetData, fnc gui.WindowFunc) *gui.Window {

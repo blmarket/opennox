@@ -467,9 +467,6 @@ func (c *Client) nox_xxx_netOnPacketRecvCli48EA70(ind ntype.PlayerInd, data []by
 		} else if n < 0 {
 			return 0 // error
 		}
-		if n == 0 { // safeguard
-			n = 1
-		}
 		if n > len(data) {
 			var buf bytes.Buffer
 			fmt.Fprintf(&buf, "overflow when handling net packet: [%d:%d]\n", n, len(data))

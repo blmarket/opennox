@@ -3,18 +3,25 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/opennox/opennox/v1"
 )
 
+var (
+	runArgs           = opennox.RunArgs
+	osExit            = os.Exit
+	stderr  io.Writer = os.Stderr
+)
+
 func main() {
-	if err := opennox.RunArgs(os.Args); err != nil && err != flag.ErrHelp {
+	if err := runArgs(os.Args); err != nil && err != flag.ErrHelp {
 		if code, ok := err.(opennox.ErrExit); ok {
-			os.Exit(int(code))
+			osExit(int(code))
 		} else {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
+			fmt.Fprintln(stderr, err)
+			osExit(1)
 		}
 	}
 }

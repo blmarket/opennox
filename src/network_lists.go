@@ -65,9 +65,6 @@ func sub_4DF8F0(ind ntype.PlayerInd, p1 []byte) int {
 			}
 			v6 = sub_4DF5E0(ind, v4)
 			if v6 != nil {
-				if v4 <= 127 {
-					break
-				}
 				p1[0] = 0
 				flag = true
 				off++

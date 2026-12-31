@@ -69,13 +69,20 @@ func (player *MoviePlayer) decode() {
 	}
 }
 
+var (
+	newRenderer           = render.New
+	bufferBitsAndChannels = func(b openal.Buffer) (uint32, uint32) {
+		return b.GetBits(), b.GetChannels()
+	}
+)
+
 func NewPlayerWithHandle(file io.ReadSeekCloser, mvSeat seat.Seat, audioDrv ail.Driver) (plr *MoviePlayer, err error) {
 	vqa, err := movies.OpenMovieWithHandle(file)
 	if err != nil {
 		return nil, err
 	}
 
-	rend, err := render.New(mvSeat)
+	rend, err := newRenderer(mvSeat)
 	if err != nil {
 		return nil, err
 	}
@@ -229,7 +236,7 @@ func (player *MoviePlayer) Play() {
 					alSrc.UnqueueBuffers(processedBuffers)
 					finished := 0
 					for _, b := range processedBuffers {
-						bits, chans := b.GetBits(), b.GetChannels()
+						bits, chans := bufferBitsAndChannels(b)
 						if bits == 0 || chans == 0 || bits > 64 {
 							continue // this is a workaround for crashes in case we use buffers incorrectly (see #470)
 						}

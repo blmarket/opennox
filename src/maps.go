@@ -110,12 +110,12 @@ func nox_server_mapRWScriptObject_505A40(cf *cryptfile.CryptFile, a1 unsafe.Poin
 		}
 		return nil
 	}
+	if !cf.ReadOnly() {
+		return fmt.Errorf("unexpected crypt file state")
+	}
 	v10, _ := cf.ReadU16()
 	if int16(v10) < 1 {
 		return fmt.Errorf("unsupported version: %d", v10)
-	}
-	if !cf.ReadOnly() {
-		return fmt.Errorf("unexpected crypt file state")
 	}
 	f, err := ifs.Create(fname)
 	if err != nil {
@@ -441,11 +441,11 @@ func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 *image.
 			return fmt.Errorf("cannot write upd object %s", obj.String())
 		}
 	}
-	if noxflags.HasGame(noxflags.GameFlag22) || !noxflags.HasGame(noxflags.GameHost) || noxflags.HasGame(noxflags.GameFlag23) || legacy.Sub_51DED0() != 0 {
-		cf.WriteU16(0)
-		return nil
+	if !noxflags.HasGame(noxflags.GameFlag22) && noxflags.HasGame(noxflags.GameHost) && !noxflags.HasGame(noxflags.GameFlag23) {
+		legacy.Sub_51DED0()
 	}
-	return fmt.Errorf("object write failed")
+	cf.WriteU16(0)
+	return nil
 }
 
 func sub_4280E0(pt image.Point, a2p *image.Point) bool {

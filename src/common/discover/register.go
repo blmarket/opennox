@@ -12,8 +12,9 @@ import (
 	"github.com/opennox/libs/log"
 )
 
-const (
-	lobbyInterval = lobby.DefaultTimeout / 3
+var (
+	lobbyInterval     = lobby.DefaultTimeout / 3
+	xwisRetryInterval = 3 * time.Second
 )
 
 var (
@@ -140,13 +141,13 @@ func (s *RegServer) doXWIS(ctx context.Context) error {
 		select {
 		case <-ctx.Done():
 			return nil
-		case <-time.After(3 * time.Second):
+		case <-time.After(xwisRetryInterval):
 		}
 	}
 }
 
 func (s *RegServer) xwisReopenAndLoop(ctx context.Context) error {
-	cli, err := xwis.NewClient(ctx, "", "")
+	cli, err := newXWISClient(ctx, "", "")
 	if err != nil {
 		return err
 	}
@@ -159,7 +160,7 @@ func (s *RegServer) xwisReopenAndLoop(ctx context.Context) error {
 			select {
 			case <-ctx.Done():
 				return nil
-			case <-time.After(3 * time.Second):
+			case <-time.After(xwisRetryInterval):
 			}
 			continue
 		}
@@ -173,7 +174,7 @@ func (s *RegServer) xwisReopenAndLoop(ctx context.Context) error {
 
 }
 
-func (s *RegServer) xwisUpdateLoop(ctx context.Context, game *xwis.Game) error {
+func (s *RegServer) xwisUpdateLoop(ctx context.Context, game xwisGame) error {
 	for {
 		select {
 		case <-ctx.Done():

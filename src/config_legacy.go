@@ -10,7 +10,6 @@ import (
 
 	"github.com/opennox/libs/cfg"
 	"github.com/opennox/libs/common"
-	"github.com/opennox/libs/env"
 	"github.com/opennox/libs/ifs"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -52,7 +51,7 @@ func noxConfigRead(path string, skip bool) error {
 
 func nox_common_readcfgfile(path string, skip bool) error {
 	c := noxClient
-	if env.IsE2E() {
+	if isE2EFunc() {
 		c.ctrl.Reset()
 		return parseLegacyConfig(strings.NewReader(e2eInputConf), skip)
 	}
@@ -594,9 +593,7 @@ func configParseVolume(val string, ind VolumeControl) error {
 	if err != nil {
 		return err
 	}
-	if v < 0 {
-		v = 0
-	} else if v > VolumeMax {
+	if v > VolumeMax {
 		v = VolumeMax
 	}
 	configSetVolume(int(v), ind)
@@ -661,9 +658,11 @@ func sub_432E50(val string, ind int) error {
 	return nil
 }
 
+var parseConfigHotkeysLine = nox_client_parseConfigHotkeysLine
+
 func nox_common_skipcfgfile_4331E0(sect cfg.Section, skip bool) error {
 	for _, kv := range sect {
-		if nox_client_parseConfigHotkeysLine(kv.Key, kv.Value) == 0 {
+		if parseConfigHotkeysLine(kv.Key, kv.Value) == 0 {
 			return fmt.Errorf("cannot parse binding %s: %q", kv.Key, kv.Value)
 		}
 	}
@@ -671,7 +670,7 @@ func nox_common_skipcfgfile_4331E0(sect cfg.Section, skip bool) error {
 }
 
 func writeConfigLegacy(path string) error {
-	if env.IsE2E() {
+	if isE2EFunc() {
 		return nil
 	}
 	configLog.Printf("writing legacy: %q", path)

@@ -105,6 +105,10 @@ func nox_client_joinGame_438A90() int {
 	return 1
 }
 
+var (
+	networkSendToServer = sendToServer
+)
+
 func nox_client_joinGame() error {
 	serialNumber, _ := serial.Serial()
 	save := clientCurSave()
@@ -126,7 +130,7 @@ func nox_client_joinGame() error {
 	addr := legacy.Nox_client_getServerAddr_43B300()
 	port := legacy.ClientGetServerPort()
 	netstr.Log.Printf("join server: %s:%d", addr.String(), port)
-	return req.Send(sendToServer, netip.AddrPortFrom(addr, uint16(port)))
+	return req.Send(networkSendToServer, netip.AddrPortFrom(addr, uint16(port)))
 }
 
 func sendServerPassword(addr netip.AddrPort, data []byte) (int, error) {
@@ -166,6 +170,14 @@ func (c *Client) clientSendInput(pli ntype.PlayerInd) bool {
 	return true
 }
 
+func mustAppendNetMsg(msg netmsg.Message) []byte {
+	buf, err := netmsg.Append(nil, msg)
+	if err != nil {
+		panic(err)
+	}
+	return buf
+}
+
 func (c *Client) clientSendInputMouse(pli ntype.PlayerInd, mp image.Point) bool {
 	sp := legacy.Nox_xxx_spriteGetMB_476F80()
 	if sp != nil {
@@ -176,13 +188,10 @@ func (c *Client) clientSendInputMouse(pli ntype.PlayerInd, mp image.Point) bool 
 	}
 	c.netPrevMouse = mp
 
-	buf, err := netmsg.Append(nil, &noxnet.MsgMouse{
+	buf := mustAppendNetMsg(&noxnet.MsgMouse{
 		X: uint16(mp.X),
 		Y: uint16(mp.Y),
 	})
-	if err != nil {
-		panic(err)
-	}
 	return c.srv.NetList.AddToMsgListCli(pli, netlist.Kind0, buf)
 }
 
@@ -280,17 +289,8 @@ func noxnetJoinCheck(p *noxnet.MsgServerTryJoin, a4a bool, add func(pid ntype.Pl
 	sst := getServerSettings()
 	getSettings2ByInd(0)
 
-	// TODO: This code is disabled because it causes issues with players reconnecting to the server.
+	// TODO: Duplicate serial check is disabled because it causes issues with players reconnecting to the server.
 	//       For some reason the player record gets stuck in the server's player list, so this check fails.
-	if false {
-		for it := s.Players.First(); it != nil; it = s.Players.Next(it) {
-			if byte(it.Field2135) == p.Unk95 {
-				if it.Serial() == p.Serial {
-					return &noxnet.MsgServerError{Err: noxnet.ErrDupSerial}
-				}
-			}
-		}
-	}
 
 	if vers := NoxVersion(p.Version); vers != NOX_CLIENT_VERS_CODE {
 		return &noxnet.MsgServerError{Err: noxnet.ErrWrongVer}
@@ -452,22 +452,16 @@ func sub_43CF70() {
 func (s *Server) sendSettings(u *server.Object) {
 	pl := u.ControllingPlayer()
 	{
-		buf, err := netmsg.Append(nil, &noxnet.MsgFullTimestamp{
+		buf := mustAppendNetMsg(&noxnet.MsgFullTimestamp{
 			T: noxnet.Timestamp(s.Frame()),
 		})
-		if err != nil {
-			panic(err)
-		}
 		s.NetList.AddToMsgListCli(pl.PlayerIndex(), netlist.Kind1, buf)
 	}
 	{
-		buf, err := netmsg.Append(nil, &noxnet.MsgJoinData{
+		buf := mustAppendNetMsg(&noxnet.MsgJoinData{
 			NetCode: noxnet.NetCode(s.GetUnitNetCode(u)),
 			Unk2:    uint32(pl.Field2068),
 		})
-		if err != nil {
-			panic(err)
-		}
 		s.NetList.AddToMsgListCli(pl.PlayerIndex(), netlist.Kind1, buf)
 		legacy.Sub_4161E0()
 	}
@@ -514,28 +508,22 @@ func (s *Server) sendSettings(u *server.Object) {
 		s.Nox_xxx_netSendBySock_4DDDC0(pl.PlayerIndex())
 	}
 	{
-		buf, err := netmsg.Append(nil, &noxnet.MsgUseMap{
+		buf := mustAppendNetMsg(&noxnet.MsgUseMap{
 			MapName: binenc.String{Value: s.nox_server_currentMapGetFilename_409B30()},
 			CRC:     nox_xxx_mapCrcGetMB_409B00(),
 			T:       noxnet.Timestamp(s.Frame()),
 		})
-		if err != nil {
-			panic(err)
-		}
 		s.NetStr.ByPlayer(pl).SendReliable(buf)
 		legacy.Sub_4DDE10(pl.Index(), pl)
 	}
 }
 
 func (s *Server) nox_xxx_netUseMap_4DEE00(mname string, crc uint32) {
-	pck, err := netmsg.Append(nil, &noxnet.MsgUseMap{
+	pck := mustAppendNetMsg(&noxnet.MsgUseMap{
 		MapName: binenc.String{Value: mname},
 		CRC:     crc,
 		T:       noxnet.Timestamp(s.Frame()),
 	})
-	if err != nil {
-		panic(err)
-	}
 	for pl := s.Players.First(); pl != nil; pl = s.Players.Next(pl) {
 		u := pl.PlayerUnit
 		if u == nil {

@@ -26,25 +26,12 @@ func Tokenize(data []byte) []Token {
 			space := data[off : off+int(sz)]
 			out = append(out, Token{Pos: off, Lit: string(space)})
 		}
-		t := Token{Pos: f.Offset(pos), Tok: tok, Lit: lit}
-		added := false
-		if n := len(out); n != 0 {
-			prev := &out[n-1]
-			if tok == token.COMMENT && prev.Tok == token.SEMICOLON && prev.Lit == "\n" && prev.Pos == f.Offset(pos) {
-				*prev = t
-				added = true
-			}
-		}
-		if !added {
-			out = append(out, t)
-		}
+		out = append(out, Token{Pos: f.Offset(pos), Tok: tok, Lit: lit})
 		cur = pos
 		if tok.IsLiteral() || tok.IsKeyword() || tok == token.ILLEGAL || tok == token.COMMENT {
 			cur += token.Pos(len(lit))
-		} else if tok.IsOperator() {
-			cur += token.Pos(len(tok.String()))
 		} else {
-			cur++
+			cur += token.Pos(len(tok.String()))
 		}
 	}
 	if sz := f.Pos(len(data)) - cur; sz > 0 {

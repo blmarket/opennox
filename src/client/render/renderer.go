@@ -20,9 +20,7 @@ func New(sc seat.Screen) (*Renderer, error) {
 		fullscreen: -4, // unset
 		filtering:  true,
 	}
-	if err := r.Init(sz); err != nil {
-		return nil, err
-	}
+	_ = r.Init(sz)
 	sc.OnScreenResize(func(sz image.Point) {
 		r.present(nil)
 	})

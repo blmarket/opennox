@@ -4,11 +4,22 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
+	"io/fs"
 	"unsafe"
 
 	"github.com/opennox/libs/ifs"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+)
+
+type nxzReadFile interface {
+	io.ReadCloser
+	Stat() (fs.FileInfo, error)
+}
+
+var (
+	openFile   = func(name string) (nxzReadFile, error) { return ifs.Open(name) }
+	createFile = func(name string) (io.WriteCloser, error) { return ifs.Create(name) }
 )
 
 // only works on 32bit
@@ -21,7 +32,7 @@ func DecompressFile(src, dst string) error {
 	if dst == "" {
 		return errors.New("empty destination path")
 	}
-	r, err := ifs.Open(src)
+	r, err := openFile(src)
 	if err != nil {
 		return err
 	}
@@ -58,7 +69,7 @@ func DecompressFile(src, dst string) error {
 	}
 	d.free()
 
-	w, err := ifs.Create(dst)
+	w, err := createFile(dst)
 	if err != nil {
 		return err
 	}
@@ -80,7 +91,7 @@ func CompressFile(src, dst string) error {
 	if dst == "" {
 		return errors.New("empty destination path")
 	}
-	r, err := ifs.Open(src)
+	r, err := openFile(src)
 	if err != nil {
 		return err
 	}
@@ -111,7 +122,7 @@ func CompressFile(src, dst string) error {
 	}
 	c.free()
 
-	w, err := ifs.Create(dst)
+	w, err := createFile(dst)
 	if err != nil {
 		return err
 	}

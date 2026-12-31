@@ -37,11 +37,13 @@ var (
 	fVerbose = flag.Bool("v", false, "verbose mode")
 )
 
+var exitFunc = os.Exit
+
 func main() {
 	flag.Parse()
 	if err := build(flag.Args()); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		exitFunc(1)
 	}
 }
 

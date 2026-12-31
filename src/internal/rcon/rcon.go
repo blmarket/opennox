@@ -26,8 +26,10 @@ import (
 )
 
 var (
-	rconLog        = log.New("rcon")
-	errInvalidPass = errors.New("invalid user name or password")
+	rconLog          = log.New("rcon")
+	errInvalidPass   = errors.New("invalid user name or password")
+	generateRSAKey   = rsa.GenerateKey
+	newSignerFromKey = ssh.NewSignerFromKey
 )
 
 type Options struct {
@@ -119,7 +121,7 @@ func (rc *Server) loadKey(path string) error {
 	if err != nil {
 		return err
 	}
-	sign, err := ssh.NewSignerFromKey(pk)
+	sign, err := newSignerFromKey(pk)
 	if err != nil {
 		return err
 	}
@@ -140,7 +142,7 @@ func (rc *Server) readKey(path string) (*rsa.PrivateKey, error) {
 }
 
 func (rc *Server) genKey(path string) (*rsa.PrivateKey, error) {
-	pk, err := rsa.GenerateKey(rand.Reader, 4096)
+	pk, err := generateRSAKey(rand.Reader, 4096)
 	if err != nil {
 		return nil, err
 	}

@@ -83,22 +83,24 @@ func (c *guiConsole) Handle(ctx context.Context, r slog.Record) error {
 	}
 	const logFlags = log.PrintSys
 	var buf strings.Builder
-	if err := log.PrintRecord(&buf, logFlags, r); err != nil {
-		return err
-	}
-	cl := console.ColorLightYellow
-	switch r.Level {
-	case slog.LevelDebug:
-		cl = console.ColorDarkGrey
-	case slog.LevelInfo:
-		cl = console.ColorLightGrey
-	case slog.LevelWarn:
-		cl = console.ColorYellow
-	case slog.LevelError:
-		cl = console.ColorRed
-	}
-	c.Print(cl, buf.String())
+	_ = log.PrintRecord(&buf, logFlags, r)
+	c.Print(consoleLogColor(r.Level), buf.String())
 	return nil
+}
+
+func consoleLogColor(level slog.Level) console.Color {
+	switch level {
+	case slog.LevelDebug:
+		return console.ColorDarkGrey
+	case slog.LevelInfo:
+		return console.ColorLightGrey
+	case slog.LevelWarn:
+		return console.ColorYellow
+	case slog.LevelError:
+		return console.ColorRed
+	default:
+		return console.ColorLightYellow
+	}
 }
 
 func (c *guiConsole) Print(cl console.Color, str string) {

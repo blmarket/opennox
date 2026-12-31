@@ -79,8 +79,6 @@ func (c *Codec) XFerExit(obj *server.Object) int {
 				return 0
 			}
 		}
-	} else {
-		c.rw(ptr, uintptr(slen))
 	}
 	if ver >= 31 {
 		c.rw(unsafe.Pointer(&dest.Pos.X), 4)

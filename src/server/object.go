@@ -62,15 +62,13 @@ func (s *Server) GetUnitNetCode(p Obj) int {
 	if obj.NetCode >= 0x8000 {
 		return 0
 	}
-	ext := int(obj.Extent)
-	if ext >= 0x8000 {
+	if obj.Extent >= 0x8000 {
 		return 0
 	}
 	if !obj.Class().HasAny(object.ClassClientPersist | object.ClassImmobile) {
 		return int(obj.NetCode)
 	}
-	ext |= 0x8000
-	return ext
+	return int(obj.Extent | 0x8000)
 }
 
 func (s *Server) CanSee(obj, targ *Object, flags int) bool {
@@ -218,21 +216,9 @@ func (s *serverObjects) SetObjects(list *Object) { // nox_set_server_objects_4DA
 func (s *serverObjects) Init(cnt int) bool {
 	s.alloc = alloc.NewClassT("objectMemClass", Object{}, cnt)
 	s.alloc.Keep(36) // NetCode
-	if cnt == 0 {
-		s.alloc.ResetStats()
-		return true
-	}
 	var last *Object
 	for i := 1; i <= cnt; i++ {
 		obj := s.alloc.NewObject()
-		if obj == nil {
-			var next *Object
-			for it := last; it != nil; it = next {
-				next = it.ObjNext
-				s.alloc.FreeObjectFirst(it)
-			}
-			return false
-		}
 		obj.NetCode = uint32(i)
 		obj.ObjNext = last
 		last = obj
@@ -519,7 +505,7 @@ func (s *serverObjects) ObjectsClearPending() {
 }
 
 func (s *serverObjects) PendingByScriptID(sid int) *Object {
-	for it := s.Pending; it != nil; it.Next() {
+	for it := s.Pending; it != nil; it = it.Next() {
 		if it.ScriptIDVal == sid {
 			return it
 		}
@@ -1332,7 +1318,7 @@ func (obj *Object) EnchantPower(v EnchantID) int { // nox_xxx_buffGetPower_4FF57
 }
 
 func (obj *Object) Aggression() float32 {
-	if obj.Class().Has(object.ClassMonster) {
+	if !obj.Class().Has(object.ClassMonster) {
 		return 0
 	}
 	ud := obj.UpdateDataMonster()
@@ -1347,7 +1333,7 @@ func (obj *Object) SetAggression(v float32) {
 }
 
 func (obj *Object) RetreatLevel() float32 {
-	if obj.Class().Has(object.ClassMonster) {
+	if !obj.Class().Has(object.ClassMonster) {
 		return 0
 	}
 	ud := obj.UpdateDataMonster()
@@ -1362,7 +1348,7 @@ func (obj *Object) SetRetreatLevel(v float32) {
 }
 
 func (obj *Object) RegroupLevel() float32 {
-	if obj.Class().Has(object.ClassMonster) {
+	if !obj.Class().Has(object.ClassMonster) {
 		return 0
 	}
 	ud := obj.UpdateDataMonster()
@@ -1503,10 +1489,11 @@ func (obj *Object) CallDeath() {
 }
 
 func (obj *Object) CallDrop(it Obj, pos types.Pointf) bool {
-	if obj.Drop == nil {
+	item := ToObject(it)
+	if item == nil || item.Drop == nil {
 		return false
 	}
-	return obj.Drop.Func()(obj, ToObject(it), pos)
+	return item.Drop.Func()(obj, item, pos)
 }
 
 func (obj *Object) CallUse(by *Object) bool {

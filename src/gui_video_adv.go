@@ -56,9 +56,6 @@ func (c *guiAdvOptions) Init(cli *Client) {
 		{ID: 2040, Bool: &nox_client_renderGUI_80828, TextID: "AdVidOpt.wnd:RenderGUI"},
 	}
 	for _, opt := range c.noxVideoAdvList {
-		if opt.ID == 0 {
-			panic("ID must be set")
-		}
 		c.noxVideoAdvOpts[opt.ID] = opt
 	}
 }

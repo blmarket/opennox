@@ -109,10 +109,7 @@ func (s *Server) nox_xxx_replayStopReadMB_4D3530() {
 
 func nox_xxx_replay_4D3860(pi *PlayerOpts) error {
 	if noxflags.HasEngine(noxflags.EngineReplayWrite) && replay.writer != nil {
-		data, err := pi.MarshalBinary()
-		if err != nil {
-			return err
-		}
+		data, _ := pi.MarshalBinary()
 		if err := replay.writer.WriteRandCounter(noxServer.Rand.Logic.Index()); err != nil {
 			return err
 		}

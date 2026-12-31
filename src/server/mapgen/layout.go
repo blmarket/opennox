@@ -721,9 +721,6 @@ func (g *Generator) PlaceAdjacentDoors() {
 									g.LinkWaypointsAt(&wpA, &wpB)
 									if side == 1 {
 										g.AddRoomPoint(r, &wpB)
-										if neighbor.Kind == 1 {
-											g.AddRoomPoint(neighbor, &wpA)
-										}
 									} else {
 										g.AddRoomPoint(r, &wpA)
 										if neighbor.Kind == 1 {
@@ -832,9 +829,6 @@ func (g *Generator) PlaceAdjacentDoors() {
 										}
 									} else {
 										g.AddRoomPoint(r, &wpA)
-										if neighbor.Kind == 1 {
-											g.AddRoomPoint(neighbor, &wpB)
-										}
 									}
 									LinkRoom(r, neighbor, side)
 									LinkRoom(neighbor, r, g.OppositeDir(side))
@@ -1458,7 +1452,7 @@ func (g *Generator) ConnectPrefabExit(prefab *Prefab, side int32, room *Room) in
 			}
 		}
 		return 0
-	case 3:
+	default: // side == 3
 		dst.X = room.GridPos.X + room.Width - 1
 		span := room.Width - width
 		dst.Y = room.GridPos.Y + room.Height/2
@@ -1492,8 +1486,6 @@ func (g *Generator) ConnectPrefabExit(prefab *Prefab, side int32, room *Room) in
 				dst.X = room.GridPos.X
 			}
 		}
-		return 0
-	default:
 		return 0
 	}
 }

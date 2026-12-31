@@ -16,7 +16,8 @@ import (
 )
 
 var (
-	ErrLobbyNoSocket = errors.New("no broadcast socket")
+	ErrLobbyNoSocket   = errors.New("no broadcast socket")
+	waitServerResponse = (*netstr.Client).WaitServerResponse
 )
 
 type CurPlayerInfo struct {
@@ -56,7 +57,7 @@ func (c *Client) Nox_xxx_cliSendCancelMap_43CAB0() int {
 	var data [1]byte
 	data[0] = byte(netmsg.MSG_CANCEL_MAP)
 	seq, _ := c.Conn.SendReliable(data[:])
-	if c.Conn.WaitServerResponse(seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
+	if waitServerResponse(c.Conn, seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
 		return 0
 	}
 	c.Server.NetList.ResetByInd(server.HostPlayerIndex, netlist.Kind0)
@@ -67,7 +68,7 @@ func (c *Client) Nox_xxx_netSendIncomingClient_43CB00() int {
 	var data [1]byte
 	data[0] = byte(netmsg.MSG_INCOMING_CLIENT)
 	seq, _ := c.Conn.SendReliable(data[:])
-	if c.Conn.WaitServerResponse(seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
+	if waitServerResponse(c.Conn, seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
 		return 0
 	}
 	c.Server.NetList.ResetByInd(server.HostPlayerIndex, netlist.Kind0)
@@ -78,7 +79,7 @@ func (c *Client) Nox_xxx_cliSendOutgoingClient_43CB50() int {
 	var data [1]byte
 	data[0] = byte(netmsg.MSG_OUTGOING_CLIENT)
 	seq, _ := c.Conn.SendReliable(data[:])
-	if c.Conn.WaitServerResponse(seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
+	if waitServerResponse(c.Conn, seq, 20, netstr.RecvNoHooks|netstr.RecvJustOne) != 0 {
 		return 0
 	}
 	c.Conn.RecvLoop(true)
@@ -129,7 +130,7 @@ func (c *Client) OnClientPacketOpSub(pli ntype.PlayerInd, op netmsg.Op, data []b
 		if err != nil {
 			return 0, false, err
 		}
-		c.Server.NetXfer.Handle(server.XferConn{c.Conn}, c.Server.FrameTS(), p.Msg)
+		c.Server.NetXfer.Handle(server.XferConn{Conn: c.Conn}, c.Server.FrameTS(), p.Msg)
 		return 1 + n, true, nil
 	}
 	return 0, false, nil

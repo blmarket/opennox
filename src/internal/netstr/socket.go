@@ -17,10 +17,6 @@ func GetAddr(addr net.Addr) netip.AddrPort {
 	case nil:
 	case interface{ AddrPort() netip.AddrPort }:
 		return a.AddrPort()
-	case *net.TCPAddr:
-		return a.AddrPort()
-	case *net.UDPAddr:
-		return a.AddrPort()
 	default:
 		Log.Printf("unsupported address type: %T", a)
 	}
@@ -46,9 +42,11 @@ func Listen(addr netip.AddrPort) (*net.UDPConn, error) {
 	return listen(Log, addr)
 }
 
+var listenUDP = net.ListenUDP
+
 func listen(log *log.Logger, addr netip.AddrPort) (*net.UDPConn, error) {
 	log.Printf("listen udp %s", addr)
-	l, err := net.ListenUDP("udp4", net.UDPAddrFromAddrPort(addr))
+	l, err := listenUDP("udp4", net.UDPAddrFromAddrPort(addr))
 	if err != nil {
 		return nil, err
 	}

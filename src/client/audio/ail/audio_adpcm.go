@@ -66,7 +66,6 @@ func (d *adpcmDecoder) Decode(out []int16) (int, bool) {
 		return 0, false
 	}
 
-	hasErr := false
 	if d.buffered < blockSize {
 		remaining, _ := d.r.ChunkSize()
 		if remaining == 0 {
@@ -75,9 +74,8 @@ func (d *adpcmDecoder) Decode(out []int16) (int, bool) {
 		if remaining > blockSize-d.buffered {
 			remaining = blockSize - d.buffered
 		}
-		n, err := d.r.ReadFull(d.buffer[d.buffered : d.buffered+remaining])
+		n, _ := d.r.ReadFull(d.buffer[d.buffered : d.buffered+remaining])
 		d.buffered += n
-		hasErr = err != nil
 	}
 
 	if d.channels == 1 {
@@ -95,9 +93,6 @@ func (d *adpcmDecoder) Decode(out []int16) (int, bool) {
 		samples = (d.samples - d.position) * d.channels
 	}
 	d.position += samples / d.channels
-	if samples == 0 && hasErr {
-		return 0, false
-	}
 	return samples, true
 }
 

@@ -8,6 +8,8 @@ import (
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
+var memFileReadFull = io.ReadFull
+
 func LoadMemFile(path string, key int) (*MemFile, error) {
 	f, err := BinfileOpen(path, ReadOnly)
 	if err != nil {
@@ -21,7 +23,7 @@ func LoadMemFile(path string, key int) (*MemFile, error) {
 	sz := f.Written()
 	f.FileSeek(0, io.SeekStart)
 	data, _ := alloc.Make([]byte{}, sz)
-	_, err = io.ReadFull(f, data)
+	_, err = memFileReadFull(f, data)
 	if err != nil {
 		return nil, err
 	}

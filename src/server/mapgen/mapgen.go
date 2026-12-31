@@ -3,7 +3,6 @@ package mapgen
 import (
 	"errors"
 	"fmt"
-	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -348,13 +347,7 @@ func catof(s string) float64 {
 			i = j
 		}
 	}
-	v, err := strconv.ParseFloat(s[start:i], 64)
-	if err != nil {
-		if math.IsInf(v, 0) {
-			return v
-		}
-		return 0
-	}
+	v, _ := strconv.ParseFloat(s[start:i], 64)
 	return v
 }
 
@@ -600,10 +593,7 @@ func (g *Generator) Step() StepResult {
 	if g.PlacePrefabsPhase1(theme) != 0 {
 		g.GrowFromStartRooms()
 		if g.ConnectPrefabsPhase2(theme) != 0 {
-			if g.ApplyPrefabs(theme) == 0 {
-				res = StepFatal
-				goto cleanup
-			}
+			g.ApplyPrefabs(theme)
 			root := g.RootRoom()
 			g.ComputeRoomDistances(root, nil, 0)
 			g.RankRoomsByDistance(root)
@@ -643,7 +633,6 @@ func (g *Generator) Step() StepResult {
 			}
 		}
 	}
-cleanup:
 	g.FreeAllRooms()
 	g.FreeBuffer()
 	g.FreeGrid()

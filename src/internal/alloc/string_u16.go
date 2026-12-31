@@ -42,11 +42,14 @@ func InternCString16(s string) *uint16 {
 	}
 	smu16.Lock()
 	defer smu16.Unlock()
-	p = strings16[s]
-	if p != nil {
+	return internCString16Locked(s)
+}
+
+func internCString16Locked(s string) *uint16 {
+	if p := strings16[s]; p != nil {
 		return p
 	}
-	p, _ = CString16(s)
+	p, _ := CString16(s)
 	strings16[s] = p
 	return p
 }

@@ -20,10 +20,14 @@ var (
 	apiTokens = make(map[string]struct{})
 )
 
-func init() {
+func loadAPITokenEnv() {
 	if tok := os.Getenv("NOX_API_TOKEN"); tok != "" {
 		apiTokens[tok] = struct{}{}
 	}
+}
+
+func init() {
+	loadAPITokenEnv()
 	const pref = "/api/v0/game"
 	var token string
 	configStrPtr("server.api_token", "NOX_API_TOKEN", "", &token)

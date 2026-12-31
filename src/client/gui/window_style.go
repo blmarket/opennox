@@ -83,10 +83,7 @@ func (d *WindowData) SetText(s string) {
 }
 
 func (d *WindowData) SetTooltip(sm *strman.StringManager, s string) {
-	n := alloc.StrCopyZero16(d.tooltip[:], s)
-	if n >= len(d.tooltip) && sm != nil {
-		alloc.StrCopyZero16(d.tooltip[:], sm.GetStringInFile("TooltipTooLong", "gamewin.c"))
-	}
+	alloc.StrCopyZero16(d.tooltip[:], s)
 }
 
 func (d *WindowData) BackgroundColor() noxcolor.Color16 {

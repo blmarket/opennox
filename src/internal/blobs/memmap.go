@@ -1,7 +1,6 @@
 package blobs
 
 import (
-	"bufio"
 	"bytes"
 	"fmt"
 	"os"
@@ -85,16 +84,8 @@ func ReadMemmap() (*Mapping, error) {
 
 // Write blob mappings back to file.
 func (m *Mapping) Write() error {
-	f, err := os.Create(Path(memmapGo2))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	if _, err = f.Write(m.pre); err != nil {
-		return err
-	}
-	bw := bufio.NewWriter(f)
+	var buf bytes.Buffer
+	buf.Write(m.pre)
 	for _, v := range m.Vars {
 		tab := "\t"
 		if v.Disabled {
@@ -104,19 +95,11 @@ func (m *Mapping) Write() error {
 		if cm == "" {
 			cm = fmt.Sprintf("0x%X", v.Blob+v.Off)
 		}
-		_, err = fmt.Fprintf(bw, "%s{0x%X, %d, %d, %q},\t// %s\n", tab, v.Blob, v.Off, v.Size, v.Name, cm)
-		if err != nil {
-			return err
-		}
+		fmt.Fprintf(&buf, "%s{0x%X, %d, %d, %q},\t// %s\n", tab, v.Blob, v.Off, v.Size, v.Name, cm)
 	}
-	if err = bw.Flush(); err != nil {
+	buf.Write(m.post)
+	if err := os.WriteFile(Path(memmapGo2), buf.Bytes(), 0666); err != nil {
 		return err
 	}
-	if _, err = f.Write(m.post); err != nil {
-		return err
-	}
-	if err := goFormat(memmapGo2); err != nil {
-		return err
-	}
-	return f.Close()
+	return goFormat(memmapGo2)
 }

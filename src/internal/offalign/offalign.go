@@ -25,6 +25,11 @@ const (
 	initName    = "GAME_data_init.c"
 )
 
+var (
+	osExit     = os.Exit
+	formatNode = format.Node
+)
+
 func main() {
 	cmd := &cobra.Command{
 		Use:   "offalign",
@@ -51,7 +56,7 @@ func main() {
 	}
 	if err := cmd.Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		osExit(1)
 	}
 }
 
@@ -323,7 +328,7 @@ func offsetAlignGo(path string, data []byte, blob, base, elem, cnt uintptr) []by
 		return nil
 	}
 	var buf bytes.Buffer
-	if err := format.Node(&buf, fset, f); err != nil {
+	if err := formatNode(&buf, fset, f); err != nil {
 		panic(err)
 	}
 	return buf.Bytes()
@@ -466,15 +471,12 @@ func (v *offAligner) alignGo(static uintptr, rest ast.Expr) ast.Expr {
 	n := off / v.elem
 	field := off % v.elem
 	isMul := n != 0 || v.cnt != 0
-	if muly, mulrest := v.getMultExpr(rest); muly != nil {
+	if muly := v.getMultExpr(rest); muly != nil {
 		isMul = true
 		if n != 0 {
 			muly = astAdd(muly, astUint(uint64(n)))
 		}
 		parts = append(parts, astMul(astUint(uint64(v.elem)), muly))
-		if mulrest != nil {
-			parts = append(parts, mulrest)
-		}
 	} else {
 		if n != 0 || isMul {
 			parts = append(parts, astMul(astUint(uint64(v.elem)), astUint(uint64(n))))
@@ -489,59 +491,49 @@ func (v *offAligner) alignGo(static uintptr, rest ast.Expr) ast.Expr {
 	return astAdd(parts...)
 }
 
-func (v *offAligner) getMultExpr(e ast.Expr) (y, r ast.Expr) {
+func (v *offAligner) getMultExpr(e ast.Expr) ast.Expr {
 	switch e := e.(type) {
 	default:
-		return nil, nil
+		return nil
 	case *ast.ParenExpr:
 		return v.getMultExpr(e.X)
 	case *ast.BinaryExpr:
 		switch e.Op {
 		default:
-			return nil, nil
+			return nil
 		case token.MUL:
 			xi, xr := staticExprGo(e.X)
 			yi, yr := staticExprGo(e.Y)
 			if xi*yi == v.elem {
 				if xr != nil || yr != nil {
-					return nil, nil // one of the parts has additive
+					return nil // one of the parts has additive
 				}
-				return astUint(1), nil
+				return astUint(1)
 			}
 			if xi == v.elem && yi == 0 {
 				if xr != nil {
-					return nil, nil // mult has additive
+					return nil // mult has additive
 				}
-				return yr, nil
+				return yr
 			} else if yi == v.elem && xi == 0 {
 				if yr != nil {
-					return nil, nil // mult has additive
+					return nil // mult has additive
 				}
-				return xr, nil
+				return xr
 			}
-			return nil, nil
+			return nil
 		case token.ADD:
-			xy, xr := v.getMultExpr(e.X)
-			yy, yr := v.getMultExpr(e.Y)
+			xy := v.getMultExpr(e.X)
+			yy := v.getMultExpr(e.Y)
 			if xy == nil && yy == nil {
-				return nil, nil
+				return nil
 			}
-			var vy ast.Expr
 			if xy == nil {
-				vy = yy
+				return yy
 			} else if yy == nil {
-				vy = xy
-			} else {
-				vy = astAdd(xy, yy)
+				return xy
 			}
-			if xr == nil && yr == nil {
-				return vy, nil
-			} else if xr == nil {
-				return vy, yr
-			} else if yr == nil {
-				return vy, xr
-			}
-			return vy, astAdd(xr, yr)
+			return astAdd(xy, yy)
 		}
 	}
 }
