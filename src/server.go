@@ -1011,13 +1011,13 @@ func (s *Server) nox_xxx_mapReadSetFlags_4CF990() {
 		mode := noxflags.GameFlag(stt.Field52)
 		if mode.Has(noxflags.GameModeCTF) {
 			gameLog.Println("setting CTF mode")
-			if legacy.Nox_xxx_mapInfoSetCapflag_417EA0() != 0 {
+			if legacy.Nox_xxx_mapInfoSetCapflag_417EA0(!isDedicatedServer) != 0 {
 				noxflags.UnsetGame(noxflags.GameModeMask)
 				noxflags.SetGame(noxflags.GameModeCTF)
 			}
 		} else if mode.Has(noxflags.GameModeFlagBall) {
 			gameLog.Println("setting flagball mode")
-			if legacy.Nox_xxx_mapInfoSetFlagball_417F30() != 0 {
+			if legacy.Nox_xxx_mapInfoSetFlagball_417F30(!isDedicatedServer) != 0 {
 				noxflags.UnsetGame(noxflags.GameModeMask)
 				noxflags.SetGame(noxflags.GameModeFlagBall)
 				s.Spells.Enable(spell.SPELL_WALL, false)

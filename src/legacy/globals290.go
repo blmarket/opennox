@@ -370,9 +370,9 @@ func nox_xxx_cliPlayerRespawn_417680(a1 *server.Player, a2 int8) {
 	}
 }
 
-func nox_xxx_mapInfoSetCapflag_417EA0() int32 {
+func nox_xxx_mapInfoSetCapflag_417EA0(showGUI bool) int32 {
 	v1 := bool2Cint(bool(sub_417EC0()))
-	if v1 != 0 {
+	if v1 != 0 && showGUI {
 		sub_455A50(2)
 	}
 	return v1
@@ -391,11 +391,13 @@ func sub_417EC0() bool {
 	return bool(int32(dword_5d4594_526276) > 0)
 }
 
-func nox_xxx_mapInfoSetFlagball_417F30() int8 {
+func nox_xxx_mapInfoSetFlagball_417F30(showGUI bool) int8 {
 	if !bool(sub_417EC0()) {
 		return 0
 	}
-	sub_455F60()
+	if showGUI {
+		sub_455F60()
+	}
 	return int8(sub_417F50(0))
 }
 

@@ -364,11 +364,11 @@ func Sub_456050() {
 func Nox_xxx_mapFindCrown_4CFC30() {
 	nox_xxx_mapFindCrown_4CFC30()
 }
-func Nox_xxx_mapInfoSetCapflag_417EA0() int {
-	return int(nox_xxx_mapInfoSetCapflag_417EA0())
+func Nox_xxx_mapInfoSetCapflag_417EA0(showGUI bool) int {
+	return int(nox_xxx_mapInfoSetCapflag_417EA0(showGUI))
 }
-func Nox_xxx_mapInfoSetFlagball_417F30() int {
-	return int(nox_xxx_mapInfoSetFlagball_417F30())
+func Nox_xxx_mapInfoSetFlagball_417F30(showGUI bool) int {
+	return int(nox_xxx_mapInfoSetFlagball_417F30(showGUI))
 }
 func Nox_xxx_mapInfoSetKotr_4180D0() int {
 	return int(nox_xxx_mapInfoSetKotr_4180D0())

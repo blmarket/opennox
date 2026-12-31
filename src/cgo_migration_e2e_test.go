@@ -283,6 +283,27 @@ func TestE2EPureGoDedicatedServer(t *testing.T) {
 		}
 	}
 
+	// Map loading rewrites nc.obj. Keep the installation intact for other tests.
+	dataDir := filepath.Join(tmpDir, "data")
+	if err := os.CopyFS(dataDir, os.DirFS(noxData)); err != nil {
+		t.Fatalf("copy game data: %v", err)
+	}
+
+	// Each mode needs a fresh server because mode switches are restricted.
+	cases := []struct{ target, mode string }{
+		{"estate", "arena"},
+		{"capflag", "ctf"},
+		{"flagball", "flagball"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.target, func(t *testing.T) {
+			testDedicatedMap(t, binPath, dataDir, tc.target, tc.mode)
+		})
+	}
+}
+
+func testDedicatedMap(t *testing.T, binPath, noxData, target, mode string) {
+	tmpDir := t.TempDir()
 	// 3. Boot the pure-Go server against real Nox data.
 	port := allocFreeDualPort(t)
 	cfgPath := filepath.Join(tmpDir, "opennox.yml")
@@ -389,14 +410,14 @@ func TestE2EPureGoDedicatedServer(t *testing.T) {
 		t.Fatalf("UDP discover name after set = %q, want PureGoE2E", udpName)
 	}
 
-	// 7. Switch map to estate -> exercises map teardown, reload, object spawning, ccall callbacks.
-	postAPI(t, httpClient, baseURL+"/map", apiToken, "estate")
-	info = waitForInfo("estate map load", func(info *e2eGameInfoResp) bool {
-		return strings.HasPrefix(info.Map, "estate")
+	// The reported map can change before the server finishes setting its mode.
+	postAPI(t, httpClient, baseURL+"/map", apiToken, target)
+	info = waitForInfo(target+" map load", func(info *e2eGameInfoResp) bool {
+		return strings.TrimSuffix(info.Map, ".map") == target && (mode == "" || info.Mode == mode)
 	})
 	udpMap, _ = queryUDPDiscover(t, port, [4]byte{0xca, 0xfe, 0xba, 0xbe})
-	if !strings.HasPrefix(udpMap, "estate") {
-		t.Fatalf("UDP discover map after switch = %q, want estate", udpMap)
+	if strings.TrimSuffix(udpMap, ".map") != target {
+		t.Fatalf("UDP discover map after switch = %q, want %s", udpMap, target)
 	}
 	t.Logf("after map switch: info=%+v udpMap=%q", info, udpMap)
 

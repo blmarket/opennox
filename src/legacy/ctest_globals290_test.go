@@ -27,9 +27,9 @@ func ctest290PlayerByName(s *uint16) unsafe.Pointer {
 func ctest290CliPlayerRespawn(a1 *server.Player, a2 int8) {
 	nox_xxx_cliPlayerRespawn_417680(a1, int8(a2))
 }
-func ctest290MapInfoSetCapflag() int       { return int(nox_xxx_mapInfoSetCapflag_417EA0()) }
+func ctest290MapInfoSetCapflag() int       { return int(nox_xxx_mapInfoSetCapflag_417EA0(true)) }
 func ctest290Sub417EC0() bool              { return bool(sub_417EC0()) }
-func ctest290MapInfoSetFlagball() int8     { return int8(nox_xxx_mapInfoSetFlagball_417F30()) }
+func ctest290MapInfoSetFlagball() int8     { return int8(nox_xxx_mapInfoSetFlagball_417F30(true)) }
 func ctest290Sub417F50(a1 int) int         { return int(sub_417F50(int32(a1))) }
 func ctest290Sub4181F0(a1 int)             { sub_4181F0(int32(a1)) }
 func ctest290Sub418390() int               { return int(sub_418390()) }

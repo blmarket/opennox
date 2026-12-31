@@ -10,6 +10,7 @@ import (
 
 	"github.com/opennox/libs/cfg"
 	"github.com/opennox/libs/client/keybind"
+	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noximage"
 	"github.com/opennox/libs/player"
 
@@ -447,6 +448,10 @@ func TestDifferentialCtrlEventActionsAndBuffers(t *testing.T) {
 	runB(player.CCQuitMenu)
 	noxflags.UnsetGame(noxflags.GameModeQuest)
 	legacy.Set_dword_5d4594_831260(0)
+
+	// Exercise the missing-save path without reading or overwriting a real autosave.
+	defer datapath.SetData(datapath.Data())
+	datapath.SetData(t.TempDir())
 
 	// CCAutoSave & CCAutoLoad: both 4DCCB0 == 0 and 4DCCB0 != 0
 	noxflags.ResetGame()
