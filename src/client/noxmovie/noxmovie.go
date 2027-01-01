@@ -38,10 +38,25 @@ type MoviePlayer struct {
 	audioBuffers openal.Buffers
 	audioGain    float32
 	stop         chan struct{}
+
+	mu       sync.Mutex
+	playing  bool
+	closed   bool
+	decodeWg sync.WaitGroup
 }
 
 func (player *MoviePlayer) Start() {
-	go player.decode()
+	player.mu.Lock()
+	if player.closed {
+		player.mu.Unlock()
+		return
+	}
+	player.decodeWg.Add(1)
+	player.mu.Unlock()
+	go func() {
+		defer player.decodeWg.Done()
+		player.decode()
+	}()
 }
 
 func (player *MoviePlayer) decode() {
@@ -147,13 +162,8 @@ func NewPlayer(fname string, mvSeat seat.Seat, audioDrv ail.Driver) (plr *MovieP
 	return NewPlayerWithHandle(vqaFile, mvSeat, audioDrv)
 }
 
-func (player *MoviePlayer) Close() {
-	select {
-	case <-player.stop:
-		return
-	default:
-	}
-	close(player.stop)
+func (player *MoviePlayer) releaseResources() {
+	player.decodeWg.Wait()
 	player.file.Close()
 	player.audioSrc.Stop()
 
@@ -161,12 +171,29 @@ func (player *MoviePlayer) Close() {
 	player.audioSrc.Release()
 	if len(player.audioBuffers) > 0 {
 		player.audioBuffers.Delete()
+		player.audioBuffers = nil
 	}
 
 	// Consuming dangling errors
 	_ = openal.Err()
+}
+
+func (player *MoviePlayer) Close() {
+	player.mu.Lock()
+	if player.closed {
+		player.mu.Unlock()
+		return
+	}
+	player.closed = true
+	close(player.stop)
+	shouldRelease := !player.playing
+	player.mu.Unlock()
 
 	player.seat.ReplaceInputs(player.oldInputs)
+
+	if shouldRelease {
+		player.releaseResources()
+	}
 }
 
 func convertSampleToData(samples []wav.Sample, format openal.Format) []byte {
@@ -192,6 +219,25 @@ func (player *MoviePlayer) SetAudioGain(v float32) {
 }
 
 func (player *MoviePlayer) Play() {
+	player.mu.Lock()
+	if player.closed {
+		player.mu.Unlock()
+		return
+	}
+	player.playing = true
+	player.mu.Unlock()
+
+	defer func() {
+		player.mu.Lock()
+		player.playing = false
+		shouldRelease := player.closed
+		player.mu.Unlock()
+
+		if shouldRelease {
+			player.releaseResources()
+		}
+	}()
+
 	// TODO: if we got no audio, we could probably still keep displaying frames...
 	// Note that the frame delays are all calculated based on sound position
 	audioSrc := player.audioSrc.GetSource()
@@ -226,6 +272,12 @@ func (player *MoviePlayer) Play() {
 		defer wg.Done()
 		var freeBuffers openal.Buffers
 		for {
+			select {
+			case <-player.stop:
+				close(framesChan)
+				return
+			default:
+			}
 			select {
 			case <-player.stop:
 				close(framesChan)
@@ -297,6 +349,11 @@ loop:
 	for {
 		// Process input events.
 		player.seat.InputTick()
+		select {
+		case <-player.stop:
+			break loop
+		default:
+		}
 
 		var nextFrame *Frame
 		// Run until movie player tells us to stop.

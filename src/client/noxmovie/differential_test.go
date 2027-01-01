@@ -539,3 +539,70 @@ func TestDifferentialPlayFullAndEdgeBranches(t *testing.T) {
 		t.Fatalf("OpenMovieWithHandle synthetic: vqa=%v err=%v", vqa, err)
 	}
 }
+
+func TestMovieSkipNoOpenALInvalidName(t *testing.T) {
+	drv := openTestAudioDriver(t)
+	_ = openal.Err()
+
+	vqaBytes := buildSyntheticVQA(500, 22050, 30, 512)
+
+	// Start() and Play() after Close() must be safe no-ops.
+	plrClosed, err := NewPlayerWithHandle(&bytesReadSeekCloser{Reader: bytes.NewReader(vqaBytes)}, newMockSeat(), drv)
+	if err != nil {
+		t.Fatalf("NewPlayerWithHandle: %v", err)
+	}
+	plrClosed.Close()
+	plrClosed.Start()
+	plrClosed.Play()
+
+	// Write a minimal valid WAV file to verify OpenStream succeeds right after skipping a movie
+	// (mirrors music/title.wav opening right after noxlogo.vqa is skipped).
+	wavPath := filepath.Join(t.TempDir(), "title.wav")
+	var wavBuf bytes.Buffer
+	pcm := make([]byte, 2048)
+	wavBuf.WriteString("RIFF")
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint32(36+len(pcm)))
+	wavBuf.WriteString("WAVEfmt ")
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint32(16))
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint16(1))     // PCM
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint16(2))     // stereo
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint32(22050)) // sample rate
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint32(88200)) // byte rate
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint16(4))     // block align
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint16(16))    // bits per sample
+	wavBuf.WriteString("data")
+	_ = binary.Write(&wavBuf, binary.LittleEndian, uint32(len(pcm)))
+	wavBuf.Write(pcm)
+	if err := os.WriteFile(wavPath, wavBuf.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	for i := 0; i < 20; i++ {
+		s := newMockSeat()
+		plr, err := NewPlayerWithHandle(&bytesReadSeekCloser{Reader: bytes.NewReader(vqaBytes)}, s, drv)
+		if err != nil {
+			t.Fatalf("iter %d: NewPlayerWithHandle: %v", i, err)
+		}
+		var ticks int
+		skipAt := (i % 2) + 1 // skip on 1st or 2nd InputTick (before/after first frame CopyBuffer)
+		s.onInputTick = func() {
+			ticks++
+			if ticks == skipAt {
+				// Simulate user pressing a key to skip the movie during playback.
+				s.emit(&seat.KeyboardEvent{Pressed: true})
+			}
+		}
+		plr.Start()
+		plr.Play()
+		plr.Close()
+
+		if err := openal.Err(); err != nil {
+			t.Fatalf("iter %d: dangling OpenAL error after skipping movie: %v", i, err)
+		}
+		st := drv.OpenStream(wavPath)
+		if st == 0 {
+			t.Fatalf("iter %d: OpenStream failed after skipping movie", i)
+		}
+		_ = st.Close()
+	}
+}
