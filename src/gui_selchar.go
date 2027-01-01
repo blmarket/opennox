@@ -24,9 +24,9 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -664,6 +664,39 @@ func nox_savegame_sub_46D580() {
 	sub_413A00(1)
 }
 
+func selectSavedPlayer(save server.SaveGameInfo) {
+	*clientCurSave() = save
+
+	switch clientPlayerInfo().PlayerClass() {
+	case player.Warrior:
+		noxServer.nox_xxx_gameSetMapPath_409D70("war01a.map")
+	case player.Wizard:
+		noxServer.nox_xxx_gameSetMapPath_409D70("wiz01a.map")
+	case player.Conjurer:
+		noxServer.nox_xxx_gameSetMapPath_409D70("con01a.map")
+	}
+	if noxflags.HasGame(noxflags.GameModeCoop) {
+		nox_xxx_gameSetSwitchSolo_4DB220(1)
+		nox_xxx_gameSetNoMPFlag_4DB230(1)
+		mname := alloc.GoStringS(save.MapNameBuf[:])
+		fbase := fmt.Sprintf("%s.map", mname)
+		v22, err := nox_client_checkSaveMapExistsTmp(fbase)
+		if err != nil {
+			v22 = datapath.Maps(mname, fbase)
+		}
+		nox_xxx_gameSetSoloSavePath_4DB270(v22)
+		noxServer.nox_xxx_gameSetMapPath_409D70(fbase)
+		legacy.Nox_xxx_mapLoadOrSaveMB_4DCC70(1)
+		v13, _ := sub41D090(save.Path())
+		noxServer.Objs.SetFirstObjectScriptID(server.ObjectScriptID(v13))
+	} else if sub4D6F30() {
+		sub_4DCE60(int(save.Stage))
+		noxServer.setQuestMapName(alloc.GoStringS(save.MapNameBuf[:]))
+		v14, _ := sub41D090(save.Path())
+		noxServer.Objs.SetFirstObjectScriptID(server.ObjectScriptID(v14))
+	}
+}
+
 func nox_xxx_windowSelCharProc_4A5710(a1 *gui.Window, e gui.WindowEvent) gui.WindowEventResp {
 	switch e := e.(type) {
 	case gui.WindowDestroy:
@@ -710,38 +743,8 @@ func nox_xxx_windowSelCharProc_4A5710(a1 *gui.Window, e gui.WindowEvent) gui.Win
 			saveLog.Printf("loading slot %d: %q (%q, %q)", v10, v20, spath, alloc.GoStringS(sv.MapNameBuf[:]))
 			var v23 server.SaveGameInfo
 			if (!noxflags.HasGame(noxflags.GameModeCoop) || copySaveDir(v20, common.SaveTmp) == nil) && legacy.Sub_41A000(alloc.GoStringS(sv.PathBuf[:]), &v23) != 0 {
-
-				v23d := clientCurSave()
-				*v23d = v23
 				noxClient.GamePopState()
-				switch clientPlayerInfo().PlayerClass() {
-				case player.Warrior:
-					noxServer.nox_xxx_gameSetMapPath_409D70("war01a.map")
-				case player.Wizard:
-					noxServer.nox_xxx_gameSetMapPath_409D70("wiz01a.map")
-				case player.Conjurer:
-					noxServer.nox_xxx_gameSetMapPath_409D70("con01a.map")
-				}
-				if noxflags.HasGame(noxflags.GameModeCoop) {
-					nox_xxx_gameSetSwitchSolo_4DB220(1)
-					nox_xxx_gameSetNoMPFlag_4DB230(1)
-					mname := alloc.GoStringS(sv.MapNameBuf[:])
-					fbase := fmt.Sprintf("%s.map", mname)
-					v22, err := nox_client_checkSaveMapExistsTmp(fbase)
-					if err != nil {
-						v22 = datapath.Maps(mname, fbase)
-					}
-					nox_xxx_gameSetSoloSavePath_4DB270(v22)
-					noxServer.nox_xxx_gameSetMapPath_409D70(fbase)
-					legacy.Nox_xxx_mapLoadOrSaveMB_4DCC70(1)
-					v13, _ := sub41D090(alloc.GoStringS(sv.PathBuf[:]))
-					noxServer.Objs.SetFirstObjectScriptID(server.ObjectScriptID(v13))
-				} else if sub4D6F30() {
-					sub_4DCE60(int(sv.Stage))
-					noxServer.setQuestMapName(alloc.GoStringS(sv.MapNameBuf[:]))
-					v14, _ := sub41D090(alloc.GoStringS(sv.PathBuf[:]))
-					noxServer.Objs.SetFirstObjectScriptID(server.ObjectScriptID(v14))
-				}
+				selectSavedPlayer(v23)
 				sub4A24C0(false)
 				sub_4A50A0()
 				nox_wnd_xxx_1307748.Func13Ptr = nil

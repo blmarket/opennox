@@ -15,6 +15,7 @@ import (
 
 const (
 	BinOpenNox        = "opennox"
+	BinReplay         = "opennox-replay"
 	BinOpenNoxHD      = "opennox-hd"
 	BinOpenNoxDebug   = "opennox-debug"
 	BinOpenNoxHDDebug = "opennox-hd-debug"
@@ -76,6 +77,8 @@ func buildTarget(target string) error {
 		return goBuild("opennox", BinServer, &buildOpts{
 			CGO: false, Tags: []string{"server"},
 		})
+	case BinReplay:
+		return goBuild("opennox", BinReplay, &buildOpts{CGO: true, Tags: []string{"autorecord"}})
 	case BinOpenNox, "client":
 		return goBuild("opennox", BinOpenNox, &buildOpts{
 			CGO: true, GUI: true,

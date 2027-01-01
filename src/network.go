@@ -231,6 +231,9 @@ func (s *Server) nox_xxx_netSendBySock_40EE10(conn *netstr.Conn, ind ntype.Playe
 		if len(data) == 0 {
 			return
 		}
+		if replay.pending != "" && kind == netlist.Kind0 && !noxflags.HasGame(noxflags.GameHost) {
+			s.recordPacket(ind, data)
+		}
 		conn.SendUnreliable(data, false)
 		conn.Flush()
 	})

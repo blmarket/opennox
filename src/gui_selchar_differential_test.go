@@ -59,7 +59,11 @@ func setupDiffCoopSaveWorld(t testing.TB, s *Server) {
 
 func TestDifferentialGUISelCharAndSaveLoad(t *testing.T) {
 	s, c := setupDiffServerClient(t)
+	previousDrawData := c.r.Data()
 	setupDiffGUIRender(t, c, 640, 480)
+	// The save list uses the legacy listbox renderer during the closing animation.
+	legacy.Set_nox_draw_curDrawData_3799572(c.r.Data())
+	t.Cleanup(func() { legacy.Set_nox_draw_curDrawData_3799572(previousDrawData) })
 	setupDiffInput(t, c)
 	s.NetList.Init()
 

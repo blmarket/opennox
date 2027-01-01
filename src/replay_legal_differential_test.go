@@ -6,6 +6,7 @@ import (
 	"errors"
 	"image"
 	"io"
+	"os"
 	"path/filepath"
 	"testing"
 	"unsafe"
@@ -13,6 +14,7 @@ import (
 	noxcolor "github.com/opennox/libs/color"
 	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noximage"
+	"github.com/opennox/libs/noxnet/netmsg"
 
 	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/client/gui"
@@ -63,7 +65,6 @@ func TestDifferentialReplay(t *testing.T) {
 	// No-op paths when writer/reader are nil or flags unset.
 	nox_xxx_replaySaveConsole("ignored")
 	pl := s.Players.NewRaw(255)
-	pl.PlayerInd = 1
 	pl.Active = 1
 	s.nox_xxx_replayWriteMSgMB(pl, []byte{1, 2})
 	if err := nox_xxx_replay_4D3860(&PlayerOpts{}); err != nil {
@@ -95,10 +96,27 @@ func TestDifferentialReplay(t *testing.T) {
 	nox_xxx_replaySaveConsole("") // empty command is no-op
 	nox_xxx_replaySaveConsole(" ")
 	s.SetFrame(3)
-	s.nox_xxx_replayWriteMSgMB(pl, []byte{0x01, 0x02})
+	s.nox_xxx_replayWriteMSgMB(pl, []byte{byte(netmsg.MSG_MOUSE), 123, 0, 200, 1})
 	s.SetFrame(4)
 	nox_xxx_replayWriteFrame_4D39B0()
 	s.nox_xxx_replayStopSave_4D33B0()
+
+	// The original map setter expects a terminated string in the recording.
+	raw, err := os.ReadFile(repPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rd := replaycodec.NewReader(bytes.NewReader(raw))
+	if _, err := rd.ReadRandCounter(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rd.ReadPlayerOpts(); err != nil {
+		t.Fatal(err)
+	}
+	initEvent, err := rd.Next()
+	if err != nil || initEvent.Op != replaycodec.OpInit || initEvent.MapName != s.nox_server_currentMapGetFilename_409B30()+"\x00" {
+		t.Fatalf("recorded map init: %+v, err %v", initEvent, err)
+	}
 
 	// Open and play back the recorded replay file.
 	if err := s.nox_xxx_replayFileOpen_4D34C0(repPath); err != nil {
@@ -113,29 +131,44 @@ func TestDifferentialReplay(t *testing.T) {
 		t.Fatalf("PlayerOpts mismatch: %+v", readOpts)
 	}
 
-	// Frame == 1 matches hdr.Frame == 1 -> returns nil immediately without consuming.
-	s.SetFrame(1)
+	pl.PlayerUnit = &server.Object{}
+	// The next event must remain pending until both frame and phase match.
+	s.SetFrame(0)
 	if err := s.nox_xxx_replayStartReadingOrSaving_4D38D0(); err != nil {
-		t.Fatalf("frame-match playback: %v", err)
+		t.Fatal(err)
 	}
-
-	// Advance frame to 10 so all events have hdr.Frame != s.Frame().
-	s.SetFrame(10)
-	// With a1=true on OpInit -> returns nil (OpInit requires a1=false).
-	if err := s.nox_xxx_replayTickMB(true); err != nil {
-		t.Fatalf("a1=true on OpInit: %v", err)
-	}
-	// With a1=false -> consumes OpInit, then stops at OpConsole (which requires a1=true).
-	if err := s.nox_xxx_replayTickMB(false); err != nil {
-		t.Fatalf("a1=false OpInit: %v", err)
-	}
-	// With a1=true -> consumes OpConsole, then stops at OpMsg (requires a1=false).
-	if err := s.nox_xxx_replayTickMB(true); err != nil {
-		t.Fatalf("a1=true OpConsole: %v", err)
-	}
-	// With a1=false -> consumes OpMsg, OpFrame, then hits io.EOF and stops cleanly.
-	if err := s.nox_xxx_replayTickMB(false); err != nil {
-		t.Fatalf("a1=false to EOF: %v", err)
+	for _, step := range []struct {
+		frame   uint32
+		console bool
+		next    uint32
+	}{
+		{1, true, 1}, {1, false, 2},
+		{2, false, 2}, {2, true, 3},
+		{3, false, 4}, {4, false, 0},
+	} {
+		s.SetFrame(step.frame)
+		if err := s.nox_xxx_replayTickMB(step.console); err != nil {
+			t.Fatalf("frame %d: %v", step.frame, err)
+		}
+		if step.frame == 3 {
+			if pl.CursorVec != image.Pt(123, 456) || pl.Frame3596 != 3 {
+				t.Fatalf("replayed mouse: cursor %v, frame %d", pl.CursorVec, pl.Frame3596)
+			}
+			pl.PlayerUnit = nil
+		}
+		if step.next == 0 {
+			if replay.reader != nil {
+				t.Fatal("playback did not stop at EOF")
+			}
+			break
+		}
+		if replay.reader == nil {
+			t.Fatalf("playback ended early at frame %d", step.frame)
+		}
+		hdr, err := replay.reader.PeekHeader()
+		if err != nil || hdr.Frame != step.next {
+			t.Fatalf("frame %d: pending header %+v, err %v, want frame %d", step.frame, hdr, err, step.next)
+		}
 	}
 
 	// Error paths in nox_xxx_replay_4D3860:
@@ -175,7 +208,7 @@ func TestDifferentialReplay(t *testing.T) {
 	// Missing body -> PeekHeader succeeds, Next() returns EOF/UnexpectedEOF!
 	noxflags.SetEngine(noxflags.EngineReplayRead)
 	replay.reader = replaycodec.NewReader(bytes.NewReader(truncInit.Bytes()))
-	s.SetFrame(99)
+	s.SetFrame(1)
 	if err := s.nox_xxx_replayTickMB_4D3580_net_playback(false); err == nil {
 		t.Fatal("expected Next() error on truncated OpInit")
 	}
@@ -193,7 +226,7 @@ func TestDifferentialReplay(t *testing.T) {
 	}
 	noxflags.SetEngine(noxflags.EngineReplayRead)
 	replay.reader = replaycodec.NewReader(bytes.NewReader(badVers.Bytes()))
-	s.SetFrame(99)
+	s.SetFrame(1)
 	if err := s.nox_xxx_replayTickMB_4D3580_net_playback(false); err == nil {
 		t.Fatal("expected replay playback error on bad version")
 	}

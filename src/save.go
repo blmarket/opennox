@@ -346,6 +346,9 @@ func sub_4DCC10(u *server.Object) int {
 func sub_4DCE00() {
 	if dword_5d4594_1563044 {
 		if !sub_419F00() {
+			if replay.soloRecording {
+				recordQuestShutdown(noxServer.Frame())
+			}
 			sub_4DCE30()
 			dword_5d4594_1563044 = false
 		}

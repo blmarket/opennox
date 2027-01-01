@@ -15,6 +15,7 @@ src/**/*.png
 src/*.dat
 src/*.dat.gz
 src/opennox
+src/opennox-replay
 src/opennox-hd
 src/opennox-server
 src/opennox.yml

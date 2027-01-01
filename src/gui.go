@@ -76,7 +76,7 @@ func (c *Client) keyBindingsCheckActive() int {
 }
 
 func nox_xxx_pointInRect_4281F0(p image.Point, r image.Rectangle) bool {
-	return p.In(r)
+	return p.X >= r.Min.X && p.X <= r.Max.X && p.Y >= r.Min.Y && p.Y <= r.Max.Y
 }
 
 func sub_46AEE0(a1 *gui.Window, a2 string) {

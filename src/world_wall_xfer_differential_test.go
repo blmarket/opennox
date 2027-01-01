@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/datapath"
+	"github.com/opennox/libs/maps"
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/player"
 	"github.com/opennox/libs/spell"
@@ -120,21 +121,32 @@ func TestDifferentialMapsList(t *testing.T) {
 		t.Fatalf("expected error scanning missing maps dir")
 	}
 
-	// Create maps dir with a valid map, a long-named map (>9 chars -> truncated and fails checkMapFile), and solo map.
+	// Create a valid map for the directory scan.
 	mapsDir := filepath.Join(tmp, "maps")
 	if err := os.MkdirAll(mapsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
-	// Copy a real small MP map from nox-data if available, or synthesize one.
-	srcMap := filepath.Join("/home/blmarket/proj/nox-data", "maps", "Bunker", "Bunker.map")
-	if data, err := os.ReadFile(srcMap); err == nil {
-		diffWriteFile(t, filepath.Join(mapsDir, "bunker", "bunker.map"), data)
-		// Also create a long map name (>9 chars) so len(name) > 9 triggers truncation to 8 chars,
-		// which then fails nox_common_checkMapFile because the truncated dir doesn't exist.
-		diffWriteFile(t, filepath.Join(mapsDir, "verylongmapname", "verylongmapname.map"), data)
-	} else {
-		diffWriteSyntheticMapHeader(t, filepath.Join(mapsDir, "bunker", "bunker.map"), 0xFADEBEEF, true)
+	// The scanner needs a named MapInfo section. A raw legacy header is
+	// sufficient only for the direct scanAddMap tests below.
+	path := filepath.Join(mapsDir, "bunker", "bunker.map")
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		t.Fatal(err)
+	}
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	wr, err := maps.NewWriter(f, maps.Header{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := wr.WriteSection(&maps.MapInfo{Format: 2, Flags: 4, MaxPlayers: 8}); err != nil {
+		t.Fatal(err)
+	}
+	if err := wr.Close(); err != nil {
+		t.Fatal(err)
 	}
 
 	if err := nox_common_scanAllMaps_4D07F0(diffQuietLogger()); err != nil {

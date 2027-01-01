@@ -18,22 +18,22 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/serial"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/netlist"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
 var (
-	debugMainloop           = os.Getenv("NOX_DEBUG_MAINLOOP") == "true"
-	g_v20                   bool
-	mainloopConnectResultOK bool
-	mainloopContinue        = true // nox_continue_mainloop_93196
-	continueMenuOrHost      = true // nox_game_continueMenuOrHost_93200
-	initialStateSwitch      = false
-	mainloopStopError       bool
-	mainloopNoSkip          bool
+	debugMainloop             = os.Getenv("NOX_DEBUG_MAINLOOP") == "true"
+	g_v20                     bool
+	mainloopConnectResultOK   bool
+	mainloopContinue          = true // nox_continue_mainloop_93196
+	continueMenuOrHost        = true // nox_game_continueMenuOrHost_93200
+	initialStateSwitch        = false
+	mainloopStopError         bool
+	mainloopNoSkip            bool
 	useFrameLimit             = true
 	mainloopHook              func()
 	mainloopConnectOrHostFunc = mainloopConnectOrHost
@@ -187,6 +187,13 @@ mainloop:
 			log.Println("mainloopReset:", err)
 			continue mainloop
 		}
+		if replay.soloPlayback {
+			mainloopCleanupFunc()
+			if replay.err != nil {
+				nox_exit(1)
+			}
+			nox_exit(0)
+		}
 		// repeat
 		mainloopCmainFunc(c)
 		continue mainloop
@@ -280,6 +287,9 @@ func mainloopReset() error {
 	noxAudioServeT(300)
 	legacy.Sub_43D990()
 	nox_xxx_replayWriteFrame_4D39B0()
+	if replay.pending != "" {
+		noxServer.nox_xxx_replayStopSave_4D33B0()
+	}
 	if noxflags.HasGame(noxflags.GameHost) {
 		legacy.Nox_xxx_servResetPlayers_4D23C0()
 	}
@@ -386,7 +396,14 @@ func (c *Client) cmainLoop() {
 	mainloopRecursiveFunc(c, false)
 }
 
-func CONNECT_OR_HOST() error {
+func CONNECT_OR_HOST() (result error) {
+	// Never append another attempt to a failed session.
+	defer func() {
+		if result != nil && replay.pending != "" {
+			replay.err = result
+			noxServer.nox_xxx_replayStopSave_4D33B0()
+		}
+	}()
 	if debugMainloop {
 		log.Println("CONNECT_OR_HOST")
 		defer func() {
@@ -427,6 +444,14 @@ func CONNECT_OR_HOST() error {
 	popts.Info = *info
 
 	if noxflags.HasGame(noxflags.GameHost) {
+		if replay.auto && replay.writer == nil {
+			if err := startAutoRecording(); err != nil {
+				return err
+			}
+		}
+		if err := captureSoloStart(); err != nil {
+			return fmt.Errorf("capture solo save: %w", err)
+		}
 		if err := nox_xxx_replay_4D3860(&popts); err != nil {
 			CONNECT_RESULT_FAIL(err)
 			return fmt.Errorf("nox_xxx_replay_4D3860: %w", err)
@@ -445,6 +470,15 @@ func CONNECT_OR_HOST() error {
 		if err := CONNECT_SERVER(host, port, &popts); err != nil {
 			CONNECT_RESULT_FAIL(err)
 			return fmt.Errorf("connect to server failed: %w", err)
+		}
+		// A remote client only has its own outgoing input stream.
+		if replay.auto {
+			if err := startAutoRecording(); err != nil {
+				return err
+			}
+			if err := nox_xxx_replay_4D3860(&popts); err != nil {
+				return err
+			}
 		}
 	}
 	if err := CONNECT_RESULT_OK(); err != nil {

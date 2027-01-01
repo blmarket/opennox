@@ -92,7 +92,7 @@ func TestDifferentialBuildLinuxAndAliases(t *testing.T) {
 	}
 
 	// Explicit target aliases including debug targets.
-	aliases := []string{"server", "client", "client-hd", "hd", "client-debug", "client-hd-debug", BinOpenNoxDebug, BinOpenNoxHDDebug}
+	aliases := []string{BinReplay, "server", "client", "client-hd", "hd", "client-debug", "client-hd-debug", BinOpenNoxDebug, BinOpenNoxHDDebug}
 	if err := build(aliases); err != nil {
 		t.Fatalf("build(aliases) failed: %v", err)
 	}

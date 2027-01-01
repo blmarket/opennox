@@ -14,6 +14,11 @@ const (
 	OpInit    Op = 2
 	OpConsole Op = 3
 	OpFrame   Op = 4
+	// OpInputEnd separates successive local input batches while a solo
+	// simulation is paused and the frame counter stays unchanged.
+	OpInputEnd      Op = 5
+	OpCheckpoint    Op = 6 // SHA-256 of solo simulation state before advancing the frame
+	OpQuestShutdown Op = 7 // restore host stats before processing input
 )
 
 const PlayerOptsSize = 153
@@ -26,11 +31,12 @@ type Header struct {
 type Event struct {
 	Frame     uint32
 	Op        Op
-	PlayerInd byte   // OpMsg
-	Data      []byte // OpMsg
-	MapName   string // OpInit
-	Version   uint32 // OpInit
-	Command   string // OpConsole
+	PlayerInd byte     // OpMsg
+	Data      []byte   // OpMsg
+	MapName   string   // OpInit
+	Version   uint32   // OpInit
+	Command   string   // OpConsole
+	Digest    [32]byte // OpCheckpoint
 }
 
 type Writer struct {
@@ -106,10 +112,17 @@ func (w *Writer) Write(e Event) error {
 			}
 		}
 		return nil
-	case OpFrame:
+	case OpCheckpoint:
+		var buf [37]byte
+		binary.LittleEndian.PutUint32(buf[:], e.Frame)
+		buf[4] = byte(e.Op)
+		copy(buf[5:], e.Digest[:])
+		_, err := w.w.Write(buf[:])
+		return err
+	case OpFrame, OpInputEnd, OpQuestShutdown:
 		var buf [5]byte
 		binary.LittleEndian.PutUint32(buf[0:4], e.Frame)
-		buf[4] = byte(OpFrame)
+		buf[4] = byte(e.Op)
 		_, err := w.w.Write(buf[:])
 		return err
 	default:
@@ -224,7 +237,10 @@ func (r *Reader) Next() (Event, error) {
 			ev.Command = string(cmd)
 		}
 		return ev, nil
-	case OpFrame:
+	case OpCheckpoint:
+		_, err := io.ReadFull(r.r, ev.Digest[:])
+		return ev, err
+	case OpFrame, OpInputEnd, OpQuestShutdown:
 		return ev, nil
 	default:
 		return Event{}, fmt.Errorf("unknown replay op: %d", hdr.Op)

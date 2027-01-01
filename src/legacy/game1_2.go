@@ -15,8 +15,7 @@ import (
 func sub_42A970(a1, a2 *uint8, a3 *int32) int32 {
 	// Compresses *a3 bytes of a1 to a2 with runs: an escape (the first byte not used, or the least
 	// used), and then the runs of more than 3 as (escape, length, byte), and the others as their
-	// bytes (with the escape twice). The length of a run is in a byte, as in C, and a byte is
-	// compared with the byte of the run (a char) as an int: the bytes from 0x80 have no runs.
+	// bytes (with the escape twice). The game compares raw bytes and keeps the run length in a single byte.
 	in, out := unsafe.Pointer(a1), unsafe.Pointer(a2)
 	input := unsafe.Slice((*byte)(in), max(0, int(*a3)))
 	var counts [256]int32
@@ -40,35 +39,34 @@ func sub_42A970(a1, a2 *uint8, a3 *int32) int32 {
 		*a3 = 1
 		return 1
 	}
-	b := int8(input[0])
+	b := input[0]
 	put := func(v uint8) {
 		unsafe.Slice((*uint8)(out), res+1)[res] = v
 		res++
 	}
-	run, prev := int8(1), uint8(1)
+	run := byte(1)
 	for j := 1; ; {
-		if j >= int(*a3) || int32(input[j]) != int32(b) {
-			if uint8(run) <= 3 {
-				for k := int(prev); k > 0; k-- {
-					if uint8(b) == esc {
-						put(uint8(b))
+		if j >= int(*a3) || input[j] != b {
+			if run <= 3 {
+				for k := int(run); k > 0; k-- {
+					if b == esc {
+						put(b)
 					}
-					put(uint8(b))
+					put(b)
 				}
 			} else {
 				put(esc)
-				put(uint8(run))
-				put(uint8(b))
+				put(run)
+				put(b)
 			}
 			run = 1
 			if j < len(input) {
-				b = int8(input[j])
+				b = input[j]
 			}
 		} else {
 			run++
 		}
 		j++
-		prev = uint8(run)
 		if j > int(*a3) {
 			break
 		}

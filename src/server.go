@@ -274,6 +274,10 @@ func (s *Server) nox_xxx_updateServer_4D2DA0(a1 uint64) {
 		legacy.Sub_4D7150()
 		legacy.Sub_4D71F0()
 		legacy.Nox_server_checkWarpGate_4D7600()
+		if replay.soloPlayback && consumeQuestShutdown(s.Frame()) {
+			// The replay end marker handles exiting after the final checkpoint.
+			s.sub_4D6B10(false)
+		}
 		sub_4DCE00()
 		legacy.Sub_4D7A80()
 	}
@@ -369,6 +373,7 @@ func sub_446040() uint32 {
 }
 
 func (s *Server) nox_xxx_gameTick_4D2580_server_E() {
+ s.checkReplayState()
 	if noxflags.HasEngine(noxflags.EngineReplayWrite | noxflags.EngineReplayRead) {
 		legacy.Sub_4E76C0()
 	}

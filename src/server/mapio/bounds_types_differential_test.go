@@ -35,7 +35,7 @@ func TestDifferentialBoundsAndDiamond(t *testing.T) {
 		}
 
 		// Negative coordinates clamp MinX and MinY to 0.
-		// Using two negative values ensures signed MinX/MinY < 0 after uint32 comparison.
+		// Using two negative values ensures signed MinX/MinY < 0 after signed comparison.
 		c3 := MapCorners{
 			{X: 0, Y: -20},
 			{X: -30, Y: 0},

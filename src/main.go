@@ -28,15 +28,15 @@ import (
 	"github.com/opennox/libs/log"
 
 	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/audio/ail"
 	"github.com/opennox/opennox/v1/client/gui"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/serial"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/internal/alloc/handles"
 	"github.com/opennox/opennox/v1/internal/version"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/client/audio/ail"
-	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
 func init() {
@@ -121,6 +121,8 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		fAutoServer = flags.Bool("autosrv", isDedicatedServer, "automatically start the server")
 		fAutoQuest  = flags.Bool("autoquest", false, "automatically start the quest game")
 		fAutoExec   = flags.String("autoexec", "load estate", "run the specified command at server startup")
+		fLoadSave   = flags.String("load-save", "", "start a single-player save slot (e.g. SAVE0006)")
+		fSoloQuest  = flags.String("solo-quest", "", "start Solo Quest with a saved character (e.g. N00.plr)")
 		fRecord     = flags.String("record", "", "record the game to a given file")
 		fReplay     = flags.String("replay", "", "replay game recording from a given file")
 		fPProf      = flags.String("pprof", "", "enable pprof")
@@ -131,6 +133,21 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 	if err := flags.Parse(args[1:]); err != nil {
 		return err
 	}
+	if *fRecord != "" && *fReplay != "" {
+		return errors.New("-record and -replay are mutually exclusive")
+	}
+	if *fLoadSave != "" && *fSoloQuest != "" {
+		return errors.New("choose either -load-save or -solo-quest")
+	}
+	replay.auto = autoRecordBuild && *fRecord == "" && *fReplay == ""
+	defer func() {
+		if replay.pending != "" {
+			noxServer.nox_xxx_replayStopSave_4D33B0()
+		}
+		replay.auto = false
+	}()
+	soloStart = soloSession{Slot: *fLoadSave, Character: *fSoloQuest}
+	defer func() { soloStart = soloSession{} }()
 	log := log.NewSlog(slog.Default())
 	if !mainIsE2E() {
 		logDir := *fLogs
@@ -220,6 +237,51 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		serial.SetSerial(serial.Generate())
 	} else {
 		serial.SetSerial(viper.GetString(configNoxSerial))
+	}
+	var replayFile *os.File
+	if *fReplay != "" {
+		name := *fReplay
+		if !filepath.IsAbs(name) {
+			name = filepath.Join(datapath.Data(), name)
+		}
+		f, err := os.Open(name)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		replayFile = f
+		snap, err := readSoloSnapshot(f)
+		if err != nil {
+			return fmt.Errorf("read replay snapshot: %w", err)
+		}
+		if snap != nil {
+			if soloStart.active() {
+				return errors.New("replay already contains its starting save")
+			}
+			original := datapath.Data()
+			tmp, err := os.MkdirTemp("", "nox-replay-")
+			if err != nil {
+				return err
+			}
+			defer func() {
+				_ = os.Chdir(original)
+				datapath.SetData(original)
+				_ = os.RemoveAll(tmp)
+			}()
+			if err := snap.restore(original, tmp); err != nil {
+				return fmt.Errorf("restore replay: %w", err)
+			}
+			datapath.SetData(tmp)
+			soloStart = snap.Session
+		}
+	}
+	if soloStart.active() {
+		if *fAutoServer || *fAutoQuest || *fServer || isDedicatedServer {
+			return errors.New("solo saves require a local client without -autosrv or -autoquest")
+		}
+		if err := soloStart.validate(); err != nil {
+			return err
+		}
 	}
 	for _, fnc := range onDataPathSet {
 		fnc()
@@ -347,10 +409,11 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		if err := noxServer.nox_xxx_replayStartSave_4D3370(fname); err != nil {
 			return err
 		}
-	} else if fname = *fReplay; fname != "" {
-		if err := noxServer.nox_xxx_replayFileOpen_4D34C0(fname); err != nil {
-			return err
-		}
+	} else if replayFile != nil {
+		replayLog.Printf("replaying file: %q", replayFile.Name())
+		replay.soloPlayback = soloStart.active()
+		defer func() { replay.soloPlayback = false }()
+		noxServer.startReplayReader(replayFile)
 	}
 	legacy.Nox_xxx_servSetPlrLimit_409F80(32)
 

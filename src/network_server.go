@@ -20,7 +20,7 @@ import (
 )
 
 func (s *Server) onPacket(ind ntype.PlayerInd, data []byte) bool {
-	cdata, cfree := alloc.Make([]byte{}, len(data))
+	cdata, cfree := alloc.CloneSlice(data)
 	defer cfree()
 	return s.onPacketRaw(ind, cdata)
 }

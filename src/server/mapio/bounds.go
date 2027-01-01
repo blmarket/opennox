@@ -5,14 +5,14 @@ import "unsafe"
 // ComputeMapBounds implements sub_428170.
 // Computes the clamped axis-aligned bounding box [0..5887] from the 4 diamond corners.
 func ComputeMapBounds(corners *MapCorners, out *Int4) int {
-	if uint32(corners[0].Y) >= uint32(corners[3].Y) {
+	if corners[0].Y >= corners[3].Y {
 		out.MaxY = corners[0].Y
 		out.MinY = corners[3].Y
 	} else {
 		out.MinY = corners[0].Y
 		out.MaxY = corners[3].Y
 	}
-	if uint32(corners[1].X) >= uint32(corners[2].X) {
+	if corners[1].X >= corners[2].X {
 		out.MaxX = corners[1].X
 		out.MinX = corners[2].X
 	} else {

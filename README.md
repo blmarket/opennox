@@ -51,6 +51,49 @@ A package for Arch Linux is available on the AUR: <a href="https://aur.archlinux
 - [Windows](./docs/build-windows.md)
 - [Windows (on Linux)](./docs/build-windows-on-linux.md)
 
+## Automatic game recordings
+
+Build from the repository root and launch the replay client. Choose a game
+from the menus as usual.
+
+```sh
+./src/build_go.sh
+export NOX_DATA=/absolute/path/to/Nox
+./src/opennox-replay
+```
+
+Each session gets a separate file under `$NOX_DATA/recordings`. Returning to
+the menu finishes the recording. Tests ignore unfinished `.rep.partial` files.
+Ordinary OpenNox builds and playback sessions do not auto-record.
+
+You can also start a campaign slot or Solo Quest character directly.
+
+```sh
+./src/opennox-replay -load-save SAVE0006
+./src/opennox-replay -solo-quest N00.plr
+```
+
+Use `-replay` with a completed solo recording to watch it. Use `-record` to
+override the automatic path for a single recording. It overwrites that file.
+
+```sh
+./src/opennox-replay -replay "$NOX_DATA/recordings/EXAMPLE.rep"
+```
+
+Recording uses normal game saves. Solo playback restores the embedded starting
+save in a temporary directory. Keep recordings private and only place trusted
+files in the recordings directory. They contain player data and playback can
+run console commands.
+
+On Linux, the [golden tests](src/internal/difftest/README.md) automatically
+discover completed recordings when `NOX_DATA` is set. To run just those tests
+with the same game assets and pinned `Game.exe` installed, use
+
+```sh
+cd src
+GOARCH=386 CGO_ENABLED=1 go test -count=1 -v -run '^TestGoldenRecordings$' .
+```
+
 ## Contributing
 Read [CONTRIBUTING](CONTRIBUTING.md)!
 

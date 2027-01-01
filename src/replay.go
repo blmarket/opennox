@@ -3,8 +3,10 @@ package opennox
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/opennox/libs/log"
 
@@ -19,17 +21,25 @@ import (
 var (
 	replayLog = log.New("replay")
 	replay    struct {
-		writer  *replaycodec.Writer
-		wcloser io.Closer
-		reader  *replaycodec.Reader
-		rcloser io.Closer
-		err     error
+		writer        *replaycodec.Writer
+		wcloser       io.Closer
+		reader        *replaycodec.Reader
+		rcloser       io.Closer
+		err           error
+		soloPlayback  bool
+		soloRecording bool
+		auto          bool
+		pending       string
+		completed     bool
+		checked       int
+		reachedEnd    bool
+		hasCheckpoint bool
 	}
 )
 
 func (s *Server) nox_xxx_replayStartSave_4D3370(name string) error {
 	replayLog.Printf("writing replay to: %q", name)
-	f, err := os.Create(name)
+	f, err := os.OpenFile(name, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0600)
 	if err != nil {
 		replay.err = err
 		return err
@@ -48,7 +58,14 @@ func (s *Server) nox_xxx_replayFileOpen_4D34C0(name string) error {
 		replay.err = err
 		return err
 	}
+	s.startReplayReader(f)
+	return nil
+}
+
+func (s *Server) startReplayReader(f *os.File) {
 	replay.err = nil
+	replay.checked = 0
+	replay.reachedEnd = false
 	replay.reader = replaycodec.NewReader(f)
 	replay.rcloser = f
 	*memmap.PtrUint32(0x5D4594, 1548728) = 0
@@ -56,16 +73,29 @@ func (s *Server) nox_xxx_replayFileOpen_4D34C0(name string) error {
 	noxflags.SetEngine(noxflags.EngineReplayRead)
 	pl := s.Players.ByID(255)
 	s.PlayerGoObserver(pl, false, true)
-	return nil
 }
 
 func (s *Server) nox_xxx_replayStopSave_4D33B0() {
 	if replay.wcloser != nil {
 		replayLog.Println("recording stopped")
-		replay.wcloser.Close()
+		err := replay.wcloser.Close()
+		if replay.pending != "" {
+			if replay.completed && err == nil && replay.err == nil {
+				final := strings.TrimSuffix(replay.pending, ".partial")
+				if err = os.Rename(replay.pending, final); err == nil {
+					replayLog.Printf("saved recording %q", final)
+				}
+			}
+			if err != nil || !replay.completed || replay.err != nil {
+				replayLog.Printf("incomplete recording %q: %v", replay.pending, errors.Join(err, replay.err))
+			}
+			replay.pending = ""
+			replay.completed = false
+		}
 		replay.wcloser = nil
 	}
 	replay.writer = nil
+	replay.soloRecording = false
 	noxflags.UnsetEngine(noxflags.EngineReplayWrite)
 }
 
@@ -76,7 +106,7 @@ func nox_xxx_replaySaveConsole(cmd string) {
 	// TODO: vanilla was writing UTF-16 here
 	//       since we are not aware of any replays, we will write UTF-8
 	//       we could revisit this by writing a different opcode
-	_ = replay.writer.Write(replaycodec.Event{
+	recordEvent(replaycodec.Event{
 		Frame:   noxServer.Frame(),
 		Op:      replaycodec.OpConsole,
 		Command: cmd,
@@ -84,13 +114,17 @@ func nox_xxx_replaySaveConsole(cmd string) {
 }
 
 func (s *Server) nox_xxx_replayWriteMSgMB(pl *server.Player, data []byte) {
+	s.recordPacket(pl.PlayerIndex(), data)
+}
+
+func (s *Server) recordPacket(ind ntype.PlayerInd, data []byte) {
 	if replay.writer == nil {
 		return
 	}
-	_ = replay.writer.Write(replaycodec.Event{
+	recordEvent(replaycodec.Event{
 		Frame:     s.Frame(),
 		Op:        replaycodec.OpMsg,
-		PlayerInd: byte(pl.Index()),
+		PlayerInd: byte(ind),
 		Data:      data,
 	})
 }
@@ -109,7 +143,15 @@ func (s *Server) nox_xxx_replayStopReadMB_4D3530() {
 
 func nox_xxx_replay_4D3860(pi *PlayerOpts) error {
 	if noxflags.HasEngine(noxflags.EngineReplayWrite) && replay.writer != nil {
-		data, _ := pi.MarshalBinary()
+		opts := *pi
+		if replay.pending != "" {
+			// Auto-recordings are intended to become regression fixtures.
+			opts.Serial = ""
+		}
+		data, err := opts.MarshalBinary()
+		if err != nil {
+			return err
+		}
 		if err := replay.writer.WriteRandCounter(noxServer.Rand.Logic.Index()); err != nil {
 			return err
 		}
@@ -133,9 +175,10 @@ func nox_xxx_replay_4D3860(pi *PlayerOpts) error {
 func (s *Server) nox_xxx_replayStartReadingOrSaving_4D38D0() error {
 	if noxflags.HasEngine(noxflags.EngineReplayWrite) && replay.writer != nil {
 		return replay.writer.Write(replaycodec.Event{
-			Frame:   s.Frame(),
-			Op:      replaycodec.OpInit,
-			MapName: s.nox_server_currentMapGetFilename_409B30(),
+			Frame: s.Frame(),
+			Op:    replaycodec.OpInit,
+			// The original replay writer includes the C string terminator.
+			MapName: s.nox_server_currentMapGetFilename_409B30() + "\x00",
 			Version: uint32(NOX_CLIENT_VERS_CODE),
 		})
 	}
@@ -145,12 +188,20 @@ func (s *Server) nox_xxx_replayStartReadingOrSaving_4D38D0() error {
 	return nil
 }
 
+func (s *Server) finishReplayInput() {
+	if err := replay.writer.Write(replaycodec.Event{Frame: s.Frame(), Op: replaycodec.OpInputEnd}); err != nil {
+		replayLog.Printf("cannot record input: %v", err)
+		s.nox_xxx_replayStopSave_4D33B0()
+	}
+}
+
 func nox_xxx_replayWriteFrame_4D39B0() {
 	if noxflags.HasEngine(noxflags.EngineReplayWrite) && replay.writer != nil {
-		_ = replay.writer.Write(replaycodec.Event{
+		recordEvent(replaycodec.Event{
 			Frame: noxServer.Frame(),
 			Op:    replaycodec.OpFrame,
 		})
+		replay.completed = !replay.soloRecording || replay.hasCheckpoint
 	}
 }
 
@@ -162,17 +213,31 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 	for {
 		hdr, err := replay.reader.PeekHeader()
 		if errors.Is(err, io.EOF) {
+			replayLog.Printf("end of replay at frame %d", s.Frame())
 			s.nox_xxx_replayStopReadMB_4D3530()
 			nox_game_exit_xxx2()
 			return nil
 		} else if err != nil {
 			return err
 		}
-		if s.Frame() == hdr.Frame {
+		if replay.soloPlayback && hdr.Frame < s.Frame() {
+			// The game can finish after the last input batch, before the
+			// next frame. Never wait indefinitely on a past end marker.
+			if hdr.Op != replaycodec.OpFrame {
+				return fmt.Errorf("missed replay event %d at frame %d (now %d)", hdr.Op, hdr.Frame, s.Frame())
+			}
+		} else if s.Frame() != hdr.Frame {
 			return nil
 		}
 		switch hdr.Op {
-		case replaycodec.OpMsg, replaycodec.OpInit, replaycodec.OpFrame:
+		case replaycodec.OpQuestShutdown:
+			if !a1 || !replay.soloPlayback || !noxflags.HasGame(noxflags.GameModeQuest) {
+				return fmt.Errorf("unexpected quest shutdown at frame %d", hdr.Frame)
+			}
+			return nil
+		case replaycodec.OpCheckpoint:
+			return nil
+		case replaycodec.OpMsg, replaycodec.OpInit, replaycodec.OpFrame, replaycodec.OpInputEnd:
 			if a1 {
 				return nil
 			}
@@ -189,15 +254,22 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 		case replaycodec.OpMsg:
 			s.onPacket(ntype.PlayerInd(ev.PlayerInd), ev.Data)
 		case replaycodec.OpInit:
-			s.nox_xxx_gameSetMapPath_409D70(ev.MapName)
-			if (ev.Version & 0xFF0000) != 0x10000 {
+			s.nox_xxx_gameSetMapPath_409D70(strings.TrimSuffix(ev.MapName, "\x00"))
+			if (ev.Version&0xFF0000) != 0x10000 && !(replay.soloPlayback && ev.Version == uint32(noxProtoVersionHighRes)) {
 				nox_game_exit_xxx2()
 				return errors.New("replay playback error")
 			}
+			if replay.soloPlayback {
+				// The map must be loaded before dispatching frame-one packets.
+				return nil
+			}
+		case replaycodec.OpInputEnd:
+			return nil
 		case replaycodec.OpConsole:
 			// TODO: reading as UTF-8 instead of UTF-16
 			execConsoleCmd(ctx, ev.Command)
 		case replaycodec.OpFrame:
+			replay.reachedEnd = true
 			nox_game_exit_xxx2()
 		}
 	}
@@ -206,6 +278,9 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 func (s *Server) nox_xxx_replayTickMB_4D3580_net_playback(a1 bool) error {
 	if err := s.nox_xxx_replayTickMB(a1); err != nil {
 		replayLog.Println(err)
+		if replay.soloPlayback {
+			replay.err = err
+		}
 		s.nox_xxx_replayStopReadMB_4D3530()
 		nox_game_exit_xxx2()
 		return err

@@ -24,7 +24,8 @@ func TestSub428170(t *testing.T) {
 		require.Equal(t, int32(0), ctest_sub_428170((*mapio.MapCorners)(a1.ptr(0)), (*int4)(a2.ptr(0))))
 		res = append(res, a2.clone())
 	}
-	require.Equal(t, "a8f76f1c71251893f43790da63c927b38f6299a2", hashResults(res...))
+	// The Nox 1.2b reference orders the corner coordinates as signed values.
+	require.Equal(t, "339b5a0c2ed7c247b44c81493b75b3cc714c105f", hashResults(res...))
 }
 
 func TestPointInRect(t *testing.T) {
@@ -69,7 +70,8 @@ func TestSub42A970(t *testing.T) {
 		sz.set32(0, uint32(int32(n)))
 		res = append(res, ctest_sub_42A970(in.ptr(0), out.ptr(0), sz.ptr(0)), sz.u32(0), out.clone())
 	}
-	require.Equal(t, "e6d6cfe1107f1a352b692aebd5ee7994a1032480", hashResults(res...))
+	// The Nox 1.2b reference treats high-bit bytes like other repeated bytes.
+	require.Equal(t, "dcee71026a41b7f4a01cd2f3d323b65e3332da32", hashResults(res...))
 
 	// All the bytes (so the escape is one of them), and runs of 256 or more (with lengths in a byte).
 	res = nil

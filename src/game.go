@@ -32,11 +32,11 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/unit/ai"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/netlist"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/internal/version"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -200,6 +200,14 @@ func sub_578C60() {
 }
 
 func nox_game_rollLogoAndStart_4AB1F0() bool {
+	if soloStart.active() {
+		if err := startSavedSession(soloStart); err != nil {
+			replayLog.Println(err)
+			nox_exit(1)
+		}
+		soloStart = soloSession{}
+		return true
+	}
 	if isServer || isServerQuest {
 		// FIXME: switch to server state directly
 		return startServer()
@@ -1432,6 +1440,9 @@ func (s *Server) nox_xxx_netlist_4DEB50() {
 			}
 			s.onPacketRaw(server.HostPlayerIndex, data)
 		})
+		if replay.soloRecording {
+			s.finishReplayInput()
+		}
 	}
 }
 
