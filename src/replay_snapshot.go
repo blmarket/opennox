@@ -258,6 +258,12 @@ func restoreReplayLoad(data []byte) error {
 	return nil
 }
 
+func recordReplaySave() {
+	if replay.soloRecording {
+		recordEvent(codec.Event{Op: codec.OpSaveGame, Frame: noxServer.Frame()})
+	}
+}
+
 func recordReplayLoad(name string) {
 	data, err := encodeSoloSnapshot(soloSession{Slot: name})
 	if err != nil {

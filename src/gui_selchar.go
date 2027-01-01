@@ -916,7 +916,7 @@ func nox_savegame_sub_46C920(win1 *gui.Window, ev gui.WindowEvent) gui.WindowEve
 				title := strMan.GetStringInFile("GUISave.c:OverwriteSaveTitle", "GUISave.c")
 				NewDialogWindow(dword_5d4594_1082856, title, msg, gui.DialogYesButton|gui.DialogNoButton|gui.DialogFlag6, func() {
 					name := alloc.GoStringS(pathArr[:])
-					SaveCoop(name)
+					saveCoopManual(name)
 					sub_46D6F0()
 				}, func() {
 					dword_5d4594_1082856.Capture(true)
@@ -927,7 +927,7 @@ func nox_savegame_sub_46C920(win1 *gui.Window, ev gui.WindowEvent) gui.WindowEve
 			if saveNum != 0 {
 				name = fmt.Sprintf(common.SaveFormat, saveNum)
 			}
-			SaveCoop(name)
+			saveCoopManual(name)
 			sub_46D6F0()
 			return nil
 		case 502:

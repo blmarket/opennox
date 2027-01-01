@@ -22,6 +22,7 @@ const (
 	OpPausedInputEnd  Op = 8  // skip simulation after this input batch
 	OpRunningInputEnd Op = 9  // run simulation after this input batch
 	OpLoadSave        Op = 10 // campaign save selected during play
+	OpSaveGame        Op = 11 // manual campaign save requested during play
 )
 
 const MaxSnapshotSize = 64 << 20
@@ -130,7 +131,7 @@ func (w *Writer) Write(e Event) error {
 		copy(buf[5:], e.Digest[:])
 		_, err := w.w.Write(buf[:])
 		return err
-	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd:
+	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd, OpSaveGame:
 		var buf [5]byte
 		binary.LittleEndian.PutUint32(buf[0:4], e.Frame)
 		buf[4] = byte(e.Op)
@@ -262,7 +263,7 @@ func (r *Reader) Next() (Event, error) {
 	case OpCheckpoint:
 		_, err := io.ReadFull(r.r, ev.Digest[:])
 		return ev, err
-	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd:
+	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd, OpSaveGame:
 		return ev, nil
 	default:
 		return Event{}, fmt.Errorf("unknown replay op: %d", hdr.Op)

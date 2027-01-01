@@ -9,10 +9,12 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unsafe"
 
 	"github.com/opennox/libs/common"
 	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noxnet/netmsg"
+	"github.com/opennox/libs/object"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	replaycodec "github.com/opennox/opennox/v1/internal/replay"
@@ -319,5 +321,121 @@ func TestSoloReplayReloadSnapshot(t *testing.T) {
 	}
 	if snap.Session.Slot != slot || string(snap.Player) != "loaded player" || string(snap.Maps["town/town.map"]) != "loaded map" {
 		t.Fatal("reload lost the selected save")
+	}
+}
+
+func TestSoloReplayManualSave(t *testing.T) {
+	s, _ := setupDiffServerClient(t)
+	old := replay
+	oldSaveName := saveName1557900
+	t.Cleanup(func() {
+		replay = old
+		saveName1557900 = oldSaveName
+		sub_4DB100()
+	})
+	s.SetFrame(42)
+	var buf bytes.Buffer
+	replay.writer = replaycodec.NewWriter(&buf)
+	replay.err = nil
+	replay.soloRecording = true
+	saveCoopManual("SAVE0001")
+	if replay.err != nil {
+		t.Fatal(replay.err)
+	}
+	if !nox_xxx_gameGet_4DB1B0() || saveName1557900 != "SAVE0001" {
+		t.Fatalf("manual save did not schedule save: pending=%v name=%q", nox_xxx_gameGet_4DB1B0(), saveName1557900)
+	}
+	recordEvent(replaycodec.Event{Frame: 42, Op: replaycodec.OpRunningInputEnd})
+
+	// Reject outside pre-tick phase or outside solo coop playback.
+	noxflags.SetGame(noxflags.GameModeCoop)
+	replay.soloRecording = false
+	replay.soloPlayback = true
+	replay.reader = replaycodec.NewReader(bytes.NewReader(buf.Bytes()))
+	if err := s.nox_xxx_replayTickMB(false); err == nil {
+		t.Fatal("accepted OpSaveGame during input phase")
+	}
+	replay.soloPlayback = false
+	replay.reader = replaycodec.NewReader(bytes.NewReader(buf.Bytes()))
+	if err := s.nox_xxx_replayTickMB(true); err == nil {
+		t.Fatal("accepted OpSaveGame outside solo playback")
+	}
+
+	// Pre-tick solo coop playback schedules SaveCoop(AUTOSAVE) and stops before OpRunningInputEnd.
+	sub_4DB100()
+	saveName1557900 = ""
+	replay.soloPlayback = true
+	replay.reader = replaycodec.NewReader(bytes.NewReader(buf.Bytes()))
+	if err := s.nox_xxx_replayTickMB(true); err != nil {
+		t.Fatal(err)
+	}
+	if !nox_xxx_gameGet_4DB1B0() || saveName1557900 != common.SaveAuto {
+		t.Fatalf("replayed save state: pending=%v name=%q", nox_xxx_gameGet_4DB1B0(), saveName1557900)
+	}
+	hdr, err := replay.reader.PeekHeader()
+	if err != nil || hdr.Op != replaycodec.OpRunningInputEnd {
+		t.Fatalf("next op after OpSaveGame = (%+v, %v), want OpRunningInputEnd", hdr, err)
+	}
+}
+
+func TestSoloReplayHostCamera(t *testing.T) {
+	s, _ := setupDiffServerClient(t)
+	s.NetList.Init()
+	oldReplay := replay
+	oldSendCam := serverNetPlayerObjSendCamera
+	oldSendObj := serverNetPlayerObjSend
+	t.Cleanup(func() {
+		replay = oldReplay
+		serverNetPlayerObjSendCamera = oldSendCam
+		serverNetPlayerObjSend = oldSendObj
+		noxflags.UnsetEngine(noxflags.EngineReplayRead)
+	})
+
+	pl := s.Players.ResetInd(server.HostPlayerIndex)
+	u := &server.Object{
+		ObjClass:   object.ClassPlayer,
+		UpdateData: unsafe.Pointer(&server.PlayerUpdateData{Player: pl}),
+	}
+	pl.Active = 1
+	pl.PlayerUnit = u
+	noxflags.SetEngine(noxflags.EngineReplayRead)
+
+	var camCalls, objCalls int
+	serverNetPlayerObjSendCamera = func(*Server, *server.Object) bool {
+		camCalls++
+		return false
+	}
+	serverNetPlayerObjSend = func(*server.Object, *server.Object, int, int) int {
+		objCalls++
+		return 0
+	}
+
+	// Solo playback (non-observer) must send the player object directly, not the lagging camera packet.
+	replay.soloPlayback = true
+	pl.Field3680 = 0
+	s.nox_xxx_netUpdate_518EE0(u)
+	if camCalls != 0 || objCalls != 1 {
+		t.Fatalf("solo non-observer: cam=%d obj=%d, want 0, 1", camCalls, objCalls)
+	}
+
+	// Solo playback in observer mode still uses the camera packet.
+	camCalls, objCalls = 0, 0
+	pl.Field3680 = 1
+	s.nox_xxx_netUpdate_518EE0(u)
+	if camCalls != 1 || objCalls != 0 {
+		t.Fatalf("solo observer: cam=%d obj=%d, want 1, 0", camCalls, objCalls)
+	}
+
+	// Non-solo EngineReplayRead preserves observer camera packet behavior.
+	camCalls, objCalls = 0, 0
+	replay.soloPlayback = false
+	pl.Field3680 = 0
+	serverNetPlayerObjSendCamera = func(*Server, *server.Object) bool {
+		camCalls++
+		return true
+	}
+	s.nox_xxx_netUpdate_518EE0(u)
+	if camCalls != 1 || objCalls != 1 {
+		t.Fatalf("non-solo replay: cam=%d obj=%d, want 1, 1", camCalls, objCalls)
 	}
 }

@@ -57,6 +57,9 @@ func nox_xxx_menuGameOnButton_445840(a1 *nox_window, a2 int32, a3 *nox_window, a
 				nox_setSaveFileName_4DB130((*int8)(unsafe.Pointer(k)))
 				freeK()
 				sub_4DB170(1, nil, 0)
+				if OnManualSaveCoop != nil {
+					OnManualSaveCoop()
+				}
 			}
 			clearFlag()
 			return 0

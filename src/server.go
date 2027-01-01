@@ -517,11 +517,12 @@ func (s *Server) nox_xxx_netUpdate_518EE0(u *server.Object) {
 		}
 	}
 	if legacy.Get_dword_5d4594_2650652() == 0 || u == s.Players.HostUnit() || noxflags.HasGame(noxflags.GameFlag4) || (s.Frame()%uint32(nox_xxx_rateGet_40A6C0())) == 0 {
-		if pl.Field3680&3 != 0 || noxflags.HasEngine(noxflags.EngineReplayRead) {
+		replayCamera := noxflags.HasEngine(noxflags.EngineReplayRead) && !replay.soloPlayback
+		if pl.Field3680&3 != 0 || replayCamera {
 			if !serverNetPlayerObjSendCamera(s, u) {
 				return
 			}
-			if noxflags.HasEngine(noxflags.EngineReplayRead) {
+			if replayCamera {
 				serverNetPlayerObjSend(u, u, 1, 1)
 			}
 		} else {

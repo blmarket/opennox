@@ -796,6 +796,11 @@ func SaveCoop(name string) {
 	SaveCoopX(name, 0)
 }
 
+func saveCoopManual(name string) {
+	SaveCoop(name)
+	recordReplaySave()
+}
+
 func SaveCoopX(name string, a3 int) {
 	setSaveFileName(name)
 	sub_4DB170(true, nil, a3)

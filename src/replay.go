@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/opennox/libs/common"
 	"github.com/opennox/libs/log"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -245,6 +246,10 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 			if !a1 || !replay.soloPlayback || !noxflags.HasGame(noxflags.GameModeCoop) {
 				return fmt.Errorf("unexpected campaign reload at frame %d", hdr.Frame)
 			}
+		case replaycodec.OpSaveGame:
+			if !a1 || !replay.soloPlayback || !noxflags.HasGame(noxflags.GameModeCoop) {
+				return fmt.Errorf("unexpected campaign save at frame %d", hdr.Frame)
+			}
 		case replaycodec.OpMsg, replaycodec.OpInit, replaycodec.OpFrame, replaycodec.OpInputEnd, replaycodec.OpPausedInputEnd, replaycodec.OpRunningInputEnd:
 			if a1 {
 				return nil
@@ -274,6 +279,8 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 		case replaycodec.OpLoadSave:
 			noxflags.UnsetGame(noxflags.GamePause)
 			return restoreReplayLoad(ev.Data)
+		case replaycodec.OpSaveGame:
+			SaveCoop(common.SaveAuto)
 		case replaycodec.OpPausedInputEnd, replaycodec.OpRunningInputEnd:
 			if !replay.soloPlayback {
 				return fmt.Errorf("unexpected solo input at frame %d", ev.Frame)

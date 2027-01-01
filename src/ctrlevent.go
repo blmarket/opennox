@@ -567,7 +567,7 @@ func (c *CtrlEventHandler) nox_xxx_clientControl_42D6B0_B() {
 			if noxflags.HasGame(noxflags.GameModeCoop) {
 				if legacy.Nox_xxx_game_4DCCB0() != 0 {
 					clientPlaySoundSpecial(sound.SoundShellClick, 100)
-					SaveCoop(common.SaveAuto)
+					saveCoopManual(common.SaveAuto)
 				} else {
 					clientPlaySoundSpecial(sound.SoundPermanentFizzle, 100)
 				}

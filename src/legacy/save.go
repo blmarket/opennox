@@ -20,6 +20,7 @@ var (
 	Sub_4DCFB0                           func(a1p *server.Object)
 	Sub_4DD0B0                           func(a1p *server.Object)
 	Nox_setSaveFileName_4DB130           func(s string)
+	OnManualSaveCoop                     func()
 )
 
 func nox_setSaveFileName_4DB130(s *int8) {
