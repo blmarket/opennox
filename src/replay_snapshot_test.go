@@ -14,6 +14,7 @@ import (
 	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noxnet/netmsg"
 
+	noxflags "github.com/opennox/opennox/v1/common/flags"
 	replaycodec "github.com/opennox/opennox/v1/internal/replay"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -249,5 +250,74 @@ func TestSoloReplayQuestShutdown(t *testing.T) {
 	}
 	if ev, err := replay.reader.Next(); err != nil || ev.Op != replaycodec.OpInputEnd {
 		t.Fatalf("expected input after shutdown, got %+v, %v", ev, err)
+	}
+}
+
+func TestSoloReplayPauseState(t *testing.T) {
+	s, _ := setupDiffServerClient(t)
+	old := replay
+	t.Cleanup(func() { replay = old })
+	s.SetFrame(42)
+	var buf bytes.Buffer
+	replay.writer = replaycodec.NewWriter(&buf)
+	replay.err = nil
+	replay.soloPlayback = true
+	for _, paused := range []bool{true, true, false} {
+		if paused {
+			noxflags.SetGame(noxflags.GamePause)
+		} else {
+			noxflags.UnsetGame(noxflags.GamePause)
+		}
+		s.finishReplayInput()
+		recordEvent(replaycodec.Event{Op: replaycodec.OpCheckpoint, Frame: 42, Digest: s.replayDigest()})
+	}
+	recordEvent(replaycodec.Event{Op: replaycodec.OpMsg, Frame: 43})
+	noxflags.UnsetGame(noxflags.GamePause)
+	replay.reader = replaycodec.NewReader(&buf)
+	for i, want := range []bool{true, true, false} {
+		if err := s.nox_xxx_replayTickMB(false); err != nil {
+			t.Fatal(err)
+		}
+		if got := noxflags.HasGame(noxflags.GamePause); got != want {
+			t.Fatalf("batch %d paused = %v, want %v", i, got, want)
+		}
+		h, err := replay.reader.PeekHeader()
+		if err != nil || h.Op != replaycodec.OpCheckpoint {
+			t.Fatalf("lost checkpoint: %v, %v", h, err)
+		}
+		s.checkReplayState()
+	}
+}
+
+func TestSoloReplayReloadSnapshot(t *testing.T) {
+	s, _ := setupDiffServerClient(t)
+	old := replay
+	t.Cleanup(func() { replay = old })
+	datapath.SetData(t.TempDir())
+	s.SetFrame(42)
+	var buf bytes.Buffer
+	replay.writer = replaycodec.NewWriter(&buf)
+	replay.err = nil
+	slot := "SAVE0002"
+	player := datapath.Save(slot, common.PlayerFile)
+	m := datapath.Save(slot, "town", "town.map")
+	diffWriteFile(t, player, []byte("loaded player"))
+	diffWriteFile(t, m, []byte("loaded map"))
+	recordReplayLoad(slot)
+	if replay.err != nil {
+		t.Fatal(replay.err)
+	}
+	diffWriteFile(t, player, []byte("overwritten"))
+	diffWriteFile(t, m, []byte("overwritten"))
+	ev, err := replaycodec.NewReader(&buf).Next()
+	if err != nil || ev.Op != replaycodec.OpLoadSave || ev.Frame != 42 {
+		t.Fatalf("reload event: %v, %v", ev.Op, err)
+	}
+	snap, err := decodeSoloSnapshot(ev.Data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if snap.Session.Slot != slot || string(snap.Player) != "loaded player" || string(snap.Maps["town/town.map"]) != "loaded map" {
+		t.Fatal("reload lost the selected save")
 	}
 }

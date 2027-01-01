@@ -40,6 +40,9 @@ func TestDifferentialReplayRoundTripAndWireFormat(t *testing.T) {
 		{Frame: 5, Op: OpQuestShutdown},
 		{Frame: 5, Op: OpInputEnd},
 		{Frame: 5, Op: OpCheckpoint, Digest: [32]byte{1, 2, 3}},
+		{Frame: 5, Op: OpPausedInputEnd},
+		{Frame: 5, Op: OpLoadSave, Data: []byte("save")},
+		{Frame: 5, Op: OpRunningInputEnd},
 		{Frame: 6, Op: OpFrame},
 	}
 
@@ -119,7 +122,7 @@ func TestDifferentialReplayWriterErrors(t *testing.T) {
 	}
 
 	// Unknown op.
-	for _, op := range []Op{0, OpQuestShutdown + 1, 255} {
+	for _, op := range []Op{0, OpLoadSave + 1, 255} {
 		if err := w.Write(Event{Op: op}); err == nil {
 			t.Fatalf("Write(op=%d) succeeded, want error", op)
 		}

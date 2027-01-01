@@ -11,15 +11,17 @@ import (
 	"strings"
 
 	"github.com/opennox/libs/common"
+	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/ifs"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	codec "github.com/opennox/opennox/v1/internal/replay"
 )
 
 // Solo recordings prepend the original save to the ordinary replay stream.
 // The existing multiplayer preamble starts with a small RNG counter.
 const soloMagic = "NOXSOLO1"
-const maxSoloSnapshot = 64 << 20
+const maxSoloSnapshot = codec.MaxSnapshotSize
 
 type soloSnapshot struct {
 	Session soloSession
@@ -28,13 +30,28 @@ type soloSnapshot struct {
 }
 
 func writeSoloSnapshot(w io.Writer, session soloSession) error {
-	if err := session.validate(); err != nil {
+	data, err := encodeSoloSnapshot(session)
+	if err != nil {
 		return err
+	}
+	if _, err = io.WriteString(w, soloMagic); err != nil {
+		return err
+	}
+	if err = binary.Write(w, binary.LittleEndian, uint32(len(data))); err != nil {
+		return err
+	}
+	_, err = w.Write(data)
+	return err
+}
+
+func encodeSoloSnapshot(session soloSession) ([]byte, error) {
+	if err := session.validate(); err != nil {
+		return nil, err
 	}
 	playerPath := ifs.Normalize(session.path())
 	player, err := os.ReadFile(playerPath)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	snap := soloSnapshot{Session: session, Player: player, Maps: make(map[string][]byte)}
 	if session.Slot != "" {
@@ -58,24 +75,17 @@ func writeSoloSnapshot(w io.Writer, session soloSession) error {
 			return nil
 		})
 		if err != nil {
-			return err
+			return nil, err
 		}
 	}
 	data, err := json.Marshal(snap)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if len(data) > maxSoloSnapshot {
-		return fmt.Errorf("solo snapshot too large: %d", len(data))
+		return nil, fmt.Errorf("solo snapshot too large: %d", len(data))
 	}
-	if _, err = io.WriteString(w, soloMagic); err != nil {
-		return err
-	}
-	if err = binary.Write(w, binary.LittleEndian, uint32(len(data))); err != nil {
-		return err
-	}
-	_, err = w.Write(data)
-	return err
+	return data, nil
 }
 
 func readSoloSnapshot(f *os.File) (*soloSnapshot, error) {
@@ -100,6 +110,10 @@ func readSoloSnapshot(f *os.File) (*soloSnapshot, error) {
 	if _, err := io.ReadFull(f, data); err != nil {
 		return nil, err
 	}
+	return decodeSoloSnapshot(data)
+}
+
+func decodeSoloSnapshot(data []byte) (*soloSnapshot, error) {
 	var snap soloSnapshot
 	if err := json.Unmarshal(data, &snap); err != nil {
 		return nil, err
@@ -139,6 +153,10 @@ func (snap *soloSnapshot) restore(dataDir, dir string) error {
 			return err
 		}
 	}
+	return snap.restoreSave(dir)
+}
+
+func (snap *soloSnapshot) restoreSave(dir string) error {
 	root := filepath.Join(dir, common.SaveDir)
 	name := snap.Session.Character
 	if snap.Session.Slot != "" {
@@ -213,4 +231,39 @@ func captureSoloStart() error {
 	}
 	replay.soloRecording = true
 	return nil
+}
+
+// Restore each reload in a fresh slot, so leftover maps from an earlier
+// load cannot leak into WORKING. Playback uses a private data directory.
+func restoreReplayLoad(data []byte) error {
+	snap, err := decodeSoloSnapshot(data)
+	if err != nil {
+		return err
+	}
+	if snap.Session.Slot == "" || snap.Session.Fresh {
+		return fmt.Errorf("expected a campaign save for reload")
+	}
+	dir, err := os.MkdirTemp(datapath.Save(), "reload-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(dir)
+	snap.Session.Slot = filepath.Base(dir)
+	if err := snap.restoreSave(datapath.Data()); err != nil {
+		return err
+	}
+	if !clientLoadCoopGame(snap.Session.Slot) {
+		return fmt.Errorf("failed to reload campaign save")
+	}
+	return nil
+}
+
+func recordReplayLoad(name string) {
+	data, err := encodeSoloSnapshot(soloSession{Slot: name})
+	if err != nil {
+		replay.err = fmt.Errorf("capture campaign reload: %w", err)
+		replayLog.Println(replay.err)
+		return
+	}
+	recordEvent(codec.Event{Op: codec.OpLoadSave, Frame: noxServer.Frame(), Data: data})
 }

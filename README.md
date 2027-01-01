@@ -80,8 +80,9 @@ override the automatic path for a single recording. It overwrites that file.
 ./src/opennox-replay -replay "$NOX_DATA/recordings/EXAMPLE.rep"
 ```
 
-Recording uses normal game saves. Solo playback restores the embedded starting
-save in a temporary directory. Keep recordings private and only place trusted
+Recording uses normal game saves. Solo recordings include pause state, the
+starting save and any campaign saves loaded during play. Playback restores
+these saves in a temporary directory. Keep recordings private and only place trusted
 files in the recordings directory. They contain player data and playback can
 run console commands.
 

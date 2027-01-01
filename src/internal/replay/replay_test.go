@@ -256,3 +256,15 @@ func TestTwoPhasePlaybackOrderingAndDeferral(t *testing.T) {
 		t.Fatalf("final playback order:\ngot:  %v\nwant: %v", log, want)
 	}
 }
+
+func TestReloadSnapshotBounds(t *testing.T) {
+	if err := NewWriter(io.Discard).Write(Event{Op: OpLoadSave}); err == nil {
+		t.Fatal("accepted empty reload")
+	}
+	for _, size := range []uint32{0, 1, MaxSnapshotSize + 1, ^uint32(0)} {
+		raw := binary.LittleEndian.AppendUint32([]byte{1, 0, 0, 0, byte(OpLoadSave)}, size)
+		if _, err := NewReader(bytes.NewReader(raw)).Next(); err == nil {
+			t.Fatalf("accepted missing reload payload of size %d", size)
+		}
+	}
+}

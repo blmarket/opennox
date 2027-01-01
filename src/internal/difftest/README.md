@@ -199,7 +199,9 @@ written and skips when there are no completed recordings.
   a virtual screen and the recorded starting save. Before each simulation
   frame advances it compares a SHA-256 hash of the frame, logic RNG index,
   cursor, player position, current and maximum health and mana, and map.
-  Repeated ticks while paused get separate checkpoints. The reference here
+  Each input batch records whether the simulation was paused. Loading a
+  campaign save embeds the selected player and maps before the next checkpoint.
+  The reference here
   is the recording made by OpenNox. The original executable driver does
   not simulate the world.
 

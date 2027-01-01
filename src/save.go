@@ -54,6 +54,9 @@ func clientLoadCoopGame(name string) bool {
 	noxflags.SetGame(noxflags.GameFlag28)
 	noxAudioServeT(500)
 	res := loadCoopGame(name)
+	if res && replay.soloRecording {
+		recordReplayLoad(name)
+	}
 	noxAudioServe()
 	noxflags.UnsetGame(noxflags.GameFlag28)
 	*memmap.PtrUint32(0x5D4594, 1563068) = noxServer.Frame()

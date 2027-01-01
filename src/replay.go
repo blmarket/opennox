@@ -189,7 +189,11 @@ func (s *Server) nox_xxx_replayStartReadingOrSaving_4D38D0() error {
 }
 
 func (s *Server) finishReplayInput() {
-	if err := replay.writer.Write(replaycodec.Event{Frame: s.Frame(), Op: replaycodec.OpInputEnd}); err != nil {
+	op := replaycodec.OpRunningInputEnd
+	if noxflags.HasGame(noxflags.GamePause) {
+		op = replaycodec.OpPausedInputEnd
+	}
+	if err := replay.writer.Write(replaycodec.Event{Frame: s.Frame(), Op: op}); err != nil {
 		replayLog.Printf("cannot record input: %v", err)
 		s.nox_xxx_replayStopSave_4D33B0()
 	}
@@ -237,7 +241,11 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 			return nil
 		case replaycodec.OpCheckpoint:
 			return nil
-		case replaycodec.OpMsg, replaycodec.OpInit, replaycodec.OpFrame, replaycodec.OpInputEnd:
+		case replaycodec.OpLoadSave:
+			if !a1 || !replay.soloPlayback || !noxflags.HasGame(noxflags.GameModeCoop) {
+				return fmt.Errorf("unexpected campaign reload at frame %d", hdr.Frame)
+			}
+		case replaycodec.OpMsg, replaycodec.OpInit, replaycodec.OpFrame, replaycodec.OpInputEnd, replaycodec.OpPausedInputEnd, replaycodec.OpRunningInputEnd:
 			if a1 {
 				return nil
 			}
@@ -263,6 +271,19 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 				// The map must be loaded before dispatching frame-one packets.
 				return nil
 			}
+		case replaycodec.OpLoadSave:
+			noxflags.UnsetGame(noxflags.GamePause)
+			return restoreReplayLoad(ev.Data)
+		case replaycodec.OpPausedInputEnd, replaycodec.OpRunningInputEnd:
+			if !replay.soloPlayback {
+				return fmt.Errorf("unexpected solo input at frame %d", ev.Frame)
+			}
+			if ev.Op == replaycodec.OpPausedInputEnd {
+				noxflags.SetGame(noxflags.GamePause)
+			} else {
+				noxflags.UnsetGame(noxflags.GamePause)
+			}
+			return nil
 		case replaycodec.OpInputEnd:
 			return nil
 		case replaycodec.OpConsole:

@@ -16,10 +16,15 @@ const (
 	OpFrame   Op = 4
 	// OpInputEnd separates successive local input batches while a solo
 	// simulation is paused and the frame counter stays unchanged.
-	OpInputEnd      Op = 5
-	OpCheckpoint    Op = 6 // SHA-256 of solo simulation state before advancing the frame
-	OpQuestShutdown Op = 7 // restore host stats before processing input
+	OpInputEnd        Op = 5
+	OpCheckpoint      Op = 6  // SHA-256 of solo simulation state before advancing the frame
+	OpQuestShutdown   Op = 7  // restore host stats before processing input
+	OpPausedInputEnd  Op = 8  // skip simulation after this input batch
+	OpRunningInputEnd Op = 9  // run simulation after this input batch
+	OpLoadSave        Op = 10 // campaign save selected during play
 )
+
+const MaxSnapshotSize = 64 << 20
 
 const PlayerOptsSize = 153
 
@@ -32,7 +37,7 @@ type Event struct {
 	Frame     uint32
 	Op        Op
 	PlayerInd byte     // OpMsg
-	Data      []byte   // OpMsg
+	Data      []byte   // OpMsg or OpLoadSave
 	MapName   string   // OpInit
 	Version   uint32   // OpInit
 	Command   string   // OpConsole
@@ -98,16 +103,22 @@ func (w *Writer) Write(e Event) error {
 		binary.LittleEndian.PutUint32(buf[0:4], e.Version)
 		_, err := w.w.Write(buf[:4])
 		return err
-	case OpConsole:
+	case OpLoadSave, OpConsole:
+		data := e.Data
+		if e.Op == OpConsole {
+			data = []byte(e.Command)
+		} else if len(data) == 0 || len(data) > MaxSnapshotSize {
+			return fmt.Errorf("invalid reload snapshot size: %d", len(data))
+		}
 		var buf [9]byte
 		binary.LittleEndian.PutUint32(buf[0:4], e.Frame)
-		buf[4] = byte(OpConsole)
-		binary.LittleEndian.PutUint32(buf[5:9], uint32(len(e.Command)))
+		buf[4] = byte(e.Op)
+		binary.LittleEndian.PutUint32(buf[5:9], uint32(len(data)))
 		if _, err := w.w.Write(buf[:]); err != nil {
 			return err
 		}
-		if len(e.Command) > 0 {
-			if _, err := w.w.Write([]byte(e.Command)); err != nil {
+		if len(data) > 0 {
+			if _, err := w.w.Write(data); err != nil {
 				return err
 			}
 		}
@@ -119,7 +130,7 @@ func (w *Writer) Write(e Event) error {
 		copy(buf[5:], e.Digest[:])
 		_, err := w.w.Write(buf[:])
 		return err
-	case OpFrame, OpInputEnd, OpQuestShutdown:
+	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd:
 		var buf [5]byte
 		binary.LittleEndian.PutUint32(buf[0:4], e.Frame)
 		buf[4] = byte(e.Op)
@@ -224,6 +235,17 @@ func (r *Reader) Next() (Event, error) {
 		}
 		ev.Version = binary.LittleEndian.Uint32(buf[0:4])
 		return ev, nil
+	case OpLoadSave:
+		if _, err := io.ReadFull(r.r, buf[:4]); err != nil {
+			return Event{}, err
+		}
+		size := binary.LittleEndian.Uint32(buf[:4])
+		if size == 0 || size > MaxSnapshotSize {
+			return Event{}, fmt.Errorf("invalid reload snapshot size: %d", size)
+		}
+		ev.Data = make([]byte, size)
+		_, err := io.ReadFull(r.r, ev.Data)
+		return ev, err
 	case OpConsole:
 		if _, err := io.ReadFull(r.r, buf[:4]); err != nil {
 			return Event{}, fmt.Errorf("cannot read cmd header: %w", err)
@@ -240,7 +262,7 @@ func (r *Reader) Next() (Event, error) {
 	case OpCheckpoint:
 		_, err := io.ReadFull(r.r, ev.Digest[:])
 		return ev, err
-	case OpFrame, OpInputEnd, OpQuestShutdown:
+	case OpFrame, OpInputEnd, OpQuestShutdown, OpPausedInputEnd, OpRunningInputEnd:
 		return ev, nil
 	default:
 		return Event{}, fmt.Errorf("unknown replay op: %d", hdr.Op)
