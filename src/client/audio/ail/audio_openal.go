@@ -289,12 +289,28 @@ func (s Sample) Release() {
 		audioLog.Println("AIL_release_sample_handle")
 	}
 	handles.AssertValid(uintptr(s))
-	if v := audioSamples.byHandle[s]; v != nil {
+	audioSamples.Lock()
+	v := audioSamples.byHandle[s]
+	delete(audioSamples.byHandle, s)
+	audioSamples.Unlock()
+	if v != nil {
+		v.d.mu.Lock()
+		v.Stop()
+		for p := &v.d.sampleHead; *p != nil; p = &(*p).next {
+			if *p == v {
+				*p = v.next
+				v.next = nil
+				break
+			}
+		}
+		v.source.Stop()
+		v.source.SetBuffer(0)
 		v.source.Delete()
-		delete(audioSamples.byHandle, s)
 		if len(v.hwbuf) > 0 {
 			v.hwbuf.Delete()
+			v.hwbuf = nil
 		}
+		v.d.mu.Unlock()
 	}
 }
 
@@ -338,12 +354,14 @@ func (dig Driver) OpenStream(name string) Stream {
 	}
 	s.source = openal.NewSource()
 	if !audioCheckError() {
+		dec.Close()
 		return 0
 	}
 	s.hwbuf = openal.NewBuffers(2)
 	s.hwready = 2
 	if !audioCheckError() {
 		s.source.Delete()
+		dec.Close()
 		return 0
 	}
 
@@ -366,13 +384,33 @@ func (h Stream) Close() error {
 		handles.AssertValid(uintptr(h))
 		return nil
 	}
-	s := h.get()
+	if h == 0 {
+		return nil
+	}
+	handles.AssertValid(uintptr(h))
+	audioStreams.Lock()
+	s := audioStreams.byHandle[h]
+	delete(audioStreams.byHandle, h)
+	audioStreams.Unlock()
 	if s == nil {
 		return nil
 	}
 	s.d.mu.Lock()
 	atomic.StoreInt32(&s.status, streamDone)
+	for p := &s.d.streamHead; *p != nil; p = &(*p).next {
+		if *p == s {
+			*p = s.next
+			s.next = nil
+			break
+		}
+	}
 	s.source.Stop()
+	s.source.SetBuffer(0)
+	s.source.Delete()
+	if len(s.hwbuf) > 0 {
+		s.hwbuf.Delete()
+		s.hwbuf = nil
+	}
 	s.dec.Close()
 	s.d.mu.Unlock()
 	return nil
@@ -400,12 +438,14 @@ func (h Timer) Release() {
 		audioLog.Println("AIL_release_timer_handle")
 	}
 	handles.AssertValid(uintptr(h))
+	audioTimers.Lock()
 	if t := audioTimers.byHandle[h]; t != nil {
 		if t.t != nil {
 			t.t.Stop()
 		}
 		delete(audioTimers.byHandle, h)
 	}
+	audioTimers.Unlock()
 }
 
 func (h Sample) GetSource() *uint32 {

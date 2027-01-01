@@ -653,6 +653,10 @@ func TestDifferentialOpenALLifecycleAndPlayback(t *testing.T) {
 	if err := stMono.Close(); err != nil {
 		t.Fatalf("Close mono stream: %v", err)
 	}
+	// Closing an already-closed stream is a safe no-op.
+	if err := stMono.Close(); err != nil {
+		t.Fatalf("second Close mono stream: %v", err)
+	}
 	if err := stStereo.Close(); err != nil {
 		t.Fatalf("Close stereo stream: %v", err)
 	}
@@ -662,5 +666,84 @@ func TestDifferentialOpenALLifecycleAndPlayback(t *testing.T) {
 
 	if err := drv.Close(); err != nil {
 		t.Fatalf("Driver.Close: %v", err)
+	}
+}
+
+func TestOpenALStreamAndSampleCleanupNoSourceLeak(t *testing.T) {
+	setupAILTest(t)
+	isE2E = func() bool { return false }
+
+	drv := WaveOutOpen()
+	if drv == 0 {
+		t.Fatal("WaveOutOpen failed")
+	}
+	defer drv.Close()
+
+	wavPath := filepath.Join(t.TempDir(), "loop.wav")
+	pcmData := make([]byte, 4096)
+	if err := os.WriteFile(wavPath, buildWAV(makePCMFmt(2, 22050), nil, struct {
+		id   string
+		data []byte
+	}{"data", pcmData}), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Open, queue audio, and close more streams than OpenAL Soft's default 256-source cap.
+	for i := 0; i < 300; i++ {
+		st := drv.OpenStream(wavPath)
+		if st == 0 {
+			t.Fatalf("OpenStream failed at iteration %d (OpenAL source leak?)", i)
+		}
+		st.Start()
+		as := st.get()
+		as.d.mu.Lock()
+		as.work()
+		as.d.mu.Unlock()
+		if err := st.Close(); err != nil {
+			t.Fatalf("Close failed at iteration %d: %v", i, err)
+		}
+		if err := openal.Err(); err != nil {
+			t.Fatalf("OpenAL error after stream Close at iteration %d: %v", i, err)
+		}
+	}
+
+	d := drv.get()
+	if d.streamHead != nil {
+		t.Fatal("expected streamHead to be empty after closing all streams")
+	}
+	audioStreams.RLock()
+	nStreams := len(audioStreams.byHandle)
+	audioStreams.RUnlock()
+	if nStreams != 0 {
+		t.Fatalf("expected 0 streams in byHandle, got %d", nStreams)
+	}
+
+	// Also verify Sample.Release frees OpenAL sources/buffers and unlinks from sampleHead
+	// (including non-head entries).
+	s1 := drv.AllocateSample()
+	s2 := drv.AllocateSample()
+	if s1 == 0 || s2 == 0 {
+		t.Fatal("AllocateSample failed")
+	}
+	s1.Release() // non-head unlink
+	s2.Release() // head unlink
+	for i := 0; i < 300; i++ {
+		s := drv.AllocateSample()
+		if s == 0 {
+			t.Fatalf("AllocateSample failed at iteration %d", i)
+		}
+		s.Release()
+		if err := openal.Err(); err != nil {
+			t.Fatalf("OpenAL error after sample Release at iteration %d: %v", i, err)
+		}
+	}
+	if d.sampleHead != nil {
+		t.Fatal("expected sampleHead to be empty after releasing all samples")
+	}
+	audioSamples.RLock()
+	nSamples := len(audioSamples.byHandle)
+	audioSamples.RUnlock()
+	if nSamples != 0 {
+		t.Fatalf("expected 0 samples in byHandle, got %d", nSamples)
 	}
 }
