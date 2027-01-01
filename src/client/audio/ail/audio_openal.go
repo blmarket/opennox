@@ -176,6 +176,12 @@ func (s *audioSample) EOB() {
 	}
 }
 
+const (
+	streamDone    = 2 // SMP_DONE
+	streamPlaying = 4 // SMP_PLAYING
+	streamStopped = 8 // SMP_STOPPED
+)
+
 type audioStream struct {
 	h Stream
 	d *audioDriver
@@ -185,7 +191,7 @@ type audioStream struct {
 	hwbuf   openal.Buffers
 	hwready int
 
-	playing bool
+	status int32 // atomic: streamDone, streamPlaying, or streamStopped
 
 	dec audioDecoder
 }
@@ -325,9 +331,10 @@ func (dig Driver) OpenStream(name string) Stream {
 	}
 
 	s := &audioStream{
-		d:   d,
-		h:   Stream(handles.New()),
-		dec: dec,
+		d:      d,
+		h:      Stream(handles.New()),
+		status: streamDone,
+		dec:    dec,
 	}
 	s.source = openal.NewSource()
 	if !audioCheckError() {
@@ -364,7 +371,8 @@ func (h Stream) Close() error {
 		return nil
 	}
 	s.d.mu.Lock()
-	s.playing = false
+	atomic.StoreInt32(&s.status, streamDone)
+	s.source.Stop()
 	s.dec.Close()
 	s.d.mu.Unlock()
 	return nil
@@ -497,8 +505,19 @@ func (h Stream) Pause(pause bool) {
 	if s == nil {
 		return
 	}
-	// TODO: mutex?
-	s.playing = !pause
+	s.d.mu.Lock()
+	if pause {
+		if atomic.LoadInt32(&s.status) == streamPlaying {
+			atomic.StoreInt32(&s.status, streamStopped)
+			s.source.Pause()
+		}
+	} else if atomic.LoadInt32(&s.status) == streamStopped {
+		atomic.StoreInt32(&s.status, streamPlaying)
+		if s.source.State() == openal.Paused {
+			s.source.Play()
+		}
+	}
+	s.d.mu.Unlock()
 }
 
 func (h Sample) RegisterEOBCallback(f func()) {
@@ -736,7 +755,9 @@ func (h Stream) Start() {
 	if s == nil {
 		return
 	}
-	s.playing = true
+	s.d.mu.Lock()
+	atomic.StoreInt32(&s.status, streamPlaying)
+	s.d.mu.Unlock()
 }
 
 func (h Timer) Start() {
@@ -832,16 +853,13 @@ func (h Stream) Position() int {
 
 func (h Stream) Status() int {
 	if isE2E() {
-		return 2
+		return streamDone
 	}
 	s := h.get()
 	if s == nil {
-		return 2
+		return streamDone
 	}
-	if s.playing {
-		return 4
-	}
-	return 2
+	return int(atomic.LoadInt32(&s.status))
 }
 
 func (dig Driver) Close() error {
@@ -935,7 +953,7 @@ func (s *audioSample) work() {
 }
 
 func (s *audioStream) work() {
-	if !s.playing {
+	if atomic.LoadInt32(&s.status) != streamPlaying {
 		return
 	}
 	var buffer [16 * 1024 * 3]int16
@@ -952,7 +970,7 @@ func (s *audioStream) work() {
 		for offset < minSamples {
 			samples, ok := s.dec.Decode(buffer[offset : minSamples*2])
 			if !ok {
-				s.playing = false
+				atomic.StoreInt32(&s.status, streamDone)
 			}
 			if samples == 0 {
 				break
@@ -983,7 +1001,7 @@ func (s *audioStream) work() {
 		}
 
 		state := s.source.State()
-		if s.playing && state != openal.Playing {
+		if atomic.LoadInt32(&s.status) == streamPlaying && state != openal.Playing {
 			s.source.Play()
 		}
 	}

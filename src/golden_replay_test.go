@@ -7,6 +7,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
 	"image"
 	"io"
@@ -22,10 +23,12 @@ import (
 	"github.com/opennox/libs/client/seat"
 	"github.com/opennox/libs/noxnet/netmsg"
 
+	"github.com/opennox/opennox/v1/client/audio/music"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
 	codec "github.com/opennox/opennox/v1/internal/replay"
+	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -190,8 +193,23 @@ func TestGoldenRecordings(t *testing.T) {
 		newSeatSDL = func(_ *slog.Logger, _ string, sz image.Point) (seat.Seat, error) {
 			return newDiffMockSeat(sz), nil
 		}
+		var rec *playbackMusicRecorder
+		if tracePath := os.Getenv("NOX_PLAYBACK_MUSIC"); tracePath != "" {
+			rec = newPlaybackMusicRecorder()
+			defer func() {
+				music.SetTraceHook(nil)
+				data, err := json.Marshal(rec.finish())
+				if err != nil {
+					t.Errorf("marshal music trace: %v", err)
+					return
+				}
+				if err := os.WriteFile(tracePath, data, 0600); err != nil {
+					t.Errorf("write music trace: %v", err)
+				}
+			}()
+		}
 		dir := t.TempDir()
-		if err := RunArgs([]string{"opennox", "-window", "-noaudio", "-nolimit", "-config", filepath.Join(dir, "test.yml"), "-logs", dir, "-replay", path}); err != nil {
+		if err := RunArgs([]string{"opennox", "-window", "-nolimit", "-config", filepath.Join(dir, "test.yml"), "-logs", dir, "-replay", path}); err != nil {
 			t.Fatal(err)
 		}
 		if !replay.reachedEnd {
@@ -232,13 +250,15 @@ func TestGoldenRecordings(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
+				tracePath := filepath.Join(t.TempDir(), "music.json")
 				ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second+time.Duration(count)*time.Second/10)
 				defer cancel()
 				cmd := exec.CommandContext(ctx, self, "-test.run=^TestGoldenRecordings$")
-				cmd.Env = append(os.Environ(), "NOX_DATA="+root, "NOX_PLAYBACK_WORKER="+path, "NOX_PLAYBACK_COUNT="+strconv.Itoa(count), "SDL_AUDIODRIVER=dummy", "NOX_NET_NAT=false", "NOX_XWIS=false")
+				cmd.Env = append(os.Environ(), "NOX_DATA="+root, "NOX_PLAYBACK_WORKER="+path, "NOX_PLAYBACK_COUNT="+strconv.Itoa(count), "NOX_PLAYBACK_MUSIC="+tracePath, "ALSOFT_DRIVERS=null", "SDL_AUDIODRIVER=dummy", "NOX_NET_NAT=false", "NOX_XWIS=false")
 				if out, err := cmd.CombinedOutput(); err != nil {
 					t.Fatalf("playback: %v\n%s", err, out[max(0, len(out)-3000):])
 				}
+				comparePlaybackMusic(t, tracePath)
 				t.Logf("matched %d recorded simulation checkpoints", count)
 			})
 		})
@@ -246,6 +266,247 @@ func TestGoldenRecordings(t *testing.T) {
 	if !found {
 		t.Skip("no completed auto-recordings")
 	}
+}
+
+type recordedMusicAction struct {
+	Op   string
+	Path string
+	Pos  uint32
+	OK   uint32
+}
+
+type playbackMusicTrace struct {
+	Steps   []golden.MusicStep
+	Actions []recordedMusicAction
+	Final   golden.MusicSnapshot
+}
+
+type playbackMusicRecorder struct {
+	steps         []golden.MusicStep
+	actions       []recordedMusicAction
+	final         golden.MusicSnapshot
+	inited        bool
+	stopped       bool
+	lastTick      uint64
+	lastOpenTick  uint64
+	lastEnabled   uint32
+	pendingAction bool
+	pendingFail   bool
+}
+
+func newPlaybackMusicRecorder() *playbackMusicRecorder {
+	r := &playbackMusicRecorder{lastEnabled: 1}
+	music.SetTraceHook(r.onEvent)
+	return r
+}
+
+func (r *playbackMusicRecorder) syncTimeAndEnabled() {
+	now := platformTicks()
+	if r.lastTick != 0 && now > r.lastTick {
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpAdvanceTicks, Arg0: uint32(now - r.lastTick)})
+	}
+	r.lastTick = now
+	if r.inited && legacy.MusicModule != nil {
+		ds := legacy.MusicModule.DebugState()
+		if ds.Enabled != r.lastEnabled {
+			r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpSetEnabled, Arg0: ds.Enabled})
+			r.lastEnabled = ds.Enabled
+		}
+	}
+}
+
+func (r *playbackMusicRecorder) onEvent(ev music.TraceEvent) {
+	if r.stopped || replay.reachedEnd {
+		if !r.stopped && replay.reachedEnd {
+			r.stopped = true
+			r.final = r.snapshot()
+		}
+		return
+	}
+	switch ev.Op {
+	case "init":
+		r.inited = true
+		r.lastTick = platformTicks()
+		r.lastEnabled = legacy.MusicModule.DebugState().Enabled
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpInit})
+	case "set_next":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpSetNext, Arg0: ev.A, Arg1: ev.B, Arg2: ev.C, Arg3: ev.D})
+	case "pause":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpPause})
+	case "unpause":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpUnpause})
+	case "override_start":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpOverrideStart, Arg0: ev.A, Arg1: ev.B})
+	case "override_end":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpOverrideEnd})
+	case "eof":
+		r.syncTimeAndEnabled()
+		r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpStreamEOF})
+	case "tick":
+		if !r.inited || legacy.MusicModule == nil {
+			return
+		}
+		ds := legacy.MusicModule.DebugState()
+		now := platformTicks()
+		if ds.State == 2 || ds.State == 4 || (r.lastOpenTick != 0 && now-r.lastOpenTick < 1500) {
+			r.syncTimeAndEnabled()
+			r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpTick})
+		}
+	case "update":
+		if ev.A != ev.B || ev.A == 2 || ev.A == 4 || r.pendingAction {
+			if r.pendingFail {
+				r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpOpenFail, Arg0: 1})
+			}
+			r.syncTimeAndEnabled()
+			r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpUpdate})
+			if r.pendingFail {
+				r.steps = append(r.steps, golden.MusicStep{Op: golden.MusicOpOpenFail, Arg0: 0})
+			}
+		}
+		r.pendingAction = false
+		r.pendingFail = false
+	case "open":
+		r.lastOpenTick = platformTicks()
+		r.pendingAction = true
+		if ev.B == 0 {
+			r.pendingFail = true
+		}
+		r.actions = append(r.actions, recordedMusicAction{Op: "open", Path: ev.Path, Pos: ev.A, OK: ev.B})
+	case "close":
+		r.pendingAction = true
+		r.actions = append(r.actions, recordedMusicAction{Op: "close"})
+	case "stream_pause":
+		r.pendingAction = true
+		r.actions = append(r.actions, recordedMusicAction{Op: "stream_pause"})
+	case "stream_unpause":
+		r.pendingAction = true
+		r.actions = append(r.actions, recordedMusicAction{Op: "stream_unpause"})
+	}
+}
+
+func (r *playbackMusicRecorder) snapshot() golden.MusicSnapshot {
+	if legacy.MusicModule == nil {
+		return golden.MusicSnapshot{}
+	}
+	ds := legacy.MusicModule.DebugState()
+	var active, status uint32
+	if ds.PlayingStream != 0 {
+		active = 1
+		status = uint32(ds.PlayingStream.Status())
+	}
+	return golden.MusicSnapshot{
+		State:        ds.State,
+		BlockIdx:     ds.BlockIdx,
+		PauseCount:   ds.PauseCount,
+		Override:     ds.Override,
+		Enabled:      ds.Enabled,
+		CurIdx:       ds.CurrentPlaying.MusicIdx,
+		CurVol:       ds.CurrentPlaying.Volume,
+		CurPos:       ds.CurrentPlaying.Position,
+		Block0Idx:    ds.Blocks[0].Inner.MusicIdx,
+		Block0Vol:    ds.Blocks[0].Inner.Volume,
+		Block0Pos:    ds.Blocks[0].Inner.Position,
+		Block0Loaded: ds.Blocks[0].Loaded,
+		Block1Idx:    ds.Blocks[1].Inner.MusicIdx,
+		Block1Vol:    ds.Blocks[1].Inner.Volume,
+		Block1Pos:    ds.Blocks[1].Inner.Position,
+		Block1Loaded: ds.Blocks[1].Loaded,
+		StreamActive: active,
+		StreamStatus: status,
+	}
+}
+
+func (r *playbackMusicRecorder) finish() playbackMusicTrace {
+	final := r.final
+	if !r.stopped {
+		final = r.snapshot()
+	}
+	return playbackMusicTrace{
+		Steps:   r.steps,
+		Actions: r.actions,
+		Final:   final,
+	}
+}
+
+func comparePlaybackMusic(t *testing.T, tracePath string) {
+	t.Helper()
+	raw, err := os.ReadFile(tracePath)
+	if err != nil {
+		t.Fatalf("read music trace: %v", err)
+	}
+	var trace playbackMusicTrace
+	if err := json.Unmarshal(raw, &trace); err != nil {
+		t.Fatalf("unmarshal music trace: %v", err)
+	}
+	if len(trace.Steps) == 0 {
+		t.Fatal("no music steps recorded during playback (audio did not initialize)")
+	}
+	wantSnaps := golden.Music(t, trace.Steps)
+	var wantActions []recordedMusicAction
+	var prev golden.MusicSnapshot
+	for _, s := range wantSnaps {
+		if s.CloseCount > prev.CloseCount {
+			wantActions = append(wantActions, recordedMusicAction{Op: "close"})
+		}
+		if s.OpenCount > prev.OpenCount {
+			path := string(bytes.TrimRight(s.LastPath[:], "\x00"))
+			ok := uint32(0)
+			if s.StartCount > prev.StartCount {
+				ok = 1
+			}
+			wantActions = append(wantActions, recordedMusicAction{Op: "open", Path: path, Pos: s.LastSetPos, OK: ok})
+		}
+		if s.PauseCountSt > prev.PauseCountSt {
+			wantActions = append(wantActions, recordedMusicAction{Op: "stream_pause"})
+		}
+		if s.UnpauseCntSt > prev.UnpauseCntSt {
+			wantActions = append(wantActions, recordedMusicAction{Op: "stream_unpause"})
+		}
+		prev = s
+	}
+	if len(trace.Actions) != len(wantActions) {
+		t.Fatalf("music stream action count mismatch:\n  Go (%d):       %+v\n  Game.exe (%d): %+v",
+			len(trace.Actions), trace.Actions, len(wantActions), wantActions)
+	}
+	for i := range trace.Actions {
+		if trace.Actions[i] != wantActions[i] {
+			t.Fatalf("music stream action %d mismatch:\n  Go:       %+v\n  Game.exe: %+v",
+				i, trace.Actions[i], wantActions[i])
+		}
+	}
+	wantFinal := wantSnaps[len(wantSnaps)-1]
+	// Compare persistent module state fields (excluding live playback position & config-scaled volume).
+	gotFinal := trace.Final
+	wantCmp := golden.MusicSnapshot{
+		State:        wantFinal.State,
+		BlockIdx:     wantFinal.BlockIdx,
+		PauseCount:   wantFinal.PauseCount,
+		Override:     wantFinal.Override,
+		Enabled:      wantFinal.Enabled,
+		CurIdx:       wantFinal.CurIdx,
+		CurVol:       wantFinal.CurVol,
+		CurPos:       wantFinal.CurPos,
+		Block0Idx:    wantFinal.Block0Idx,
+		Block0Vol:    wantFinal.Block0Vol,
+		Block0Pos:    wantFinal.Block0Pos,
+		Block0Loaded: wantFinal.Block0Loaded,
+		Block1Idx:    wantFinal.Block1Idx,
+		Block1Vol:    wantFinal.Block1Vol,
+		Block1Pos:    wantFinal.Block1Pos,
+		Block1Loaded: wantFinal.Block1Loaded,
+		StreamActive: wantFinal.StreamActive,
+		StreamStatus: wantFinal.StreamStatus,
+	}
+	if gotFinal != wantCmp {
+		t.Fatalf("final music state mismatch:\n  Go:       %s\n  Game.exe: %s",
+			describeMusicSnap(gotFinal), describeMusicSnap(wantCmp))
+	}
+	t.Logf("matched %d music steps and %d stream actions against Game.exe: %+v", len(trace.Steps), len(trace.Actions), trace.Actions)
 }
 
 // The original driver has two player slots and a limited set of packet

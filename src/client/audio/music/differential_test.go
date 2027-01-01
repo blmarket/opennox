@@ -256,21 +256,35 @@ func TestDifferentialMusicPlaybackLifecycleAndVolume(t *testing.T) {
 		t.Fatalf("idle Update changed state to %d", h.state)
 	}
 
-	// State 0 with missing track fails startPlay and stays in state 0.
+	// State 0 with missing track fails startPlay, clears block MusicIdx, and stays in state 0.
+	var traced []TraceEvent
+	SetTraceHook(func(ev TraceEvent) { traced = append(traced, ev) })
+	t.Cleanup(func() { SetTraceHook(nil) })
+
+	h.m.SetNextMusic(MusicState{MusicIdx: 5, Volume: 0xFFFFFFFB}) // negative volume clamps to 0
+	if got := h.m.GetCurrentBlock(); got.Volume != 0 || got.MusicIdx != 5 {
+		t.Fatalf("SetNextMusic negative clamp failed: %+v", got)
+	}
 	h.m.SetNextMusic(MusicState{MusicIdx: 5, Volume: 150}) // volume clamps to 100
 	if got := h.m.GetCurrentBlock(); got.Volume != 100 || got.MusicIdx != 5 {
 		t.Fatalf("SetNextMusic clamp/store failed: %+v", got)
 	}
 	h.m.Update()
-	if h.state != 0 {
-		t.Fatalf("failed startPlay in Update changed state to %d", h.state)
+	if h.state != 0 || h.m.DebugState().Blocks[h.m.block_idx].Inner.MusicIdx != 0 {
+		t.Fatalf("failed startPlay in Update: state=%d block=%+v", h.state, h.m.DebugState().Blocks[h.m.block_idx])
 	}
 
-	// State 0 -> 1 with valid track chap1 (index 1).
+	// State 0 -> 1 with valid track chap1 (index 1); saved Position must be cleared on block.
 	h.m.SetNextMusic(MusicState{MusicIdx: 1, Volume: 80, Position: 12})
 	h.m.Update()
 	if h.state != 1 || h.m.playingStream == 0 || h.fallback != 0 {
 		t.Fatalf("state 0->1 failed: state=%d stream=%v fb=%d", h.state, h.m.playingStream, h.fallback)
+	}
+	if ds := h.m.DebugState(); ds.Blocks[ds.BlockIdx].Inner.Position != 0 || ds.Blocks[ds.BlockIdx].Loaded != 1 {
+		t.Fatalf("startPlay did not update block in place: %+v", ds.Blocks[ds.BlockIdx])
+	}
+	if len(traced) == 0 {
+		t.Fatalf("expected trace events to be emitted")
 	}
 	// GetCurrentBlock reports live stream position when MusicIdx matches currentPlaying.
 	blk := h.m.GetCurrentBlock()
@@ -371,35 +385,39 @@ func TestDifferentialMusicPauseResumeStates(t *testing.T) {
 	if h.state != 1 {
 		t.Fatalf("expected state 1, got %d", h.state)
 	}
-	// Set timer non-zero so state 4 transitions to state 3 and pauses stream.
+	// While fade timer is non-zero, state 4 must keep fading and not pause yet.
 	h.m.timer.Timers[0].SetRaw(0x4000)
 	h.m.timer.Update()
 	h.m.Sub_43DBD0() // 1 -> 4
 	if h.state != 4 {
 		t.Fatalf("expected state 4 after Sub_43DBD0, got %d", h.state)
 	}
+	h.m.Update()
+	if h.state != 4 || h.m.playingStream.Status() != 4 {
+		t.Fatalf("expected state 4 while fading: state=%d status=%d", h.state, h.m.playingStream.Status())
+	}
+	// Once fade timer reaches 0, state 4 pauses stream (status 8) and enters state 3.
+	h.m.timer.Timers[0].SetRaw(0)
+	h.m.timer.Update()
 	h.m.Update() // 4 -> 3 (pauses stream)
-	if h.state != 3 || h.m.playingStream.Status() != 2 {
-		t.Fatalf("expected state 3 with paused stream: state=%d status=%d",
+	if h.state != 3 || h.m.playingStream.Status() != 8 {
+		t.Fatalf("expected state 3 with paused stream (status 8): state=%d status=%d",
 			h.state, h.m.playingStream.Status())
 	}
 
-	// Test state 3 -> 1 resume branch (enabled == 0, matching MusicIdx, playing stream).
-	h.m.unpause() // stream status becomes 4
-	h.enabled = 0
+	// Test state 3 -> 1 resume branch (enabled != 0, matching MusicIdx, paused stream status 8).
 	h.m.Sub_43DBE0() // refcount=0; Update enters case 3 -> else -> unpause & state=1
 	if h.state != 1 || h.m.playingStream.Status() != 4 {
 		t.Fatalf("expected state 3 -> 1 unpause branch: state=%d status=%d",
 			h.state, h.m.playingStream.Status())
 	}
 
-	// Test state 4 else branch when stream is stopped (Status == 2) -> closes stream and resets to state 0.
-	h.enabled = 1
+	// Test state 4 else branch when stream finishes (Status == 2) -> closes stream and resets to state 0.
 	h.m.Sub_43DBD0() // 1 -> 4
 	if h.state != 4 {
 		t.Fatalf("expected state 4, got %d", h.state)
 	}
-	h.m.pause() // Status becomes 2
+	_ = h.m.playingStream.Close() // Status becomes 2 (SMP_DONE)
 	h.m.Update()
 	if h.state != 0 || h.m.playingStream != 0 {
 		t.Fatalf("state 4 with stopped stream did not reset to 0: state=%d stream=%v",

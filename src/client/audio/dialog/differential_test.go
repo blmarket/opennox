@@ -330,7 +330,7 @@ func TestDifferentialDialogPlaybackStateMachine(t *testing.T) {
 	if h.d.State() != 3 || h.d.CurrentPlayingFile() != "clip2.wav" {
 		t.Fatalf("expected clip2.wav playing: state=%d cur=%q", h.d.State(), h.d.CurrentPlayingFile())
 	}
-	h.d.GetStream().Pause(true) // Status becomes 2
+	_ = h.d.GetStream().Close() // Status becomes 2 (SMP_DONE)
 	h.d.Sub_44D3A0()            // 3 -> 4
 	if h.d.State() != 4 {
 		t.Fatalf("expected state 4 after stream stopped, got %d", h.d.State())
@@ -417,8 +417,8 @@ func TestDifferentialDialogFallbackAndErrorPaths(t *testing.T) {
 	if h.d.State() != 3 {
 		t.Fatalf("expected state 3, got %d", h.d.State())
 	}
-	// Finish playback by disabling or closing stream -> 3 -> 4 -> 0 and unpause music.
-	h.d.GetStream().Pause(true)
+	// Finish playback by closing stream -> Status becomes 2 (SMP_DONE) -> 3 -> 4 -> 0 and unpause music.
+	_ = h.d.GetStream().Close()
 	h.d.Sub_44D3A0() // 3 -> 4
 	h.d.Sub_44D3A0() // 4 -> 0, calls sub_43DBE0 and clears someFlag
 	if h.d.State() != 0 || h.someFlag != 0 || h.unpauseMusicCalls != 1 {

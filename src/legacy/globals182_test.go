@@ -160,5 +160,5 @@ func TestMusicLevelsSpellEnables(t *testing.T) {
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "c46e51f0f5e1d1e31e5b86448d31201f11b199d6", hashResults(res...))
+	require.Equal(t, "2d0f5664aea28053fe0335ecc10dd79d11245542", hashResults(res...))
 }

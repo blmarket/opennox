@@ -529,16 +529,24 @@ func TestDifferentialOpenALLifecycleAndPlayback(t *testing.T) {
 	if stMono.Status() != 2 {
 		t.Fatalf("initial stream status=%d want 2", stMono.Status())
 	}
+	// Pause on a non-playing stream leaves status as SMP_DONE (2).
+	stMono.Pause(true)
+	if stMono.Status() != 2 {
+		t.Fatalf("paused done stream status=%d want 2", stMono.Status())
+	}
 	stMono.SetVolume(90)
 	stMono.Start()
 	if stMono.Status() != 4 {
 		t.Fatalf("playing stream status=%d want 4", stMono.Status())
 	}
 	stMono.Pause(true)
-	if stMono.Status() != 2 {
-		t.Fatalf("paused stream status=%d want 2", stMono.Status())
+	if stMono.Status() != 8 {
+		t.Fatalf("paused stream status=%d want 8 (SMP_STOPPED)", stMono.Status())
 	}
 	stMono.Pause(false)
+	if stMono.Status() != 4 {
+		t.Fatalf("unpaused stream status=%d want 4 (SMP_PLAYING)", stMono.Status())
+	}
 
 	// Exercise stream.work() OpenAL error branches (SetDataInt16 & QueueBuffer).
 	asm := stMono.get()
@@ -580,6 +588,16 @@ func TestDifferentialOpenALLifecycleAndPlayback(t *testing.T) {
 	ass.d.mu.Lock()
 	ass.work()
 	ass.d.mu.Unlock()
+
+	// Pause and resume while the OpenAL source is actively playing (covers openal.Paused -> Play()).
+	stStereo.Pause(true)
+	if stStereo.Status() != 8 {
+		t.Fatalf("paused playing stereo stream status=%d want 8", stStereo.Status())
+	}
+	stStereo.Pause(false)
+	if stStereo.Status() != 4 {
+		t.Fatalf("resumed stereo stream status=%d want 4", stStereo.Status())
+	}
 
 	// Wait for stereo stream's first 100ms buffer to finish playing and test audioStream.unqueueBuffers!
 	deadline = time.Now().Add(500 * time.Millisecond)

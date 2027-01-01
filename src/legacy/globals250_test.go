@@ -547,5 +547,5 @@ func TestPlayerFileSectionsMusicMapChecks(t *testing.T) {
 			cleanDir250(t)
 		}
 	}
-	require.Equal(t, "294e83d66f91269d93d02f0cc08df43cc9d2056a", hashResults(res...))
+	require.Equal(t, "b8125a8ea6d57ff4da18abcc30eb990a952eeaf7", hashResults(res...))
 }

@@ -22,36 +22,80 @@ type MusicBlock struct {
 
 var _ = [1]struct{}{}[20-unsafe.Sizeof(MusicBlock{})]
 
+type TraceEvent struct {
+	Op         string
+	Path       string
+	A, B, C, D uint32
+}
+
+type DebugState struct {
+	State          uint32
+	BlockIdx       uint32
+	PauseCount     uint32
+	Override       uint32
+	Enabled        uint32
+	CurrentPlaying MusicState
+	Blocks         [2]MusicBlock
+	PlayingStream  ail.Stream
+}
+
 type Module struct {
 	dir string
 
 	// private members
-	currentPlaying      MusicState       // 5d4594_816092
-	dword_5d4594_816356 uint32           // 5d4594_816356
-	counterValue        int32            // 587000_93168
-	lastUpdatedTick     uint64           // 5d4594_816380
+	currentPlaying      MusicState        // 5d4594_816092
+	dword_5d4594_816356 uint32            // 5d4594_816356
+	counterValue        int32             // 587000_93168
+	lastUpdatedTick     uint64            // 5d4594_816380
 	timer               interp.TimerGroup // 5d4594_816148
-	block_idx           uint32           // 5d4594_816352
-	blocks              [2]MusicBlock    // 5d4594_816108
-	playingStream       ail.Stream       // 5d4594_816364
-	dword_5d4594_816344 uint32           // 5d4594_816344
-	block_5d4594_816060 MusicState       // 5d4594_816060
+	block_idx           uint32            // 5d4594_816352
+	blocks              [2]MusicBlock     // 5d4594_816108
+	playingStream       ail.Stream        // 5d4594_816364
+	dword_5d4594_816344 uint32            // 5d4594_816344
+	block_5d4594_816060 MusicState        // 5d4594_816060
 
 	// members which has external usages
-	dword_5d4594_816368      *uint32            // 5d4594_816368
-	dword_5d4594_816372      *uint32            // 5d4594_816372
-	dword_5d4594_816376      *ail.Driver        // 5d4594_816376
-	dword_587000_93156       *uint32            // 587000_93156
-	dword_587000_93160       *uint32            // 587000_93160, used by dialog.go
-	dword_5d4594_816340      *uint32            // 5d4594_816340
+	dword_5d4594_816368      *uint32             // 5d4594_816368
+	dword_5d4594_816372      *uint32             // 5d4594_816372
+	dword_5d4594_816376      *ail.Driver         // 5d4594_816376
+	dword_587000_93156       *uint32             // 587000_93156
+	dword_587000_93160       *uint32             // 587000_93160, used by dialog.go
+	dword_5d4594_816340      *uint32             // 5d4594_816340
 	counter_5d4594_816244    *interp.TimerGroup  // 5d4594_816244, used by dword_587000_93164
 	ptr_counter_587000_81128 **interp.TimerGroup // 587000_81128
-	dword_5d4594_816348      *uint32            // 5d4594_816348
+	dword_5d4594_816348      *uint32             // 5d4594_816348
 
 	Sub_43F130    func() ail.Driver
 	checkDialogs  func() bool
 	Sub_413890    func() string
 	PlatformTicks func() uint64
+
+	reportedEOF bool
+}
+
+var traceHook func(TraceEvent)
+
+func SetTraceHook(fn func(TraceEvent)) {
+	traceHook = fn
+}
+
+func (m *Module) emit(ev TraceEvent) {
+	if traceHook != nil {
+		traceHook(ev)
+	}
+}
+
+func (m *Module) DebugState() DebugState {
+	return DebugState{
+		State:          *m.dword_5d4594_816348,
+		BlockIdx:       m.block_idx,
+		PauseCount:     m.dword_5d4594_816356,
+		Override:       m.dword_5d4594_816344,
+		Enabled:        *m.dword_587000_93156,
+		CurrentPlaying: m.currentPlaying,
+		Blocks:         m.blocks,
+		PlayingStream:  m.playingStream,
+	}
 }
 
 var audioTable = []string{
@@ -126,6 +170,7 @@ func (m *Module) Sub_43D2D0() {
 			m.changeVolume(m.playingStream, m.currentPlaying.Volume)
 		}
 	}
+	m.emit(TraceEvent{Op: "tick"})
 }
 
 func (m *Module) changeVolume(a1 ail.Stream, a2 uint32) {
@@ -137,18 +182,22 @@ func (m *Module) changeVolume(a1 ail.Stream, a2 uint32) {
 			((m.counter_5d4594_816244.Timers[0].Current >> 16) * a2 / 0x4000) / 0x4000) / 0x4000
 	m.timer.Timers[0].Flags &= 0xFFFFFFFD
 	m.counter_5d4594_816244.Timers[0].Flags &= 0xFFFFFFFD
-	a1.SetVolume((int)(127*v2) / 100)
+	vol := int(127*v2) / 100
+	a1.SetVolume(vol)
+	m.emit(TraceEvent{Op: "volume", A: uint32(vol)})
 }
 
 func (m *Module) pause() {
 	if s := m.playingStream; s != 0 {
 		s.Pause(true)
+		m.emit(TraceEvent{Op: "stream_pause"})
 	}
 }
 
 func (m *Module) unpause() {
 	if s := m.playingStream; s != 0 {
 		s.Pause(false)
+		m.emit(TraceEvent{Op: "stream_unpause"})
 	}
 }
 
@@ -167,7 +216,9 @@ func (m *Module) Sub_43D650() {
 	if s := m.playingStream; s != 0 {
 		s.Close()
 		m.playingStream = 0
+		m.emit(TraceEvent{Op: "close"})
 	}
+	m.reportedEOF = false
 	m.currentPlaying.MusicIdx = 0
 }
 
@@ -187,8 +238,10 @@ func (m *Module) startPlay(a1p *MusicState) bool {
 	if !strings.Contains(path, ".") {
 		path += ".wav"
 	}
+	openedPath := filepath.ToSlash(path)
 	s := m.dword_5d4594_816376.OpenStream(path)
 	if s == 0 {
+		m.emit(TraceEvent{Op: "open", Path: openedPath, A: a1p.Position, B: 0})
 		if m.checkDialogs() {
 			return false
 		}
@@ -198,12 +251,15 @@ func (m *Module) startPlay(a1p *MusicState) bool {
 		}
 		*m.dword_587000_93160 = 1
 		path2 := filepath.Join(v5, path)
+		openedPath = filepath.ToSlash(path2)
 		s = m.dword_5d4594_816376.OpenStream(path2)
 		if s == 0 {
+			m.emit(TraceEvent{Op: "open", Path: openedPath, A: a1p.Position, B: 0})
 			return false
 		}
 	}
-	s.SetPosition(int(a1p.Position))
+	pos := a1p.Position
+	s.SetPosition(int(pos))
 	m.timer.Timers[0].SetRaw(0)
 	m.timer.Timers[0].SetInterp(0x4000)
 	m.changeVolume(s, a1p.Volume)
@@ -211,6 +267,8 @@ func (m *Module) startPlay(a1p *MusicState) bool {
 	m.currentPlaying = *a1p
 	a1p.Position = 0
 	m.playingStream = s
+	m.reportedEOF = false
+	m.emit(TraceEvent{Op: "open", Path: openedPath, A: pos, B: 1})
 	return true
 }
 
@@ -235,16 +293,30 @@ func (m *Module) Init() {
 	*m.dword_5d4594_816372 = 0
 	*m.dword_5d4594_816368 = 0
 	m.playingStream = 0
+	m.reportedEOF = false
 	*m.dword_5d4594_816340 = 1
+	m.emit(TraceEvent{Op: "init"})
 }
 
 func (m *Module) Update() {
-	current_block := m.blocks[m.block_idx]
-	if *m.dword_5d4594_816340 == 0 {
-		return
+	prev, next, ran := m.update()
+	if ran {
+		m.emit(TraceEvent{Op: "update", A: prev, B: next})
 	}
+}
 
-	switch *m.dword_5d4594_816348 {
+func (m *Module) update() (prevState, nextState uint32, ran bool) {
+	current_block := &m.blocks[m.block_idx]
+	if *m.dword_5d4594_816340 == 0 {
+		return 0, 0, false
+	}
+	if m.playingStream != 0 && m.playingStream.Status() == 2 && !m.reportedEOF {
+		m.reportedEOF = true
+		m.emit(TraceEvent{Op: "eof"})
+	}
+	prevState = *m.dword_5d4594_816348
+
+	switch prevState {
 	case 0:
 		if m.dword_5d4594_816356 != 0 && *m.dword_587000_93156 != 0 {
 			*m.dword_5d4594_816348 = 3
@@ -281,7 +353,7 @@ func (m *Module) Update() {
 		if m.dword_5d4594_816356 != 0 && *m.dword_587000_93156 != 0 {
 			break
 		}
-		if *m.dword_587000_93156 != 0 || current_block.Inner.MusicIdx != m.currentPlaying.MusicIdx || m.playingStream == 0 || m.playingStream.Status() == 2 {
+		if *m.dword_587000_93156 == 0 || current_block.Inner.MusicIdx != m.currentPlaying.MusicIdx || m.playingStream == 0 || m.playingStream.Status() == 2 {
 			m.Sub_43D650()
 			*m.dword_5d4594_816348 = 0
 		} else {
@@ -291,7 +363,7 @@ func (m *Module) Update() {
 		}
 	case 4:
 		if m.playingStream != 0 && m.playingStream.Status() != 2 {
-			if m.timer.Timers[0].Current&0xFFFF0000 != 0 {
+			if m.timer.Timers[0].Current&0xFFFF0000 == 0 {
 				m.pause()
 				*m.dword_5d4594_816348 = 3
 			}
@@ -300,11 +372,19 @@ func (m *Module) Update() {
 			*m.dword_5d4594_816348 = 0
 		}
 	}
+	return prevState, *m.dword_5d4594_816348, true
 }
 
 func (m *Module) SetNextMusic(a1 MusicState) {
-	if a1.Volume > 100 {
+	m.emit(TraceEvent{Op: "set_next", A: a1.MusicIdx, B: a1.Volume, C: a1.Position, D: a1.D})
+	m.setNextMusic(a1)
+}
+
+func (m *Module) setNextMusic(a1 MusicState) {
+	if int32(a1.Volume) > 100 {
 		a1.Volume = 100
+	} else if int32(a1.Volume) < 0 {
+		a1.Volume = 0
 	}
 	if m.dword_5d4594_816344 != 0 {
 		m.block_5d4594_816060 = a1
@@ -315,15 +395,17 @@ func (m *Module) SetNextMusic(a1 MusicState) {
 }
 
 func (m *Module) Sub_43DBD0() {
+	m.emit(TraceEvent{Op: "pause"})
 	m.dword_5d4594_816356 += 1
-	m.Update()
+	m.update()
 }
 
 func (m *Module) Sub_43DBE0() {
+	m.emit(TraceEvent{Op: "unpause"})
 	if m.dword_5d4594_816356 > 0 {
 		m.dword_5d4594_816356 -= 1
 	}
-	m.Update()
+	m.update()
 }
 
 func (m *Module) Sub_43DC40() bool {
@@ -337,12 +419,14 @@ func (m *Module) Sub_43DC40() bool {
 }
 
 func (m *Module) Sub_43DD70(a1, a2 uint32) {
+	m.emit(TraceEvent{Op: "override_start", A: a1, B: a2})
 	m.block_5d4594_816060 = m.GetCurrentBlock()
-	m.SetNextMusic(MusicState{MusicIdx: a1, Volume: a2, Position: 0, D: 0})
+	m.setNextMusic(MusicState{MusicIdx: a1, Volume: a2, Position: 0, D: 0})
 	m.dword_5d4594_816344 = 1
 }
 
 func (m *Module) Sub_43DDA0() {
+	m.emit(TraceEvent{Op: "override_end"})
 	m.dword_5d4594_816344 = 0
-	m.SetNextMusic(m.block_5d4594_816060)
+	m.setNextMusic(m.block_5d4594_816060)
 }

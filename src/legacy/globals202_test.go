@@ -155,5 +155,5 @@ func TestMusicLevelPopLoadsSprites(t *testing.T) {
 		}
 		res = append(res, ret, append([]any(nil), calls...))
 	}
-	require.Equal(t, "2b8965c676250a6b9c7476c9e43debafd1a9efef", hashResults(res...))
+	require.Equal(t, "47838041682e32def0b29df554b928b03f906631", hashResults(res...))
 }
