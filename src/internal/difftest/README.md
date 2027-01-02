@@ -317,6 +317,27 @@ go test -count=1 ./...
        (`0x548600`): match x87 53-bit chop repulsion forces.
     5. `nox_xxx_updateFallLogic_51B870` (`0x51B870`): matches x87 53-bit chop
        gravity and bounce elasticity (`float32(0.1)` at `0x583b54`).
+    6. `nox_xxx_playerDamageWeapon_4E1560` (`0x4E1560`) and
+       `nox_xxx_equipDamage_4E16D0` (`0x4E16D0`): match x87 53-bit chop
+       fractional durability wear accumulation.
+    7. `nox_server_handler_PlayerDamage_4E17B0` (`0x4E17B0`) and
+       `nox_xxx_playerDecrementHPMana_4E20F0` (`0x4E20F0`): match x87 53-bit
+       chop armor damage reduction and fractional HP remainder (preventing a
+       1-HP over-damage divergence at armor ratings such as 15%, 20%, and 30%).
+* **Justified normalizations**:
+  * Process-local function/descriptor pointers in `server.Object` (`+688..+764`
+    via `callbackMask`) and heap-allocated pool pointers (`SaveRet`/`RegArg`
+    comparing logical fields like `NetCode`, `ID`, flags, and list order).
+  * Unused `AIStackItem.Args[1..3]` on pushed AI stack slots: `Game.exe`
+    `0x50a30f` sets `Action` and `Field5 = 0` without zeroing unused `Args`,
+    whereas OpenNox zeroes unused `Args` on push; all active stack fields
+    (`AIStackInd`, `Action`, active `Args`, `Field5`) are compared bit-for-bit.
+  * `MSG_DIALOG` (`0x548DE0`): `Game.exe` constructs the 135-byte packet on an
+    uninitialized stack buffer (`sub $0x8c, %esp`) and uses `strcpy`, leaving
+    uninitialized stack bytes past the NUL terminators of `Text` and `Portrait`;
+    the speaker UTF-16 slot (`+34..+96`) also reflects unloaded `strman`
+    fallbacks (`"**MISSING**"` vs `"MISSING: ..."`). All active header,
+    opcode, text+NUL, sound, portrait+NUL, and flag bytes are compared bit-for-bit.
 * **Current limitations**:
   * Full-world tick simulation of an entire `.map` inside `Game.exe` is not
     executed because Win32 file I/O (`CreateFileA`/`ReadFile`), `thing.bin`
@@ -325,8 +346,8 @@ go test -count=1 ./...
     labeled `recorded-digest` and earn no original gameplay coverage; original
     coverage comes from `original-sequence` and `original-routine` executions
     against `Game.exe`.
-  * The current recording corpus (`$NOX_DATA/recordings/*.rep`) contains four
-    solo warrior campaign restored sessions (`war04b.map`, `war05a.map`,
-    `war05b.map`); wizard/conjurer, quest, fresh-start, `OpLoadSave` and
-    multiplayer two-slot coverage are supplied by scripted fixtures and
-    reported separately from recording-driven observations.
+  * All P0, P1, and P2 manifest scenarios are now `Required: true` with
+    populated `Modes` metadata and verified pairwise across warrior, wizard,
+    conjurer, campaign, quest, new/restored, and short/long fixtures. Recording-
+    driven observations depend on whichever completed `*.rep` files exist in
+    `$NOX_DATA/recordings` and are reported separately from scripted fixtures.

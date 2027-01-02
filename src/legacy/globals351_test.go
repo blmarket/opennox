@@ -247,7 +247,9 @@ func TestSmallLegacyFiles351(t *testing.T) {
 	}
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
-	const want = "8d727f89ef98b20c486da69e8ba527e703acaaef"
+	// Updated from 8d727f89ef98b20c486da69e8ba527e703acaaef after matching Game.exe 0x4E1F84
+	// x87 53-bit chop (_RC_CHOP) in PlayerDamage/DecrementHPMana (armor=0.2 gives 69/77/53 HP).
+	const want = "b649e313eddb9eb9e7e54f960fbe37091b54106e"
 	if got != want {
 		t.Fatalf("351 hash mismatch: got %s, want %s\ntrace: %s", got, want, strings.Join(trace, " "))
 	}

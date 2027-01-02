@@ -28,9 +28,12 @@ const (
 	vaFlameTypes     = 0x5D4594 + 2386580 // 10 cached object type indices
 	vaWallCreate     = 0x410250           // nox_xxx_wallCreateAt_410250
 	vaAllocHitArray  = 0x5486D0           // nox_xxx_allocHitArray_5486D0
-	vaCircleCollide  = 0x550D00           // nox_xxx_collisionCheckCircleCircle_550D00
-	vaUpdateFall     = 0x51B870           // nox_xxx_updateFallLogic_51B870
-	vaPlayerSetState = 0x4FA020           // nox_xxx_playerSetState_4FA020
+	vaCircleCollide        = 0x550D00           // nox_xxx_collisionCheckCircleCircle_550D00
+	vaElevatorCollide      = 0x551AE0           // sub_551AE0 (support platform / elevator)
+	vaElevatorShaftCollide = 0x551C40           // sub_551C40 (elevator shaft support / pit fall)
+	vaElevTypesInit        = 0x5D4594 + 2491792 // 4 excluded type IDs + init flag at +2491808
+	vaUpdateFall           = 0x51B870           // nox_xxx_updateFallLogic_51B870
+	vaPlayerSetState       = 0x4FA020           // nox_xxx_playerSetState_4FA020
 )
 
 type velocityStep struct {
@@ -134,7 +137,15 @@ func velocitySide(t *testing.T) *golden.GoSide {
 		vaCircleCollide: func(c *golden.GoCall) {
 			legacy.GoldenCircleCollide_550D00(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
 		},
-		vaUpdateFall: func(c *golden.GoCall) { legacy.Nox_xxx_updateFallLogic_51B870(arenaObj(c.Args[0])) },
+		vaElevatorCollide: func(c *golden.GoCall) {
+			legacy.GoldenElevatorCollide_551AE0(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]))
+		},
+		vaElevatorShaftCollide: func(c *golden.GoCall) {
+			legacy.GoldenElevatorShaftCollide_551C40(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
+		},
+		vaUpdateFall: func(c *golden.GoCall) {
+			legacy.Nox_xxx_updateFallLogic_51B870(attachArenaServer(arenaObj(c.Args[0])))
+		},
 		vaPlayerSetState: func(c *golden.GoCall) {
 			if nox_xxx_playerSetState_4FA020(arenaObj(c.Args[0]), server.PlayerState(c.Args[1])) {
 				c.EAX = 1
@@ -418,5 +429,165 @@ func TestGoldenMovementCollision(t *testing.T) {
 		}
 		t.Logf("height-and-action: 10 fall/bounce ticks + 5 player state transitions matched Game.exe")
 		goldenObserve(t, "move.collision", 3, res, "height-fall-land", "player-action-state")
+	})
+
+	// Support-object physics: standing on an elevator platform (0x551AE0),
+	// horizontal blocking against a raised platform, elevator shaft support
+	// vs pit-fall initiation (0x551C40), and pit-fall pull/teleport in
+	// updateFallLogic (0x51B870).
+	t.Run("support-object", func(t *testing.T) {
+		p := golden.NewProgram()
+		const (
+			uElev    = golden.ArenaBase + 0x1000
+			uShaft   = golden.ArenaBase + 0x1400
+			uRider   = golden.ArenaBase + 0x1800
+			uBlocked = golden.ArenaBase + 0x1C00
+			uFaller  = golden.ArenaBase + 0x2000
+			udElev   = golden.ArenaBase + 0x4000
+			udShaft  = golden.ArenaBase + 0x4100
+			udFaller = golden.ArenaBase + 0x4400
+			plFaller = golden.ArenaBase + 0x5000
+		)
+		emptyWorld(p)
+		p.CallVoid(vaAllocHitArray)
+		// Mark elevator exclusion type IDs initialized (4 dummy IDs + init=1) so neither side looks up thing.bin names.
+		p.WriteU32(vaElevTypesInit, 0xffff, 0xffff, 0xffff, 0xffff, 1)
+
+		var elev, shaft, rider, blocked, faller server.Object
+		// Elevator platform at (1000, 1000), box 40x40 (LeftBottom=-20, RightTop=+20).
+		elev.ObjClass = object.ClassElevator
+		elev.ObjFlags = object.FlagActive
+		elev.TypeInd = 10
+		elev.NetCode = 60
+		elev.PosVec = types.Pointf{X: 1000, Y: 1000}
+		elev.NewPos = elev.PosVec
+		elev.Shape.Kind = server.ShapeKindBox
+		elev.Shape.Box.W, elev.Shape.Box.H = 40, 40
+		elev.Shape.Box.Calc()
+		// Shaft at (1200, 1000), box 40x40, linked to elev.
+		shaft = elev
+		shaft.ObjClass = object.ClassElevatorShaft
+		shaft.TypeInd = 11
+		shaft.NetCode = 61
+		shaft.PosVec = types.Pointf{X: 1200, Y: 1000}
+		shaft.NewPos = shaft.PosVec
+
+		// Rider standing on elevator platform at Z=16 while platform Field_4=12 (|16-12|<=10).
+		rider.ObjClass = object.ClassPlayer
+		rider.ObjFlags = object.FlagActive
+		rider.TypeInd = 1
+		rider.NetCode = 62
+		rider.Mass = 50
+		rider.PosVec = types.Pointf{X: 1005, Y: 1002}
+		rider.NewPos = rider.PosVec
+		rider.ZVal = 16
+		rider.Field27 = -3
+		rider.Shape.Kind = server.ShapeKindCircle
+		rider.Shape.Circle.R, rider.Shape.Circle.R2 = 10, 100
+
+		// Blocked unit colliding horizontally with raised platform (Field_4=30 > Z=0).
+		blocked = rider
+		blocked.NetCode = 63
+		blocked.PosVec = types.Pointf{X: 975, Y: 1000}
+		blocked.NewPos = blocked.PosVec
+		blocked.ZVal = 0
+		blocked.Field27 = 0
+
+		// Faller over the shaft at (1205, 1003), Z=0.
+		faller = rider
+		faller.NetCode = 64
+		faller.PosVec = types.Pointf{X: 1205, Y: 1003}
+		faller.NewPos = faller.PosVec
+		faller.ZVal = 0
+		faller.Field27 = 0
+
+		p.Write(uElev, objBytes(&elev))
+		p.Write(uShaft, objBytes(&shaft))
+		p.Write(uRider, objBytes(&rider))
+		p.Write(uBlocked, objBytes(&blocked))
+		p.Write(uFaller, objBytes(&faller))
+		p.Fill(udElev, 20, 0)
+		p.Fill(udShaft, 20, 0)
+		// ElevatorUpdateData: +0 Field_0, +4 Target, +8 Field_2, +12 Field_3, +16 Field_4 (height).
+		p.WriteU32(udElev, 0, uShaft, 0, 0, 12)
+		p.WriteU32(udShaft, 0, uElev, 0, 0, 0)
+		p.WriteU32(uElev+748, udElev)
+		p.WriteU32(uShaft+748, udShaft)
+		p.Fill(udFaller, 0x200, 0)
+		p.Fill(plFaller, 0x1300, 0)
+		p.WriteU32(uFaller+748, udFaller)
+		p.WriteU32(udFaller+276, plFaller)
+
+		var fields []golden.Field
+		mask := map[int][][2]int{}
+
+		// Step 0: rider supported by elevator platform (Field_4=12 -> Z=16, Flag 0x100000 set, Field27=0),
+		// then updateFallLogic keeps rider supported at Z=16 without falling.
+		p.Mark(0)
+		p.CallVoid(vaElevatorCollide, uElev, uRider, 1)
+		p.CallVoid(vaUpdateFall, uRider)
+		p.Read(uRider, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("rider_supported"))
+
+		// Step 1: raise elevator to Field_4=30; blocked unit at Z=0 hits side of platform (circle-vs-box).
+		p.Mark(1)
+		p.WriteU32(udElev+16, 30)
+		p.CallVoid(vaElevatorCollide, uElev, uBlocked, 1)
+		p.Read(uBlocked, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("blocked_by_elev"))
+
+		// Step 2: shaft with elevator at top (Field_4=64 -> v10=0): faller supported at Z=4 with 0x100000.
+		p.Mark(2)
+		p.WriteU32(udElev+16, 64)
+		p.CallVoid(vaElevatorShaftCollide, uShaft, uFaller)
+		p.Read(uFaller, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("shaft_supported"))
+
+		// Step 3: drop elevator to bottom (Field_4=0 -> v10=-64): shaft sets pit-fall flag 0x40000,
+		// Pos39=shaft.NewPos, Field41/42=elev.NewPos; 12 ticks of updateFallLogic pull faller toward
+		// shaft center, drop Z below -50, clear 0x40000, raise Z to 90, and move to elevator pos!
+		p.Mark(3)
+		p.WriteU32(uFaller+16, uint32(object.FlagActive)) // clear 0x100000 so faller drops
+		p.WriteF32(uFaller+104, 0)
+		p.WriteU32(udElev+16, 0)
+		p.CallVoid(vaElevatorShaftCollide, uShaft, uFaller)
+		for tick := 0; tick < 12; tick++ {
+			p.CallVoid(vaUpdateFall, uFaller)
+		}
+		p.Read(uFaller, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("shaft_pitfall_landed"))
+
+		res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask}.Compare(t)
+		if golden.IsWorker() {
+			return
+		}
+		var reads [][]byte
+		for _, r := range (golden.Machine{}).Run(t, p) {
+			if r.Kind == "read" {
+				reads = append(reads, r.Data)
+			}
+		}
+		riderFlags := binary.LittleEndian.Uint32(reads[0][16:20])
+		riderZ := math.Float32frombits(binary.LittleEndian.Uint32(reads[0][104:108]))
+		shaftFlags := binary.LittleEndian.Uint32(reads[2][16:20])
+		landedFlags := binary.LittleEndian.Uint32(reads[3][16:20])
+		landedZ := math.Float32frombits(binary.LittleEndian.Uint32(reads[3][104:108]))
+		landedX := math.Float32frombits(binary.LittleEndian.Uint32(reads[3][56:60]))
+		if riderFlags&0x100000 == 0 || riderZ != 16 {
+			t.Fatalf("rider not supported on elevator: flags=%#x Z=%v", riderFlags, riderZ)
+		}
+		if shaftFlags&0x100000 == 0 {
+			t.Fatalf("faller not supported at top of shaft: flags=%#x", shaftFlags)
+		}
+		if landedFlags&0x40000 != 0 || landedZ != 79 || landedX != 1000 {
+			t.Fatalf("shaft pitfall did not complete teleport to elevator: flags=%#x Z=%v X=%v", landedFlags, landedZ, landedX)
+		}
+		t.Logf("support-object: elevator support (Z=%v), side block, shaft support, and 12-tick pit-fall teleport (X=%v Z=%v) matched Game.exe",
+			riderZ, landedX, landedZ)
+		goldenObserve(t, "move.collision", 4, res, "support-object")
 	})
 }

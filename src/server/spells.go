@@ -139,6 +139,14 @@ func (sp *serverSpells) DefByInd(i spell.ID) *SpellDef {
 	return sp.byID[i]
 }
 
+// SetDef registers or replaces a spell definition by ID (used by tests).
+func (sp *serverSpells) SetDef(spl *SpellDef) {
+	if sp.byID == nil {
+		sp.byID = make(map[spell.ID]*SpellDef)
+	}
+	sp.byID[spl.ID] = spl
+}
+
 func (sp *serverSpells) ByTitle(title string) spell.ID {
 	for i := spell.ID(1); i < SpellsMax; i++ {
 		if spl := sp.DefByInd(i); spl != nil && spl.Title == title {

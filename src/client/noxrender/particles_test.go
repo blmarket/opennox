@@ -5,12 +5,16 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"image"
+	"image/color"
+	"image/draw"
 	"image/png"
 	"log/slog"
+	"math"
 	"os"
 	"path/filepath"
 	"testing"
 
+	"github.com/opennox/libs/noximage"
 	"github.com/stretchr/testify/require"
 )
 
@@ -103,4 +107,13 @@ func TestDrawParticle(t *testing.T) {
 			require.Equal(t, c.exp, got)
 		})
 	}
+}
+
+func newBlack16(w, h int) *noximage.Image16 {
+	if w <= 0 || w >= math.MaxInt16 || h <= 0 || h >= math.MaxInt16 {
+		panic("invalid image size")
+	}
+	pix := noximage.NewImage16(image.Rect(0, 0, w, h))
+	draw.Draw(pix, pix.Rect, image.NewUniform(color.Black), image.Pt(0, 0), draw.Src)
+	return pix
 }

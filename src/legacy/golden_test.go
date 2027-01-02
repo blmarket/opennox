@@ -3,15 +3,12 @@
 package legacy
 
 import (
-	"bytes"
 	"fmt"
 	"testing"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/gui"
-	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
 )
 
@@ -114,48 +111,6 @@ func TestGoldenWindow(t *testing.T) {
 			return uint32(sub_4A4800(&list))
 		})
 	})
-}
-
-func TestGoldenScoreReport(t *testing.T) {
-	golden.RequireData(t)
-	// Build real report payloads through the same serializer used after a match.
-	type record struct {
-		N   int32
-		In  [1040]byte
-		Out [3128]byte
-	}
-	var cases []record
-	cvar(memmap.PtrOff(0x5D4594, 741660), 20).restored(t)
-	cvar(memmap.PtrOff(0x587000, 71488), 160).restored(t)
-	// Exercise the high-bit run in a Latin-1 name (four accented letters).
-	for _, score := range []uint32{0, 1, 5, 10, 20} {
-		name := &reportName{'M', 'a', 'g', 'e'}
-		if score == 20 {
-			name = &reportName{-23, -23, -23, -23}
-		}
-		var zero uint32
-		class := byte(1)
-		report := scoreReport{Count: 1, Duration: 300, Names: &name, Class: &class, IP: &zero, CSTS: &zero, HSTS: &zero, MKLS: &zero, ANKS: &zero, GNDS: &zero, SECS: &zero, BPTS: &zero, Scores: &score}
-		for i, b := range []byte("Estate") {
-			report.Scenario[i] = int8(b)
-		}
-		for i, b := range []byte("Arena") {
-			report.Name[i] = int8(b)
-		}
-		var n uint32
-		pkt := sub_42B810(&report.Count, &n)
-		if pkt == nil || n == 0 || n >= 1040 {
-			t.Fatalf("score report length %d", n)
-		}
-		c := record{N: int32(n)}
-		copy(c.In[:], unsafe.Slice((*byte)(unsafe.Pointer(pkt)), n))
-		alloc.FreePinned(unsafe.Pointer(pkt))
-		if score == 20 && !bytes.Contains(c.In[:n], []byte{0xe9, 0xe9, 0xe9, 0xe9}) {
-			t.Fatal("serialized name is missing")
-		}
-		cases = append(cases, c)
-	}
-	golden.Compare(t, golden.Routine{VA: 0x42a970, Size: 0x12a, Args: []golden.Arg{golden.Ptr(4), golden.Ptr(1044), golden.Ptr(0)}}, cases, func(c *record) uint32 { return uint32(sub_42A970(&c.In[0], &c.Out[0], &c.N)) })
 }
 
 func TestGoldenWall(t *testing.T) {

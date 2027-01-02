@@ -5,6 +5,7 @@
    "ID": "move.turn-in-place",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "facing-cardinal",
     "facing-diagonal",
@@ -20,6 +21,7 @@
    "ID": "move.knockback",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "force-applied",
     "force-accumulates",
@@ -36,6 +38,7 @@
    "ID": "move.blocked",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "rejected-immobile-class",
     "rejected-not-movable-flag"
@@ -48,6 +51,7 @@
    "ID": "move.idle",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "idle-no-force",
     "idle-position-kept"
@@ -60,6 +64,7 @@
    "ID": "move.start",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "velocity-from-force",
     "position-advances"
@@ -72,6 +77,7 @@
    "ID": "move.stop",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "velocity-decays",
     "position-settles"
@@ -84,6 +90,7 @@
    "ID": "move.diagonal",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "diagonal-velocity",
     "diagonal-position"
@@ -96,11 +103,13 @@
    "ID": "move.collision",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "wall-blocked",
     "collision-response",
     "height-fall-land",
-    "player-action-state"
+    "player-action-state",
+    "support-object"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
@@ -110,6 +119,7 @@
    "ID": "move.player-facing",
    "Priority": "P0",
    "Area": "Movement",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "cursor-facing"
    ],

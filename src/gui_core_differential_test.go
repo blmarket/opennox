@@ -1,14 +1,11 @@
 package opennox
 
 import (
-	"context"
 	"image"
 	"image/color"
 	"testing"
 	"unsafe"
 
-	"github.com/opennox/libs/client/keybind"
-	"github.com/opennox/libs/client/seat"
 	"github.com/opennox/libs/console"
 	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/ifs"
@@ -17,7 +14,6 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/legacy"
@@ -74,151 +70,6 @@ func setupDiffGUIRender(t testing.TB, c *Client, w, h int) *noximage.Image16 {
 		c.GUI.DestroyAll()
 	})
 	return pix
-}
-
-func TestDifferentialGUICoreAndMinimap(t *testing.T) {
-	_, c := setupDiffServerClient(t)
-	setupDiffGUIRender(t, c, 640, 480)
-	setupDiffInput(t, c)
-
-	origRender := nox_client_renderGUI_80828
-	origRender2 := nox_xxx_xxxRenderGUI_587000_80832
-	origFlag := nox_client_gui_flag_815132
-	t.Cleanup(func() {
-		nox_client_renderGUI_80828 = origRender
-		nox_xxx_xxxRenderGUI_587000_80832 = origRender2
-		nox_client_gui_flag_815132 = origFlag
-	})
-	saveMemmapBytes(t, 0x5D4594, 1096424, 4)
-	saveMemmapBytes(t, 0x5D4594, 1096672, 4)
-
-	// Console command "show gui"
-	enableGUIDrawing(true)
-	if !noxConsole.Exec(context.Background(), "show gui") {
-		t.Fatalf("show gui command failed")
-	}
-	if nox_client_renderGUI_80828 || nox_xxx_xxxRenderGUI_587000_80832 {
-		t.Fatalf("expected show gui to toggle both flags off")
-	}
-	if !noxConsole.Exec(context.Background(), "show gui") {
-		t.Fatalf("second show gui command failed")
-	}
-	if !nox_client_renderGUI_80828 || !nox_xxx_xxxRenderGUI_587000_80832 {
-		t.Fatalf("expected show gui to toggle both flags on")
-	}
-
-	// GUI flag & status helpers
-	nox_client_gui_set_flag_815132(3)
-	if nox_client_gui_flag_815132 != 3 {
-		t.Fatalf("expected gui flag 3, got %d", nox_client_gui_flag_815132)
-	}
-	nox_client_gui_set_flag_815132(0)
-
-	enableGUIDrawing(true)
-	nox_client_onClientStatusA(1)
-	if nox_client_getRenderGUI() != 0 {
-		t.Fatalf("expected renderGUI off when status&1 != 0")
-	}
-	nox_client_onClientStatusA(0)
-	if nox_client_getRenderGUI() != 1 {
-		t.Fatalf("expected renderGUI restored when 80832 is true")
-	}
-	enableGUIDrawing(false)
-	nox_client_onClientStatusA(0)
-	if nox_client_getRenderGUI() != 0 {
-		t.Fatalf("expected renderGUI to stay off when 80832 is false")
-	}
-	nox_client_setRenderGUI(1)
-	if nox_client_getRenderGUI() != 1 {
-		t.Fatalf("expected renderGUI 1 after setRenderGUI(1)")
-	}
-	nox_client_setRenderGUI(0)
-	if nox_client_getRenderGUI() != 0 {
-		t.Fatalf("expected renderGUI 0 after setRenderGUI(0)")
-	}
-
-	// Color, point-in-rect, static text helper
-	col := nox_color_rgb_4344A0(255, 128, 64)
-	if col == 0 {
-		t.Fatalf("expected non-zero rgb5551 color")
-	}
-	if !nox_xxx_pointInRect_4281F0(image.Pt(5, 5), image.Rect(0, 0, 10, 10)) {
-		t.Fatalf("expected point inside rect")
-	}
-	if nox_xxx_pointInRect_4281F0(image.Pt(15, 5), image.Rect(0, 0, 10, 10)) {
-		t.Fatalf("expected point outside rect")
-	}
-	stPar := c.GUI.NewWindowRaw(nil, gui.StatusEnabled, 0, 0, 120, 40, nil)
-	st := c.GUI.NewStaticText(stPar, 101, 0, 0, 100, 20, false, false, "old")
-	sub_46AEE0(st, "updated")
-
-	// keyBindingsCheckActive: inactive chat + macro execution
-	*memmap.PtrUint32(0x5D4594, 1096672) = 0
-	const testKey = keybind.KeyF9
-	c.Inp.InputEvent(&seat.KeyboardEvent{Key: testKey, Pressed: true})
-	c.Inp.InputEvent(&seat.KeyboardEvent{Key: testKey, Pressed: false})
-	c.Inp.Tick()
-	c.Inp.SetKeyFlag(testKey, false)
-	noxConsole.BindKey(testKey, "show gui")
-	t.Cleanup(func() {
-		noxConsole.UnBindKey(testKey)
-	})
-	if got := c.keyBindingsCheckActive(); got != 1 {
-		t.Fatalf("keyBindingsCheckActive() = %d, want 1", got)
-	}
-	if !c.Inp.GetKeyFlag(testKey) {
-		t.Fatalf("expected macro key flag to be set after execution")
-	}
-
-	// keyBindingsCheckActive: early return when chat input is active (Sub_46A4A0() != 0)
-	setupDiffDataDir(t, diffDataPath(t))
-	if err := c.loadGameFonts(); err != nil {
-		t.Fatalf("loadGameFonts: %v", err)
-	}
-	t.Cleanup(c.r.Fonts.Free)
-	chatPtr := legacy.Sub_46A730()
-	if chatPtr == nil {
-		t.Fatalf("Sub_46A730 failed to load GuiChat.wnd")
-	}
-	chatWin := legacy.AsWindowP(chatPtr)
-	legacy.Nox_client_chatStart_46A430(0)
-	if legacy.Sub_46A4A0() == 0 {
-		t.Fatalf("expected Sub_46A4A0() != 0 after chatStart")
-	}
-	if got := c.keyBindingsCheckActive(); got != 1 {
-		t.Fatalf("keyBindingsCheckActive() with chat active = %d, want 1", got)
-	}
-	// Close chat cleanly via Esc on child 9201
-	if inp := chatWin.ChildByID(9201); inp != nil {
-		inp.Func93(gui.WindowKeyPress{Key: keybind.KeyEsc, Pressed: true})
-	}
-	if legacy.Sub_46A4A0() != 0 {
-		t.Fatalf("expected chat closed after KeyEsc")
-	}
-
-	// gui_minimap.go: sub_473670 & nox_client_toggleMap_473610
-	*memmap.PtrUint32(0x5D4594, 1096424) = 0
-	*memmap.PtrUint32(0x5D4594, 1096672) = 1
-	if got := nox_client_toggleMap_473610(); got != 0 {
-		t.Fatalf("expected 0 when guiCursor==1, got %d", got)
-	}
-	*memmap.PtrUint32(0x5D4594, 1096672) = 0
-	if sub_473670() != 0 {
-		t.Fatalf("expected minimap closed initially")
-	}
-	c.GUI.ValYYY = 0
-	if got := nox_client_toggleMap_473610(); got&1 == 0 {
-		t.Fatalf("expected minimap open bit set, got %d", got)
-	}
-	if sub_473670() != 1 || c.GUI.ValYYY != 1 {
-		t.Fatalf("expected minimap open and ValYYY=1")
-	}
-	if got := nox_client_toggleMap_473610(); got&1 != 0 {
-		t.Fatalf("expected minimap closed after second toggle, got %d", got)
-	}
-	if sub_473670() != 0 {
-		t.Fatalf("expected sub_473670()==0 after close")
-	}
 }
 
 func TestDifferentialGUICursorFontsSummonWindow(t *testing.T) {

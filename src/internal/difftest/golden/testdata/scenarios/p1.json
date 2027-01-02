@@ -5,32 +5,38 @@
    "ID": "combat.damage",
    "Priority": "P1",
    "Area": "Combat and effects",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "hit",
+    "miss",
     "armor",
     "resisted",
-    "death"
+    "death",
+    "respawn",
+    "callback-order"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "combat.heal",
    "Priority": "P1",
    "Area": "Combat and effects",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "heal",
     "heal-cap"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "combat.buffs",
    "Priority": "P1",
    "Area": "Combat and effects",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "buff-test",
     "buff-refresh",
@@ -38,35 +44,48 @@
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "spell.cast",
    "Priority": "P1",
    "Area": "Spells and abilities",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "cast",
+    "interrupt",
     "insufficient-mana",
-    "cooldown"
+    "cooldown",
+    "projectile-impact",
+    "cleanup"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "ai.actions",
    "Priority": "P1",
    "Area": "AI and scripts",
+   "Modes": ["campaign", "quest", "new", "restored"],
    "Transitions": [
     "action-push",
     "action-pop",
     "action-query",
+    "acquire",
+    "pursue",
+    "lose",
+    "retarget",
+    "ai-rng",
     "door-trigger",
-    "timer-order"
+    "script-state",
+    "quest-change",
+    "timer-order",
+    "timer-reload"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   }
  ]
 }

@@ -5,47 +5,56 @@
    "ID": "mp.two-slots",
    "Priority": "P2",
    "Area": "Multiplayer and teams",
+   "Modes": ["multiplayer", "new"],
    "Transitions": [
     "two-slots-one-frame"
    ],
    "Scope": "projected-packets",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "mp.teams",
    "Priority": "P2",
    "Area": "Multiplayer and teams",
+   "Modes": ["multiplayer", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "team-compare",
     "score-change",
-    "objective-transfer"
+    "objective-transfer",
+    "packet-routing",
+    "recipient-order"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "client.music",
    "Priority": "P2",
    "Area": "Client and audio",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
-    "music-transition"
+    "music-transition",
+    "inv-selection",
+    "hud-changes",
+    "dialogue"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   },
   {
    "ID": "combined.gameplay",
    "Priority": "P2",
    "Area": "Combined sequence",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer", "new", "restored"],
    "Transitions": [
     "combined-sequence"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
-   "Required": false
+   "Required": true
   }
  ]
 }

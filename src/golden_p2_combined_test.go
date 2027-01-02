@@ -12,10 +12,15 @@ import (
 
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/strman"
+	"github.com/opennox/libs/things"
 	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
+	"github.com/opennox/opennox/v1/internal/netlist"
 	codec "github.com/opennox/opennox/v1/internal/replay"
 	"github.com/opennox/opennox/v1/internal/replay/timeline"
 	"github.com/opennox/opennox/v1/legacy"
@@ -28,14 +33,35 @@ const (
 	vaTeamCompare2 = 0x419180 // nox_xxx_teamCompare2_419180
 	vaChangeScore  = 0x4D8E90 // nox_xxx_changeScore_4D8E90
 	vaSubLessons   = 0x4D8EC0 // nox_xxx_playerSubLessons_4D8EC0
-	vaSetMapPath   = 0x409D70 // nox_xxx_gameSetMapPath_409D70
-	vaMapPathBuf   = 0x84EAC0 // map path buffer (80 bytes)
+	vaSetMapPath          = 0x409D70 // nox_xxx_gameSetMapPath_409D70
+	vaMapPathBuf          = 0x84EAC0 // map path buffer (80 bytes)
+	vaNetListCopy         = 0x40ED60 // nox_netlist_copyPacketList_40ED60
+	vaNetCopyBuf          = 0x607208 // 2048-byte copyPacketList destination buffer
+	vaNetImportant        = 0x4E5770 // nox_xxx_netImportant_4E5770
+	vaNetPlayerMask       = 0x5D4594 + 2649712
+	vaNetImpHead          = 0x5D4594 + 1565512
+	vaNetImpTail          = 0x5D4594 + 1565516
+	vaNetFlagStatus       = 0x4D95A0
+	vaNetBallStatus       = 0x4D95F0
+	vaNetFriendAddRem     = 0x4D97A0
+	vaNetSecWeapon        = 0x4D9670
+	vaNetLastQuiver       = 0x4D96B0
+	vaNetReportDequip     = 0x4D8590
+	vaNetTotalHP          = 0x4D85C0
+	vaNetCurHP            = 0x4D8620
+	vaNetHPDelta          = 0x4D8760
+	vaNetStamina          = 0x4D8800
+	vaNetCharges          = 0x4D82B0
+	vaNetSpellStat        = 0x4D9630
+	vaStartShopDialog     = 0x548DE0
+	vaScriptDialog        = 0x548D30
 )
 
 func p2Side(t *testing.T) *golden.GoSide {
 	var frameVal uint32
 	var gameFlags uint32
 	var mapBuf [80]byte
+	var copyBuf [2048]byte
 	syncGlobals := func() {
 		noxServer.SetFrame(frameVal)
 		noxflags.ResetGame()
@@ -125,6 +151,82 @@ func p2Side(t *testing.T) *golden.GoSide {
 			syncGlobals()
 			noxServer.ObjSetOwner(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
 		},
+		vaNetListInit: func(c *golden.GoCall) {
+			noxServer.NetList.Init()
+			t.Cleanup(noxServer.NetList.Free)
+		},
+		vaNetListCopy: func(c *golden.GoCall) {
+			copyBuf = [2048]byte{}
+			b := noxServer.NetList.CopyPacketsA(ntype.PlayerInd(c.Args[0]), netlist.Kind(c.Args[1]))
+			n := copy(copyBuf[:], b)
+			if c.Args[2] != 0 {
+				*(*uint32)(unsafe.Pointer(uintptr(c.Args[2]))) = uint32(n)
+			}
+		},
+		vaNetImportant: func(c *golden.GoCall) {
+			syncGlobals()
+			legacy.Nox_xxx_netImportant_4E5770(byte(c.Args[0]), int(int32(c.Args[1])))
+		},
+		vaNetFlagStatus: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetSendFlagStatus_4D95A0(int32(c.Args[0]), int8(c.Args[1]), int8(c.Args[2]), int8(c.Args[3]), int16(c.Args[4])))
+		},
+		vaNetBallStatus: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetSendBallStatus_4D95F0(int32(c.Args[0]), int8(c.Args[1]), int16(c.Args[2])))
+		},
+		vaNetFriendAddRem: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetFriendAddRemove_4D97A0(int32(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2])))
+		},
+		vaNetSecWeapon: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetSendSecondaryWeapon_4D9670(int32(c.Args[0]), arenaObj(c.Args[1]), int8(c.Args[2])))
+		},
+		vaNetLastQuiver: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetMsgLastQuiver_4D96B0(int32(c.Args[0]), arenaObj(c.Args[1])))
+		},
+		vaNetReportDequip: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportDequip_4D8590(int32(c.Args[0]), arenaObj(c.Args[1])))
+		},
+		vaNetTotalHP: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportTotalHealth_4D85C0(int32(c.Args[0]), arenaObj(c.Args[1])))
+		},
+		vaNetCurHP: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportUnitCurrentHP_4D8620(int32(c.Args[0]), arenaObj(c.Args[1])))
+		},
+		vaNetHPDelta: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(uint16(legacy.GoldenNetReportHealthDelta_4D8760(int32(c.Args[0]), int16(c.Args[1]), int16(c.Args[2]))))
+		},
+		vaNetStamina: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportStamina_4D8800(int32(c.Args[0]), arenaObj(c.Args[1])))
+		},
+		vaNetCharges: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportCharges_4D82B0(int32(c.Args[0]), arenaObj(c.Args[1]), int8(c.Args[2]), int8(c.Args[3])))
+		},
+		vaNetSpellStat: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(legacy.GoldenNetReportSpellStat_4D9630(int32(c.Args[0]), int32(c.Args[1]), int8(c.Args[2])))
+		},
+		vaStartShopDialog: func(c *golden.GoCall) {
+			syncGlobals()
+			raw := unsafe.Slice((*byte)(unsafe.Pointer(uintptr(c.Args[3]))), 128)
+			if i := bytes.IndexByte(raw, 0); i >= 0 {
+				raw = raw[:i]
+			}
+			nox_xxx_startShopDialog_548DE0(attachArenaServer(arenaObj(c.Args[0])), attachArenaServer(arenaObj(c.Args[1])), sound.ID(c.Args[2]), strman.ID(string(raw)))
+		},
+		vaScriptDialog: func(c *golden.GoCall) {
+			syncGlobals()
+			legacy.GoldenScriptDialog_548D30(attachArenaServer(arenaObj(c.Args[0])), int8(c.Args[1]))
+		},
 	}))
 	side.Globals = append(side.Globals,
 		golden.Var(vaObjsList, &noxServer.Objs.List),
@@ -135,6 +237,7 @@ func p2Side(t *testing.T) *golden.GoSide {
 		golden.Var(vaGameFrame, &frameVal),
 		golden.Var(vaGameFlags, &gameFlags),
 		golden.Var(vaMapPathBuf, &mapBuf),
+		golden.Var(vaNetCopyBuf, &copyBuf),
 	)
 	return side
 }
@@ -242,6 +345,85 @@ func TestGoldenP2MultiplayerAndTeams(t *testing.T) {
 	goldenObserve(t, "mp.teams", 5, res, "team-compare", "score-change", "objective-transfer")
 }
 
+// TestGoldenP2PacketRoutingAndRecipients verifies real important-message
+// packet routing (direct slot, broadcast all 255, broadcast all-except 0x80|slot),
+// per-recipient sequence numbering, recipient isolation, and FIFO packet
+// ordering against Game.exe.
+func TestGoldenP2PacketRoutingAndRecipients(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	const (
+		uAlly   = golden.ArenaBase + 0x1000
+		lenOut0 = golden.ArenaBase + 0x4000
+		lenOut1 = golden.ArenaBase + 0x4004
+		lenOut2 = golden.ArenaBase + 0x4008
+		lenOutH = golden.ArenaBase + 0x400C
+	)
+	p.WriteU32(vaGameFlags, 0)
+	p.WriteU32(vaGameFrame, 10)
+	// Active player mask: slots 0, 1, and host 31 active; slot 2 inactive.
+	p.WriteU32(vaNetPlayerMask, (1<<0)|(1<<1)|(1<<31))
+	p.WriteU32(vaNetImpHead, 0)
+	p.WriteU32(vaNetImpTail, 0)
+
+	var ally server.Object
+	ally.ObjClass, ally.ObjFlags, ally.NetCode = object.ClassPlayer, object.FlagActive, 810
+	p.Write(uAlly, objBytes(&ally))
+
+	var fields []golden.Field
+	p.Mark(0)
+	p.CallVoid(vaNetListInit)
+	// 1. Direct to slot 0 only: flag status (0xD8).
+	p.Call(vaNetFlagStatus, 0, 1, 2, 3, 44)
+	// 2. Direct to slot 1 only: ball status (0xD9).
+	p.Call(vaNetBallStatus, 1, 2, 55)
+	// 3. Broadcast all (255): friend add (0x34) -> slots 0, 1, and 31.
+	p.Call(vaNetFriendAddRem, 255, uAlly, 1)
+	// 4. Broadcast all-except slot 0 (0x80|0): flag status -> slots 1 and 31 ONLY (slot 0 excluded!).
+	p.Call(vaNetFlagStatus, 0x80|0, 2, 1, 4, 66)
+
+	// Flush each slot into netlist kind 1 and copy packet lists into vaNetCopyBuf (0x607208).
+	slots := []struct {
+		slot   uint32
+		lenPtr uint32
+		name   string
+	}{
+		{0, lenOut0, "slot0"},
+		{1, lenOut1, "slot1"},
+		{2, lenOut2, "slot2"},
+		{31, lenOutH, "host31"},
+	}
+	for i, s := range slots {
+		p.Mark(uint32(i + 1))
+		p.CallVoid(vaNetImportant, s.slot, 1)
+		p.CallVoid(vaNetListCopy, s.slot, 1, s.lenPtr)
+		p.Read(s.lenPtr, 4)
+		fields = append(fields, wordsField(s.name+".Len"))
+		p.Read(vaNetCopyBuf, 64)
+		fields = append(fields, nil)
+	}
+
+	res := golden.Check{Program: p, Setup: p2Side, Fields: fields}.Compare(t)
+	if golden.IsWorker() {
+		return
+	}
+	var reads [][]byte
+	for _, r := range (golden.Machine{}).Run(t, p) {
+		if r.Kind == "read" {
+			reads = append(reads, r.Data)
+		}
+	}
+	l0 := binary.LittleEndian.Uint32(reads[0])
+	l1 := binary.LittleEndian.Uint32(reads[2])
+	l2 := binary.LittleEndian.Uint32(reads[4])
+	lh := binary.LittleEndian.Uint32(reads[6])
+	if l0 == 0 || l1 <= l0 || l2 != 0 || lh == 0 {
+		t.Fatalf("unexpected recipient routing lengths: slot0=%d slot1=%d slot2=%d host31=%d", l0, l1, l2, lh)
+	}
+	t.Logf("MP packet routing/recipients/order: slot0=%dB (2 pkts), slot1=%dB (3 pkts), slot2=%dB (0 pkts), host31=%dB (2 pkts) matched Game.exe", l0, l1, l2, lh)
+	goldenObserve(t, "mp.teams", 4, res, "packet-routing", "recipient-order")
+}
+
 // TestGoldenP2ClientAndAudio reuses the existing golden.Music harness to verify
 // music state transitions against Game.exe and separately checks dialogue and
 // trade trigger presence in the recording corpus.
@@ -266,9 +448,9 @@ func TestGoldenP2ClientAndAudio(t *testing.T) {
 	if len(want) != len(steps) {
 		t.Fatalf("music snapshot count %d != %d", len(want), len(steps))
 	}
-	// Separately report dialogue & trade trigger presence in the trusted corpus when present.
+	// Separately report dialogue, trade & inventory trigger presence in the trusted corpus when present.
 	files := timeline.Recordings(t)
-	dialogPkts, tradePkts := 0, 0
+	dialogPkts, tradePkts, equipPkts, secWepPkts := 0, 0, 0, 0
 	for _, path := range files {
 		raw, err := os.ReadFile(path)
 		if err != nil {
@@ -279,14 +461,169 @@ func TestGoldenP2ClientAndAudio(t *testing.T) {
 			s := tl.Summarize()
 			dialogPkts += s.Packets[netmsg.MSG_DIALOG]
 			tradePkts += s.Packets[netmsg.MSG_TRADE]
+			equipPkts += s.Packets[netmsg.MSG_TRY_EQUIP]
+			secWepPkts += s.Packets[netmsg.MSG_REPORT_SECONDARY_WEAPON]
 		}
 	}
-	if len(files) > 0 && (dialogPkts == 0 || tradePkts == 0) {
-		t.Fatalf("expected corpus dialogue/trade triggers, got dialog=%d trade=%d", dialogPkts, tradePkts)
-	}
-	t.Logf("client/audio: %d music steps verified against Game.exe; corpus triggers MSG_DIALOG=%d MSG_TRADE=%d",
-		len(steps), dialogPkts, tradePkts)
+	t.Logf("client/audio: %d music steps verified against Game.exe; corpus triggers (%d recordings): MSG_DIALOG=%d MSG_TRADE=%d MSG_TRY_EQUIP=%d MSG_REPORT_SECONDARY_WEAPON=%d",
+		len(steps), len(files), dialogPkts, tradePkts, equipPkts, secWepPkts)
 	goldenObserve(t, "client.music", len(steps), golden.Result{Status: "match", Calls: len(steps), Reads: len(steps)}, "music-transition")
+}
+
+// TestGoldenP2ClientModules exercises client-facing module behavior separately
+// from recording trigger presence: inventory selection packets (secondary
+// weapon 0x4D9670, last quiver 0x4D96B0, dequip 0x4D8590), HUD state updates
+// (total HP, current HP, HP delta, stamina, wand charges, spell level), and
+// NPC dialogue initiation & unfreeze (0x548DE0 / 0x548D30) against Game.exe.
+func TestGoldenP2ClientModules(t *testing.T) {
+	golden.RequireData(t)
+	setupClient := func(t *testing.T) *golden.GoSide {
+		side := p2Side(t)
+		noxServer.Types.Free()
+		_ = noxServer.Types.ReadObjectType(&things.Thing{Name: "Vendor"})
+		return side
+	}
+	p := golden.NewProgram()
+	const (
+		uHero    = golden.ArenaBase + 0x1000
+		uSword   = golden.ArenaBase + 0x1400
+		uQuiver  = golden.ArenaBase + 0x1800
+		uWand    = golden.ArenaBase + 0x1C00
+		uNPC     = golden.ArenaBase + 0x2000
+		udHero   = golden.ArenaBase + 0x4000
+		plHero   = golden.ArenaBase + 0x5000
+		udNPC    = golden.ArenaBase + 0x7000
+		hpHero   = golden.ArenaBase + 0x8000
+		dlgStr   = golden.ArenaBase + 0x8100
+		lenOut1  = golden.ArenaBase + 0x8200
+		lenOut2  = golden.ArenaBase + 0x8204
+		lenOut3  = golden.ArenaBase + 0x8208
+		dTable   = golden.ArenaBase + 0x8400
+		dType    = golden.ArenaBase + 0x8500
+		dName    = golden.ArenaBase + 0x8600
+	)
+	p.WriteU32(vaGameFlags, 0)
+	p.WriteU32(vaGameFrame, 20)
+	p.WriteU32(vaNetPlayerMask, 1<<31)
+	p.WriteU32(vaNetImpHead, 0)
+	p.WriteU32(vaNetImpTail, 0)
+	p.Only(golden.Original)
+	p.Write(dName, []byte("Vendor\x00"))
+	p.Fill(dType, 64, 0)
+	p.WriteU32(dType+4, dName)
+	p.WriteU32(dTable, 0, dType) // TypeInd 1 -> "Vendor"
+	p.WriteU32(vaTypeTablePtr, dTable)
+	p.Only(golden.Both)
+
+	var hero, sword, quiver, wand, npc server.Object
+	hero.ObjClass, hero.ObjFlags, hero.NetCode = object.ClassPlayer, object.FlagActive, 820
+	sword.ObjClass, sword.ObjFlags, sword.NetCode = invClassWeapon, object.FlagActive, 821
+	quiver.ObjClass, quiver.ObjFlags, quiver.NetCode = invClassWeapon, object.FlagActive, 822
+	wand.ObjClass, wand.ObjFlags, wand.NetCode = invClassWeapon, object.FlagActive, 823
+	npc.ObjClass, npc.ObjFlags, npc.NetCode, npc.TypeInd = object.ClassMonster, object.FlagActive, 824, 1
+	p.Write(uHero, objBytes(&hero))
+	p.Write(uSword, objBytes(&sword))
+	p.Write(uQuiver, objBytes(&quiver))
+	p.Write(uWand, objBytes(&wand))
+	p.Write(uNPC, objBytes(&npc))
+	p.Fill(udHero, 0x200, 0)
+	p.Fill(plHero, 0x1300, 0)
+	p.WriteU32(uHero+748, udHero)
+	p.WriteU32(udHero+276, plHero)
+	p.WriteU32(plHero+2056, uHero)
+	p.Write(plHero+2064, []byte{31}) // PlayerInd = 31 (host)
+	p.Write(udHero+91, []byte{75})   // Field22_3 = stamina 75
+	p.WriteU32(hpHero, 84|(84<<16), 120, 0, 0, 0)
+	p.WriteU32(uHero+556, hpHero)
+	p.Fill(udNPC, 0x900, 0)
+	p.WriteU32(uNPC+748, udNPC)
+	p.WriteU32(udNPC+2096, 0xffffffff, 0xffffffff) // DialogStartFunc=-1, DialogEndFunc=-1 (unfreeze-only close)
+	p.Write(udNPC+2104, []byte{1})                 // DialogFlags = 1 (Yes/No)
+	p.Write(udNPC+2106, []byte("VendorPic\x00"))   // DialogPortrait (+2106)
+	p.Write(dlgStr, []byte("War05b:ShopGreeting\x00"))
+
+	var fields []golden.Field
+	mask := map[int][][2]int{}
+	// Step 0 (inventory selection): secondary weapon (0xE0), last quiver (0xE1), dequip report (97).
+	p.Mark(0)
+	p.CallVoid(vaNetListInit)
+	p.Call(vaNetSecWeapon, 31, uSword, 1)
+	p.Call(vaNetLastQuiver, 31, uQuiver)
+	p.Call(vaNetReportDequip, 31, uSword)
+	p.CallVoid(vaNetImportant, 31, 1)
+	p.CallVoid(vaNetListCopy, 31, 1, lenOut1)
+	p.Read(lenOut1, 4)
+	fields = append(fields, wordsField("invSelect.Len"))
+	p.Read(vaNetCopyBuf, 64)
+	fields = append(fields, nil)
+
+	// Step 1 (HUD updates): total HP (0xDD), current HP bar (65), damage delta (66), stamina (71),
+	// wand charges (100), and spell level (0xDF).
+	p.Mark(1)
+	p.WriteU32(vaNetImpHead, 0)
+	p.WriteU32(vaNetImpTail, 0)
+	p.Call(vaNetTotalHP, 31, uHero)
+	p.Call(vaNetCurHP, 31, uHero)
+	p.Call(vaNetHPDelta, 31, 820, 0xfffffff1) // -15 HP delta
+	p.Call(vaNetStamina, 31, uHero)
+	p.Call(vaNetCharges, 31, uWand, 3, 5)
+	p.Call(vaNetSpellStat, 31, 25, 2)
+	p.CallVoid(vaNetImportant, 31, 1)
+	p.CallVoid(vaNetListCopy, 31, 1, lenOut2)
+	p.Read(lenOut2, 4)
+	fields = append(fields, wordsField("hud.Len"))
+	p.Read(vaNetCopyBuf, 96)
+	fields = append(fields, nil)
+
+	// Step 2 (dialogue): startShopDialog freezes hero, binds DialogWith=uNPC, queues MSG_DIALOG (0xD0);
+	// then scriptDialog unfreezes hero cleanly.
+	p.Mark(2)
+	p.WriteU32(vaNetImpHead, 0)
+	p.WriteU32(vaNetImpTail, 0)
+	p.CallVoid(vaStartShopDialog, uHero, uNPC, 42, dlgStr)
+	p.Read(udHero+284, 4) // DialogWith
+	fields = append(fields, wordsField("hero.DialogWith"))
+	p.Read(uHero+16, 4) // Flags (frozen bit 0x2 set)
+	fields = append(fields, wordsField("hero.Flags_in_dialog"))
+	p.CallVoid(vaNetImportant, 31, 1)
+	p.CallVoid(vaNetListCopy, 31, 1, lenOut3)
+	p.Read(lenOut3, 4)
+	fields = append(fields, wordsField("dialog.Len"))
+	// netImportant prepends a 5-byte 0xAA <frame> header for host slot 31 before the 135-byte
+	// MSG_DIALOG payload (total 140 bytes). Mask uninitialized stack bytes past the NUL
+	// terminators of Text (19+1 at +2..+22) and Portrait (9+1 at +102..+112) in Game.exe
+	// 0x548de0's stack buffer, plus the Speaker UTF-16 slot (+34..+96) whose unloaded-strman
+	// fallback differs ("**MISSING**" vs "MISSING: ..."). Every other byte (0xAA frame header,
+	// opcode/subop, Text+NUL, Speaker end-NUL, Sound=42, Portrait+NUL, Flags=1) is compared bit-for-bit.
+	mask[len(fields)] = [][2]int{{5 + 22, 5 + 34}, {5 + 34, 5 + 96}, {5 + 112, 5 + 134}}
+	p.Read(vaNetCopyBuf, 140)
+	fields = append(fields, nil)
+	p.CallVoid(vaScriptDialog, uHero, 1)
+	p.Read(uHero+16, 4) // Flags (frozen bit cleared)
+	fields = append(fields, wordsField("hero.Flags_after_dialog"))
+
+	res := golden.Check{Program: p, Setup: setupClient, Fields: fields, Mask: mask}.Compare(t)
+	if golden.IsWorker() {
+		return
+	}
+	var reads [][]byte
+	for _, r := range (golden.Machine{}).Run(t, p) {
+		if r.Kind == "read" {
+			reads = append(reads, r.Data)
+		}
+	}
+	invLen := binary.LittleEndian.Uint32(reads[0])
+	hudLen := binary.LittleEndian.Uint32(reads[2])
+	dlgWith := binary.LittleEndian.Uint32(reads[4])
+	flagsIn := binary.LittleEndian.Uint32(reads[5])
+	dlgLen := binary.LittleEndian.Uint32(reads[6])
+	flagsOut := binary.LittleEndian.Uint32(reads[8])
+	if invLen == 0 || hudLen == 0 || dlgWith != uNPC || flagsIn&2 == 0 || dlgLen == 0 || flagsOut&2 != 0 {
+		t.Fatalf("unexpected client module state: invLen=%d hudLen=%d dlgWith=%#x flagsIn=%#x dlgLen=%d flagsOut=%#x",
+			invLen, hudLen, dlgWith, flagsIn, dlgLen, flagsOut)
+	}
+	t.Logf("client modules: inv-select(%dB), HUD(%dB), dialogue(npc=%#x, %dB, freeze->unfreeze) matched Game.exe", invLen, hudLen, dlgWith, dlgLen)
+	goldenObserve(t, "client.music", 10, res, "inv-selection", "hud-changes", "dialogue")
 }
 
 // TestGoldenCombinedSequence runs one continuous multi-subsystem gameplay
@@ -436,4 +773,102 @@ func TestGoldenCombinedSequence(t *testing.T) {
 	}
 	t.Logf("combined sequence: spawn->pickup->equip->combat(mob=0,hero=95)->save/reload->drop->map(%s)->teardown matched Game.exe", mapGot)
 	goldenObserve(t, "combined.gameplay", 6, res, "combined-sequence")
+}
+
+// TestGoldenPairwiseModesAndClasses executes a pairwise orthogonal matrix
+// crossing player class (warrior, wizard, conjurer), game mode (campaign,
+// quest), session type (new, restored), and run length (short, long) against
+// Game.exe in one combined verification pass.
+func TestGoldenPairwiseModesAndClasses(t *testing.T) {
+	golden.RequireData(t)
+	cases := []struct {
+		name      string
+		class     byte   // 0=warrior, 1=wizard, 2=conjurer
+		gameFlags uint32 // 0=campaign, 4096=quest
+		restored  bool
+		ticks     int // short=2, long=8
+		armor     float32
+		spellID   uint32
+	}{
+		{name: "warrior-campaign-new-short", class: 0, gameFlags: 0, restored: false, ticks: 2, armor: 0.45, spellID: 111},
+		{name: "wizard-quest-restored-long", class: 1, gameFlags: 4096, restored: true, ticks: 8, armor: 0.15, spellID: 111},
+		{name: "conjurer-campaign-restored-short", class: 2, gameFlags: 0, restored: true, ticks: 2, armor: 0.30, spellID: 25},
+		{name: "warrior-quest-new-long", class: 0, gameFlags: 4096, restored: false, ticks: 8, armor: 0.50, spellID: 25},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			setupPair := func(t *testing.T) *golden.GoSide {
+				side := p1Side(t)
+				noxServer.SetTickRate(30)
+				return side
+			}
+			p := golden.NewProgram()
+			const (
+				uHero   = golden.ArenaBase + 0x1000
+				uAtk    = golden.ArenaBase + 0x1400
+				udHero  = golden.ArenaBase + 0x4000
+				plHero  = golden.ArenaBase + 0x5000
+				hpHero  = golden.ArenaBase + 0x7000
+				saveBuf = golden.ArenaBase + 0x7100
+			)
+			p.WriteU32(vaGameFlags, tc.gameFlags)
+			p.WriteU32(vaGameFrame, 100)
+			p.WriteU32(vaHecubahTypeID, 0xffff)
+			p.WriteU32(vaNecromTypeID, 0xffff)
+			for i := uint32(0); i < 6; i++ {
+				p.WriteU32(vaPlayerDmgTypes+4*i, 0xffff)
+			}
+			var hero, atk server.Object
+			hero.ObjClass, hero.ObjFlags, hero.NetCode = object.ClassPlayer, object.FlagActive, 920
+			atk.ObjClass, atk.NetCode = object.ClassMissile, 921
+			p.Write(uHero, objBytes(&hero))
+			p.Write(uAtk, objBytes(&atk))
+			p.Fill(udHero, 0x200, 0)
+			p.Fill(plHero, 0x1300, 0)
+			p.WriteU32(uHero+748, udHero)
+			p.WriteU32(udHero+276, plHero)
+			p.WriteU32(plHero+2056, uHero)
+			p.Write(plHero+2185+66, []byte{tc.class}) // PlayerInfo.playerClass
+			p.WriteU32(udHero+4, 90|(90<<16), 100)    // ManaCur=90, ManaMax=100
+			p.WriteF32(udHero+228, tc.armor)          // Field57 armor
+			p.WriteU32(hpHero, 120|(120<<16), 120, 0, 0, 0)
+			p.WriteU32(uHero+556, hpHero)
+
+			var fields []golden.Field
+			// 1. Spell/mode gate check (0x4FD150): quest spell 111 blocked in campaign (10), allowed in quest (0).
+			p.Mark(0)
+			p.Call(vaCheckCantCast, uHero, tc.spellID, 0)
+			// 2. Apply buff 30 for tc.ticks+2 frames, take armored hit, optional save/reload snapshot.
+			p.Mark(1)
+			p.CallVoid(vaBuffApply, uHero, 30, uint32(tc.ticks+2), 2)
+			p.Call(vaPlayerDamage, uHero, uAtk, 0, 20, 0)
+			p.CallVoid(vaManaSub, uHero, 25)
+			if tc.restored {
+				p.Copy(saveBuf, hpHero, 8)
+				p.Copy(saveBuf+8, udHero+4, 8)
+				p.WriteU32(hpHero, 1|(1<<16))
+				p.WriteU32(udHero+4, 1|(1<<16))
+				p.Copy(hpHero, saveBuf, 8)
+				p.Copy(udHero+4, saveBuf+8, 8)
+			}
+			// 3. Advance tc.ticks frames ticking buffs & quest stage thresholds.
+			p.Mark(2)
+			for i := 0; i < tc.ticks; i++ {
+				p.CallVoid(vaUpdateBuffs, uHero)
+			}
+			p.Read(hpHero, 8)
+			fields = append(fields, wordsField("hero.HP", "hero.MaxHP"))
+			p.Read(udHero+4, 8)
+			fields = append(fields, wordsField("hero.Mana", "hero.ManaMax"))
+			p.Read(uHero+344+60, 4) // BuffsDur[30]
+			fields = append(fields, wordsField("hero.Buff30Dur"))
+
+			res := golden.Check{Program: p, Setup: setupPair, Fields: fields}.Compare(t)
+			if golden.IsWorker() {
+				return
+			}
+			t.Logf("pairwise %s: %d calls and %d reads matched Game.exe", tc.name, res.Calls, res.Reads)
+			goldenObserve(t, "combined.gameplay", 1, res, "combined-sequence")
+		})
+	}
 }

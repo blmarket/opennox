@@ -5,6 +5,7 @@ package opennox
 import (
 	"encoding/binary"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -34,6 +35,10 @@ const (
 	vaUseConsume      = 0x53EE10 // nox_xxx_useConsume_53EE10
 	vaRechargeItem    = 0x53C520 // nox_xxx_rechargeItem_53C520
 	vaInvCountObjs    = 0x4E7D30 // nox_xxx_inventoryCountObjects_4E7D30
+	vaDamageWeapon    = 0x4E1560 // nox_xxx_playerDamageWeapon_4E1560
+	vaEquipDamage     = 0x4E16D0 // nox_xxx_equipDamage_4E16D0
+	vaDamageArmor     = 0x4E1500 // nox_xxx_damageArmor_4E1500
+	vaDurabilityTier  = 0x57B190 // sub_57B190
 	vaDeletedList     = 0x752928 // s.Objs.DeletedList
 )
 
@@ -223,6 +228,26 @@ func invSide(t *testing.T) *golden.GoSide {
 		},
 		vaInvCountObjs: func(c *golden.GoCall) {
 			c.EAX = uint32(legacy.GoldenInventoryCountObjects_4E7D30(arenaObj(c.Args[0]), int32(c.Args[1])))
+		},
+		vaDamageWeapon: func(c *golden.GoCall) {
+			item := attachArenaServer(arenaObj(c.Args[0]))
+			if item != nil && item.Damage == nil {
+				item.Damage = server.DefaultDamage
+			}
+			legacy.GoldenDamageWeapon_4E1560(item, attachArenaServer(arenaObj(c.Args[1])), attachArenaServer(arenaObj(c.Args[2])), attachArenaServer(arenaObj(c.Args[3])), f32(c.Args[4]), int32(c.Args[5]))
+		},
+		vaEquipDamage: func(c *golden.GoCall) {
+			item := attachArenaServer(arenaObj(c.Args[0]))
+			if item != nil && item.Damage == nil {
+				item.Damage = server.DefaultDamage
+			}
+			legacy.GoldenEquipDamage_4E16D0(item, attachArenaServer(arenaObj(c.Args[1])), attachArenaServer(arenaObj(c.Args[2])), attachArenaServer(arenaObj(c.Args[3])), f32(c.Args[4]), int32(c.Args[5]))
+		},
+		vaDamageArmor: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenDamageArmor_4E1500(attachArenaServer(arenaObj(c.Args[0])), attachArenaServer(arenaObj(c.Args[1])), attachArenaServer(arenaObj(c.Args[2])), int32(c.Args[3]), int32(c.Args[4])))
+		},
+		vaDurabilityTier: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenDurabilityTier_57B190(uint16(c.Args[0]), uint16(c.Args[1])))
 		},
 	})
 	side.Globals = append(side.Globals, golden.Var(vaDeletedList, &noxServer.Objs.DeletedList))
@@ -748,4 +773,152 @@ func TestGoldenInventoryRecordingActions(t *testing.T) {
 	t.Logf("recording inventory: %d steps from %d recordings (corpus packets: %v), %d calls and %d reads matched Game.exe",
 		ip.marks, len(files), counts, res.Calls, res.Reads)
 	goldenObserve(t, "inv.recording-ops", len(ops), res, "recording-inv-ops")
+}
+
+// TestGoldenInventoryDurability exercises weapon/armor durability fractional
+// wear accumulation (0x4E1560 / 0x4E16D0), metal-armor impact doubling
+// (0x4E1500), wand/staff durability exemption, and durability tier thresholds
+// (0x57B190) against Game.exe.
+func TestGoldenInventoryDurability(t *testing.T) {
+	golden.RequireData(t)
+	const (
+		hpSword   = golden.ArenaBase + 0x13000
+		hpWand    = golden.ArenaBase + 0x13020
+		hpArmor   = golden.ArenaBase + 0x13040
+		udSword   = golden.ArenaBase + 0x13100
+		udWand    = golden.ArenaBase + 0x13120
+		udArmor   = golden.ArenaBase + 0x13140
+		zeroInit  = golden.ArenaBase + 0x13200
+		vaDmgDef  = 0x4E0B30
+		vaDmgArm  = 0x4E1500
+	)
+	ip := newInvProgram(
+		invFixture{name: "holder", class: object.ClassMonster, capacity: 100},
+		invFixture{name: "sword", class: invClassWeapon, subclass: 0x10, typ: 10, weight: 8},
+		invFixture{name: "wand", class: invClassWeapon, subclass: 0x1000000, typ: 15, weight: 4},
+		invFixture{name: "armor", class: invClassArmor, subclass: 0x10, typ: 11, weight: 6},
+	)
+	holder, sword, wand, armor := invObjAddr(0), invObjAddr(1), invObjAddr(2), invObjAddr(3)
+	ip.p.Fill(zeroInit, 64, 0)
+	ip.p.Fill(udSword, 16, 0)
+	ip.p.Fill(udWand, 16, 0)
+	ip.p.Fill(udArmor, 16, 0)
+	ip.p.WriteU32(hpSword, 20|(20<<16), 20, 0, 0, 0)
+	ip.p.WriteU32(hpWand, 20|(20<<16), 20, 0, 0, 0)
+	ip.p.WriteU32(hpArmor, 15|(15<<16), 15, 0, 0, 0)
+	// Wire HealthData (+556), InitData (+692), UpdateData (+748), and Metal material (+24 = 0x10) on armor.
+	for _, x := range [][3]uint32{{sword, hpSword, udSword}, {wand, hpWand, udWand}, {armor, hpArmor, udArmor}} {
+		ip.p.WriteU32(x[0]+556, x[1])
+		ip.p.WriteU32(x[0]+692, zeroInit)
+		ip.p.WriteU32(x[0]+748, x[2])
+	}
+	ip.p.Write(armor+24, []byte{0x10, 0x00}) // Material = 0x10 (metal)
+	// Set Damage callback on Game.exe to 0x4E0B30 (sword/wand) and 0x4E1500 (armor).
+	// On OpenNox, invSide sets DefaultDamage when nil; for armor we also call vaDamageArmor directly.
+	ip.p.Only(golden.Original)
+	ip.p.WriteU32(sword+716, vaDmgDef)
+	ip.p.WriteU32(wand+716, vaDmgDef)
+	ip.p.WriteU32(armor+716, vaDmgDef)
+	ip.p.Only(golden.Both)
+
+	// Step 0: put items in holder inventory, check durability tiers (sub_57B190).
+	ip.step(func(p *golden.Program) {
+		p.CallVoid(vaInvPut, holder, sword, 0)
+		p.CallVoid(vaInvPut, holder, wand, 0)
+		p.CallVoid(vaInvPut, holder, armor, 0)
+		for _, tc := range [][2]uint32{{100, 100}, {80, 100}, {50, 100}, {10, 100}, {0, 100}, {0, 0}} {
+			p.Call(vaDurabilityTier, tc[0], tc[1])
+		}
+	})
+	// Step 1: weapon wear fractional accumulation (+0.4 -> 0 dmg, +0.7 -> 1 dmg, +2.5 -> 2 dmg,
+	// +0.4 -> 0.99999994 truncates to 0, +0.1 -> 1 dmg -> total 4 durability lost: 20 -> 16).
+	ip.step(func(p *golden.Program) {
+		for _, w := range []float32{0.4, 0.7, 2.5, 0.4, 0.1} {
+			p.CallVoid(vaDamageWeapon, sword, holder, 0, 0, math.Float32bits(w), 0)
+		}
+	})
+	// Step 2: wand/staff subclass exemption (0x7800000) takes zero durability loss.
+	ip.step(func(p *golden.Program) {
+		p.CallVoid(vaDamageWeapon, wand, holder, 0, 0, math.Float32bits(5.5), 0)
+	})
+	// Step 3: metal armor takes double impact (dtyp=2) damage via 0x4E1500 (3 -> 6, HP 15->9),
+	// then equipDamage wears remaining 9.5 durability down to 0 (FlagDead).
+	ip.step(func(p *golden.Program) {
+		p.Call(vaDamageArmor, armor, 0, 0, 3, 2)
+		p.CallVoid(vaEquipDamage, armor, holder, 0, 0, math.Float32bits(4.5), 0)
+		p.CallVoid(vaEquipDamage, armor, holder, 0, 0, math.Float32bits(5.5), 0)
+	})
+	ip.p.Read(hpSword, 8)
+	ip.fields = append(ip.fields, wordsField("sword.DurCur/Prev", "sword.DurMax"))
+	ip.p.Read(udSword, 4)
+	ip.fields = append(ip.fields, wordsField("sword.WearFrac"))
+	ip.p.Read(hpWand, 8)
+	ip.fields = append(ip.fields, wordsField("wand.DurCur/Prev", "wand.DurMax"))
+	ip.p.Read(hpArmor, 8)
+	ip.fields = append(ip.fields, wordsField("armor.DurCur/Prev", "armor.DurMax"))
+	ip.p.Read(udArmor, 4)
+	ip.fields = append(ip.fields, wordsField("armor.WearFrac"))
+
+	res := golden.Check{Program: ip.p, Setup: invSide, Fields: ip.fields, Mask: ip.mask}.Compare(t)
+	if golden.IsWorker() {
+		return
+	}
+	var reads [][]byte
+	for _, r := range (golden.Machine{}).Run(t, pFromInv(ip)) {
+		if r.Kind == "read" {
+			reads = append(reads, r.Data)
+		}
+	}
+	n := len(reads)
+	swordCur := binary.LittleEndian.Uint16(reads[n-5][0:2])
+	wandCur := binary.LittleEndian.Uint16(reads[n-3][0:2])
+	armorCur := binary.LittleEndian.Uint16(reads[n-2][0:2])
+	if swordCur != 16 || wandCur != 20 || armorCur != 0 {
+		t.Fatalf("unexpected durability results: sword=%d want 16, wand=%d want 20, armor=%d want 0", swordCur, wandCur, armorCur)
+	}
+	t.Logf("durability: sword=%d/20, wand=%d/20 (exempt), armor=%d/15 (metal 2x + broken), tiers matched Game.exe", swordCur, wandCur, armorCur)
+	goldenObserve(t, "inv.durability", 10, res, "weapon-wear", "armor-wear", "durability-tiers", "weapon-exempt")
+}
+
+func pFromInv(ip *invProgram) *golden.Program { return ip.p }
+
+// Negative control: alter sword durability on OpenNox side by 1 and confirm mismatch.
+func TestGoldenInventoryDurabilityNegative(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	const (
+		hpSword  = golden.ArenaBase + 0x13000
+		udSword  = golden.ArenaBase + 0x13100
+		zeroInit = golden.ArenaBase + 0x13200
+		sword    = golden.ArenaBase + 0x1000
+	)
+	var o server.Object
+	o.ObjClass, o.ObjSubClass, o.ObjFlags, o.NetCode = invClassWeapon, 0x10, object.FlagActive, 41
+	p.Write(sword, objBytes(&o))
+	p.Fill(zeroInit, 64, 0)
+	p.Fill(udSword, 16, 0)
+	p.WriteU32(hpSword, 20|(20<<16), 20, 0, 0, 0)
+	p.WriteU32(sword+556, hpSword)
+	p.WriteU32(sword+692, zeroInit)
+	p.WriteU32(sword+748, udSword)
+	p.Only(golden.Original)
+	p.WriteU32(sword+716, 0x4E0B30)
+	p.Only(golden.Both)
+	p.Mark(0)
+	p.CallVoid(vaDamageWeapon, sword, 0, 0, 0, math.Float32bits(3.0), 0)
+	p.Only(golden.OpenNox)
+	p.WriteU32(hpSword, 16|(16<<16)) // Game.exe has 17, perturb OpenNox to 16
+	p.Only(golden.Both)
+	p.Read(hpSword, 8)
+	res := golden.Check{
+		Program: p, Setup: invSide,
+		Fields: []golden.Field{wordsField("sword.DurCur/Prev", "sword.DurMax")},
+	}.Run(t)
+	if golden.IsWorker() {
+		return
+	}
+	if res.Status != "mismatch" || !strings.Contains(res.Detail, "sword.DurCur/Prev") {
+		t.Fatalf("expected mismatch on sword.DurCur/Prev, got %s: %s", res.Status, res.Detail)
+	}
+	t.Logf("durability negative control detected: %s", res.Detail)
 }

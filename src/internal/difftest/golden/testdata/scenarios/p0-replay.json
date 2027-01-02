@@ -5,6 +5,7 @@
    "ID": "replay.decode",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "frames",
     "slots",
@@ -21,6 +22,7 @@
    "ID": "replay.fresh",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "new", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "init-map",
     "rng-counter",
@@ -34,6 +36,7 @@
    "ID": "replay.embedded-save",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "embedded-save"
    ],
@@ -45,6 +48,7 @@
    "ID": "replay.idle-gap",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "idle-frame"
    ],
@@ -56,6 +60,7 @@
    "ID": "replay.paused-batches",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "new", "restored"],
    "Transitions": [
     "repeated-paused-batch",
     "frame-held"
@@ -68,6 +73,7 @@
    "ID": "replay.resume",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "new", "restored"],
    "Transitions": [
     "resume-after-pause"
    ],
@@ -79,6 +85,7 @@
    "ID": "replay.manual-save",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "manual-save"
    ],
@@ -90,6 +97,7 @@
    "ID": "replay.manual-load",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "manual-load"
    ],
@@ -101,6 +109,7 @@
    "ID": "replay.map-transition",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "map-change"
    ],
@@ -112,6 +121,7 @@
    "ID": "replay.end",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "end-marker",
     "exit"
@@ -124,6 +134,7 @@
    "ID": "replay.player-input",
    "Priority": "P0",
    "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer", "restored"],
    "Transitions": [
     "player-input-packet",
     "mouse-after-input",

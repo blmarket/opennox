@@ -5,6 +5,7 @@
    "ID": "life.spawn",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "pending-list-insert"
    ],
@@ -16,6 +17,7 @@
    "ID": "life.link",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "world-list-insert",
     "missile-list-insert"
@@ -28,6 +30,7 @@
    "ID": "life.transfer-owner",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "owner-set",
     "owner-changed",
@@ -41,6 +44,7 @@
    "ID": "life.queue-delete",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "deleted-list-insert",
     "destroyed-flag"
@@ -53,6 +57,7 @@
    "ID": "life.unlink",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "world-list-remove",
     "inactive-flag"
@@ -65,6 +70,7 @@
    "ID": "life.free",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "slot-freed"
    ],
@@ -76,6 +82,7 @@
    "ID": "life.reuse-slot",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "slot-reused"
    ],
@@ -87,6 +94,7 @@
    "ID": "life.same-tick",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "spawn-and-delete-same-tick"
    ],
@@ -98,6 +106,7 @@
    "ID": "life.teardown",
    "Priority": "P0",
    "Area": "Object lifetime",
+   "Modes": ["campaign", "quest", "new"],
    "Transitions": [
     "map-teardown"
    ],

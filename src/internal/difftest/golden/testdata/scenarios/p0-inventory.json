@@ -5,6 +5,7 @@
    "ID": "inv.pickup",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "item-first-in-list",
     "holder-set",
@@ -18,6 +19,7 @@
    "ID": "inv.reject",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "reject-destroyed",
     "reject-nil"
@@ -30,6 +32,7 @@
    "ID": "inv.equip",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "equipped-flag"
    ],
@@ -41,6 +44,7 @@
    "ID": "inv.swap-identical",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "identical-items-ordered"
    ],
@@ -52,6 +56,7 @@
    "ID": "inv.unequip",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "unequipped-flag"
    ],
@@ -63,6 +68,7 @@
    "ID": "inv.consume",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "item-consumed",
     "charges-recharged"
@@ -75,6 +81,7 @@
    "ID": "inv.drop",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "item-removed",
     "holder-cleared"
@@ -87,6 +94,7 @@
    "ID": "inv.repickup",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "item-first-again"
    ],
@@ -98,8 +106,24 @@
    "ID": "inv.gold",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
    "Transitions": [
     "gold-changed"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.durability",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
+   "Transitions": [
+    "weapon-wear",
+    "armor-wear",
+    "durability-tiers",
+    "weapon-exempt"
    ],
    "Scope": "original-sequence",
    "Source": "scripted",
@@ -109,6 +133,7 @@
    "ID": "inv.recording-ops",
    "Priority": "P0",
    "Area": "Inventory",
+   "Modes": ["campaign", "warrior", "restored"],
    "Transitions": [
     "recording-inv-ops"
    ],

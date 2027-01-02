@@ -4,6 +4,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -249,7 +250,7 @@ afterBlock:
 
 	switch a5 {
 	case 0, 3, 7, 8, 10, 11:
-		v51 := float32((1.0 - float64(v53)) * float64(a4))
+		v51 := fpu.F32(fpu.Mul(fpu.Sub(1.0, float64(v53)), float64(a4)))
 		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v51)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), a5)
 		setLastDmg(uint32(a5))
@@ -258,7 +259,7 @@ afterBlock:
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
 		setLastDmg(uint32(a5))
 	case 2:
-		v50 := float32((1.0 - float64(v53)*0.5) * float64(a4))
+		v50 := fpu.F32(fpu.Mul(fpu.Sub(1.0, fpu.Mul(float64(v53), 0.5)), float64(a4)))
 		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v50)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), 2)
 		setLastDmg(2)
@@ -267,7 +268,7 @@ afterBlock:
 		setLastDmg(uint32(a5))
 	case 9, 17:
 		v35 := float64(sub_4E2220((*server.Object)(intPtr(a1))))
-		v49 := float32(v35 * float64(a4))
+		v49 := fpu.F32(fpu.Mul(v35, float64(a4)))
 		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v49)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
 		setLastDmg(uint32(a5))
@@ -284,7 +285,7 @@ afterBlock:
 	v45 := int32(dmg)
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		v44 := dmg
-		v52 := float32(float64(sub_4E40B0()) * float64(dmg))
+		v52 := fpu.F32(fpu.Mul(float64(sub_4E40B0()), float64(dmg)))
 		v45 = int32(nox_float2int(v52))
 		if v44 > 0 && v45 < 1 {
 			v45 = 1

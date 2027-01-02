@@ -5,6 +5,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -187,9 +188,9 @@ func nox_xxx_playerDamageWeapon_4E1560(a1, a2, a3, a4 int32, a5 float32, a6 int3
 			v8.Func()(v7, uintptr(uint32(a1)), uintptr(uint32(a2)), uintptr(uint32(a4)), uintptr(uint32(a3)), unsafe.Pointer(&a5))
 		}
 	}
-	f5 := float32(a5) + *v6
-	v9 := int32(nox_float2int(float32(f5)))
-	*v6 = float32(float64(f5) - float64(v9))
+	f5 := fpu.F32(fpu.Add(float64(a5), float64(*v6)))
+	v9 := int32(nox_float2int(f5))
+	*v6 = fpu.F32(fpu.Sub(float64(f5), float64(v9)))
 	if v9 > 0 {
 		v10 := obj1.HealthData.Cur
 		callObjDamage(obj1.Damage, a1, a3, a4, int32(v9), a6)
@@ -222,9 +223,9 @@ func nox_xxx_equipDamage_4E16D0(a1, a2, a3, a4 int32, a5 float32, a6 int32) {
 			v8.Func()(v7, uintptr(uint32(a1)), uintptr(uint32(a2)), uintptr(uint32(a4)), uintptr(uint32(a3)), unsafe.Pointer(&a5))
 		}
 	}
-	f5 := float32(a5) + *v6
-	v9 := int32(nox_float2int(float32(f5)))
-	*v6 = float32(float64(f5) - float64(v9))
+	f5 := fpu.F32(fpu.Add(float64(a5), float64(*v6)))
+	v9 := int32(nox_float2int(f5))
+	*v6 = fpu.F32(fpu.Sub(float64(f5), float64(v9)))
 	if v9 > 0 {
 		v10 := obj1.HealthData.Cur
 		callObjDamage(obj1.Damage, a1, a3, a4, int32(v9), a6)
@@ -253,12 +254,12 @@ func nox_xxx_playerDecrementHPMana_4E20F0(a1 *server.Object, a2 int32, a3 float3
 		fraction = &(*server.MonsterUpdateData)(obj1.UpdateData).Field1
 	}
 	if fraction != nil {
-		f3 += math.Float32frombits(*fraction)
+		f3 = fpu.F32(fpu.Add(float64(f3), float64(math.Float32frombits(*fraction))))
 	}
-	v6 := int32(nox_float2int(float32(f3)))
+	v6 := int32(nox_float2int(f3))
 	*(*int32)(p2) = v6
 	if fraction != nil {
-		*fraction = math.Float32bits(float32(float64(f3) - float64(v6)))
+		*fraction = math.Float32bits(fpu.F32(fpu.Sub(float64(f3), float64(v6))))
 	}
 }
 

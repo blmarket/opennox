@@ -42,6 +42,47 @@ func GoldenCircleCollide_550D00(a1, a2 *server.Object) {
 	nox_xxx_collisionCheckCircleCircle_550D00(int32(uintptr(unsafe.Pointer(a1))), int32(uintptr(unsafe.Pointer(a2))))
 }
 
+func GoldenElevatorCollide_551AE0(a1, a2 *server.Object, a3 int32) {
+	sub_551AE0(int32(uintptr(unsafe.Pointer(a1))), int32(uintptr(unsafe.Pointer(a2))), a3)
+}
+
+func GoldenElevatorShaftCollide_551C40(a1, a2 *server.Object) {
+	sub_551C40(a1, int32(uintptr(unsafe.Pointer(a2))))
+}
+
+func GoldenDamageWeapon_4E1560(item, holder, attacker, src *server.Object, amt float32, dtyp int32) {
+	nox_xxx_playerDamageWeapon_4E1560(
+		int32(uintptr(unsafe.Pointer(item))),
+		int32(uintptr(unsafe.Pointer(holder))),
+		int32(uintptr(unsafe.Pointer(attacker))),
+		int32(uintptr(unsafe.Pointer(src))),
+		amt, dtyp,
+	)
+}
+
+func GoldenEquipDamage_4E16D0(item, holder, attacker, src *server.Object, amt float32, dtyp int32) {
+	nox_xxx_equipDamage_4E16D0(
+		int32(uintptr(unsafe.Pointer(item))),
+		int32(uintptr(unsafe.Pointer(holder))),
+		int32(uintptr(unsafe.Pointer(attacker))),
+		int32(uintptr(unsafe.Pointer(src))),
+		amt, dtyp,
+	)
+}
+
+func GoldenDurabilityTier_57B190(cur, max uint16) int32 {
+	return sub_57B190(cur, max)
+}
+
+func GoldenDamageArmor_4E1500(a1, a2, a3 *server.Object, dmg, dtyp int32) int32 {
+	return nox_xxx_damageArmor_4E1500(
+		int32(uintptr(unsafe.Pointer(a1))),
+		int32(uintptr(unsafe.Pointer(a2))),
+		int32(uintptr(unsafe.Pointer(a3))),
+		dmg, dtyp,
+	)
+}
+
 func GoldenNPCEquipWeapon_53A2C0(npc, item *server.Object) int32 {
 	return nox_xxx_NPCEquipWeapon_53A2C0(int32(uintptr(unsafe.Pointer(npc))), asObjectC(item))
 }
@@ -75,6 +116,15 @@ func GoldenDamageDefaultProc_4E0B30(a1, a2, a3 *server.Object, dmg, dtyp int32) 
 	)
 }
 
+func GoldenPlayerDamage_4E17B0(a1, a2, a3 *server.Object, dmg, dtyp int32) int32 {
+	return nox_server_handler_PlayerDamage_4E17B0(
+		int32(uintptr(unsafe.Pointer(a1))),
+		int32(uintptr(unsafe.Pointer(a2))),
+		int32(uintptr(unsafe.Pointer(a3))),
+		dmg, dtyp,
+	)
+}
+
 func GoldenUnitHPSetMax_4EE6F0(u *server.Object) {
 	nox_xxx_unitHPsetOnMax_4EE6F0(int32(uintptr(unsafe.Pointer(u))))
 }
@@ -85,6 +135,22 @@ func GoldenPlayerManaSub_4EEBF0(u *server.Object, amt int32) {
 
 func GoldenPlayerManaRefresh_4EECF0(u *server.Object) {
 	nox_xxx_playerManaRefresh_4EECF0(int32(uintptr(unsafe.Pointer(u))))
+}
+
+func GoldenSpellManaCostCheck_4FCF90(u *server.Object, sp, mode int32) int32 {
+	return sub_4FCF90(asObjectC(u), sp, mode)
+}
+
+func GoldenCheckPlrCantCast_4FD150(u *server.Object, sp, a3 int32) int32 {
+	return nox_xxx_checkPlrCantCastSpell_4FD150(asObjectC(u), sp, a3)
+}
+
+func GoldenCollideProjectileSpark_4E8880(proj, target *server.Object) {
+	nox_xxx_collideProjectileSpark_4E8880(int32(uintptr(unsafe.Pointer(proj))), int32(uintptr(unsafe.Pointer(target))))
+}
+
+func GoldenCollideSulphurShot_4E9D80(proj, target *server.Object, normal *float32) {
+	nox_xxx_collideSulphurShot2_4E9D80(int32(uintptr(unsafe.Pointer(proj))), int32(uintptr(unsafe.Pointer(target))), normal)
 }
 
 func GoldenTestUnitBuffs_4FF350(u *server.Object, buff int8) int32 {
@@ -111,6 +177,50 @@ func GoldenMobClearActionStack_50A3A0(u *server.Object) {
 	nox_xxx_monsterClearActionStack_50A3A0(asObjectC(u))
 }
 
+func GoldenMobSetFightTarg_515D30(u, targ *server.Object) {
+	nox_xxx_mobSetFightTarg_515D30(asObjectC(u), asObjectC(targ))
+}
+
+func GoldenUnitSetFollow_5158C0(u, targ *server.Object) {
+	nox_xxx_unitSetFollow_5158C0(asObjectC(u), asObjectC(targ))
+}
+
+func GoldenUnitHunt_5157A0(u *server.Object) {
+	nox_xxx_unitHunt_5157A0(asObjectC(u))
+}
+
+func GoldenUnitIdle_515820(u *server.Object) {
+	nox_xxx_unitIdle_515820(asObjectC(u))
+}
+
+func GoldenMonsterWalkTo_514110(u *server.Object, x, y float32) {
+	nox_xxx_monsterWalkTo_514110(asObjectC(u), x, y)
+}
+
+func GoldenMobRandomWalkDir_545090(u *server.Object) int32 {
+	return sub_545090(u)
+}
+
+func GoldenJournalQuestSet_500540(name *int8, val int32) {
+	nox_xxx_journalQuestSet_500540(name, val)
+}
+
+func GoldenJournalQuestGet_500750(name *int8) int32 {
+	return sub_500750(name)
+}
+
+func GoldenJournalQuestReset_5007E0(pattern *int8) {
+	sub_5007E0(pattern)
+}
+
+func GoldenQuestStageSet_4D7440(v int32) int32 {
+	return sub_4D7440(v)
+}
+
+func GoldenQuestStageGet_4D7430() int32 {
+	return sub_4D7430()
+}
+
 func GoldenDoorUpdate_548B60() {
 	sub_548B60()
 }
@@ -131,9 +241,66 @@ func GoldenCompareTeams_419150(a, b *server.ObjectTeam) int32 {
 	return nox_xxx_servCompareTeams_419150(a, b)
 }
 
+func GoldenNetSendFlagStatus_4D95A0(pl int32, a2, a3, a4 int8, a5 int16) int32 {
+	return nox_xxx_netSendFlagStatus_4D95A0(pl, a2, a3, a4, a5)
+}
+
+func GoldenNetSendBallStatus_4D95F0(pl int32, a2 int8, a3 int16) int32 {
+	return nox_xxx_netSendBallStatus_4D95F0(pl, a2, a3)
+}
+
+func GoldenNetFriendAddRemove_4D97A0(pl int32, u *server.Object, add int32) int32 {
+	return nox_xxx_netFriendAddRemove_4D97A0(pl, asObjectC(u), add)
+}
+
+func GoldenNetSendSecondaryWeapon_4D9670(pl int32, u *server.Object, a3 int8) int32 {
+	return nox_xxx_netSendSecondaryWeapon_4D9670(pl, asObjectC(u), a3)
+}
+
+func GoldenNetMsgLastQuiver_4D96B0(pl int32, u *server.Object) int32 {
+	return nox_xxx_netMsgLastQuiver_4D96B0(pl, asObjectC(u))
+}
+
+func GoldenNetReportDequip_4D8590(pl int32, u *server.Object) int32 {
+	return nox_xxx_netReportDequip_4D8590(pl, asObjectC(u))
+}
+
+func GoldenNetReportTotalHealth_4D85C0(pl int32, u *server.Object) int32 {
+	return nox_xxx_netReportTotalHealth_4D85C0(pl, (*uint32)(unsafe.Pointer(u)))
+}
+
+func GoldenNetReportUnitCurrentHP_4D8620(pl int32, u *server.Object) int32 {
+	return nox_xxx_netReportUnitCurrentHP_4D8620(pl, (*uint32)(unsafe.Pointer(u)))
+}
+
+func GoldenNetReportHealthDelta_4D8760(pl int32, code, delta int16) int16 {
+	return nox_xxx_netReportHealthDelta_4D8760(pl, code, delta)
+}
+
+func GoldenNetReportStamina_4D8800(pl int32, u *server.Object) int32 {
+	return nox_xxx_netReportStamina_4D8800(pl, int32(uintptr(unsafe.Pointer(u))))
+}
+
+func GoldenNetReportCharges_4D82B0(pl int32, item *server.Object, cur, max int8) int32 {
+	return nox_xxx_netReportCharges_4D82B0(pl, asObjectC(item), cur, max)
+}
+
+func GoldenNetReportSpellStat_4D9630(pl, sp int32, lvl int8) int32 {
+	return nox_xxx_netReportSpellStat_4D9630(pl, sp, lvl)
+}
+
+func GoldenScriptDialog_548D30(u *server.Object, ans int8) {
+	nox_xxx_scriptDialog_548D30(asObjectC(u), ans)
+}
+
 func init() {
 	registerGoldenVar(0x5D4594+2488604, &dword_5d4594_2488604) // collide/update list head
 	registerGoldenVar(0x5D4594+2488608, &dword_5d4594_2488608) // collide/update list tail
 	registerGoldenVar(0x5D4594+2491552, &dword_5d4594_2491552) // active doors list head
 	registerGoldenVar(0x5D4594+2386576, &dword_5d4594_2386576) // decay timer list head
+	registerGoldenVar(0x5D4594+1563320, &dword_5d4594_1563320) // cached SmallFist type ID in PlayerDamage_4E17B0
+	registerGoldenVar(0x5D4594+1570272, &dword_5d4594_1570272) // journal quest script state list head
+	registerGoldenVar(0x5D4594+2649712, &dword_5d4594_2649712) // active player bitmask for important messages
+	registerGoldenVar(0x5D4594+1565512, &dword_5d4594_1565512) // important message list head
+	registerGoldenVar(0x5D4594+1565516, &dword_5d4594_1565516) // important message list tail
 }

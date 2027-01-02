@@ -14,7 +14,6 @@ import (
 	"github.com/opennox/opennox/v1/client/audio/ail"
 	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/interp"
-	"github.com/opennox/opennox/v1/internal/alloc/handles"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
 )
 
@@ -165,8 +164,6 @@ func runGoMusicSteps(t *testing.T, steps []golden.MusicStep) []golden.MusicSnaps
 	interp.PlatformTicks = func() uint64 { return now }
 	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 
-	handles.Init()
-	t.Cleanup(func() { handles.Release() })
 	ail.Startup()
 	drv := ail.WaveOutOpen()
 	if drv == 0 {
