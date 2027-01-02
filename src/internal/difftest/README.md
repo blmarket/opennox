@@ -294,22 +294,29 @@ go test -count=1 ./...
   altered gold/charges, omitted deletion, reused NetCode, reversed callbacks,
   shifted paused batch, truncated trace) and assert the exact diagnostic field.
 
-#### Supported boundaries, known divergences and limitations
+#### Supported boundaries, resolved divergences and limitations
 
-* **Reproduced gameplay divergences** (explained via exact predictive models in
-  `Known` entries; any unexpected mismatch still fails):
-  1. `nox_float2int` (`0x419A70`) uses x87 `FLD/FISTP` (round-to-nearest-even)
-     in `Game.exe`, whereas OpenNox truncates toward zero. In `0x509ED0`
-     (`facing`), this shifts player facing by 1/256 turn on ~half of vectors
-     (25/67 scripted vectors and 150/256 cursor vectors from recordings).
-  2. `nox_xxx_objectApplyForce_52DF80` (`0x52DF80`) keeps `10*force/mass` and
-     products in x87 53-bit precision before rounding once to `float32`, while
-     OpenNox double-rounds intermediate `float32` values (1-ULP `ForceVec`
-     drift on 8/52 state reads).
-  3. `nox_xxx_updateObjectsVelocity_5118A0` (`0x5118A0`) keeps intermediate
-     acceleration and `step*VelVec` products in x87 53-bit precision, while
-     OpenNox rounds `VelVec*Float28` and `step*VelVec` to `float32` before
-     adding (1-ULP `VelVec`/`NewPos` drift across moving ticks).
+* **x87 FPU mode and resolved gameplay divergences** (all golden gameplay tests
+  now pass with 0 differing words and no `Known` allowances):
+  * `Game.exe` runs with x87 FPU control word `0x0e7f` (53-bit precision,
+    round toward zero / `_RC_CHOP`, exceptions masked), set in `WinMain`
+    (`0x4014bf`) and `mainloop_43E290` (`0x43e2cb`) on top of CRT
+    `_setdefaultprecision` (`0x4031fc`). [machine.S](golden/testdata/machine.S)
+    loads `0x0e7f` so `nox_float2int` (`0x419A70`) truncates as in the real
+    executable, matching OpenNox bit-for-bit on all facing vectors.
+  * Portable 53-bit round-toward-zero helpers in [common/fpu](../../common/fpu)
+    align the following routines bit-for-bit with `Game.exe` under `0x0e7f`:
+    1. `geom.RoundCoord` (`0x5175E0`): truncates `v * float32(1/85) + 2^23`
+       toward zero instead of rounding to nearest-even.
+    2. `(*Object).applyForce` (`0x52DF80`): keeps `10*force/mass` and force
+       increments in 53-bit chop precision before a single chopped `float32`
+       store into `ForceVec`.
+    3. `nox_xxx_updateObjectsVelocity_5118A0` (`0x5118A0`): matches x87 53-bit
+       chop integration for `VelVec` and trace endpoints.
+    4. `nox_xxx_collisionCheckCircleCircle_550D00` (`0x550D00`) and `Sub548600`
+       (`0x548600`): match x87 53-bit chop repulsion forces.
+    5. `nox_xxx_updateFallLogic_51B870` (`0x51B870`): matches x87 53-bit chop
+       gravity and bounce elasticity (`float32(0.1)` at `0x583b54`).
 * **Current limitations**:
   * Full-world tick simulation of an entire `.map` inside `Game.exe` is not
     executed because Win32 file I/O (`CreateFileA`/`ReadFile`), `thing.bin`

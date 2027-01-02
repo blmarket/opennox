@@ -854,22 +854,22 @@ func nox_xxx_updateFallLogic_51B870(a1p *nox_object_t) {
 	v2 := uint32(AsObjectP(p1).ObjFlags)
 	v3 := float64(AsObjectP(p1).ZVal)
 	if v2&0x40000 != 0 {
-		v10 := float32(v3 + float64(AsObjectP(p1).Field27))
+		v10 := fpu.F32(fpu.Add(v3, float64(AsObjectP(p1).Field27)))
 		nox_xxx_unitRaise_4E46F0(a1p, v10)
-		v4 := float64(AsObjectP(p1).Field27) - 1.0
+		v4 := fpu.Sub(float64(AsObjectP(p1).Field27), 1.0)
 		AsObjectP(p1).ForceVec.X = 0
 		AsObjectP(p1).ForceVec.Y = 0
 		AsObjectP(p1).VelVec.X = 0
 		AsObjectP(p1).VelVec.Y = 0
-		AsObjectP(p1).Field27 = float32(v4)
-		v5 := float64(AsObjectP(p1).PosVec.X) - float64(AsObjectP(p1).Pos39.X)
-		v6 := float64(AsObjectP(p1).PosVec.Y) - float64(AsObjectP(p1).Pos39.Y)
-		v13 := float32(v6)
-		v7 := math.Sqrt(v6*float64(v13) + v5*v5)
-		v14 := float32(v7)
+		AsObjectP(p1).Field27 = fpu.F32(v4)
+		v5 := fpu.Sub(float64(AsObjectP(p1).PosVec.X), float64(AsObjectP(p1).Pos39.X))
+		v6 := fpu.Sub(float64(AsObjectP(p1).PosVec.Y), float64(AsObjectP(p1).Pos39.Y))
+		v13 := fpu.F32(v6)
+		v7 := fpu.Sqrt(fpu.Add(fpu.Mul(v6, float64(v13)), fpu.Mul(v5, v5)))
+		v14 := fpu.F32(v7)
 		if v7 > 0.0 {
-			AsObjectP(p1).ForceVec.X = float32(v5 * -3.0 / float64(v14))
-			AsObjectP(p1).ForceVec.Y = float32(float64(v13) * -3.0 / float64(v14))
+			AsObjectP(p1).ForceVec.X = fpu.F32(fpu.Div(fpu.Mul(v5, -3.0), float64(v14)))
+			AsObjectP(p1).ForceVec.Y = fpu.F32(fpu.Div(fpu.Mul(float64(v13), -3.0), float64(v14)))
 		}
 		if AsObjectP(p1).ZVal < -50.0 {
 			nox_xxx_unitRaise_4E46F0(a1p, 90.0)
@@ -878,14 +878,15 @@ func nox_xxx_updateFallLogic_51B870(a1p *nox_object_t) {
 		}
 	} else if v3 != 0.0 || AsObjectP(p1).Field27 != 0.0 {
 		if v2&0x800000 != 0 {
-			v11 := float32(AsObjectP(p1).ZVal + AsObjectP(p1).Field27)
+			v11 := fpu.F32(fpu.Add(float64(AsObjectP(p1).ZVal), float64(AsObjectP(p1).Field27)))
 			nox_xxx_unitRaise_4E46F0(a1p, v11)
 			if AsObjectP(p1).ZVal >= 0.0 {
-				AsObjectP(p1).Field27 = float32(float64(AsObjectP(p1).Field27) - 0.5)
+				AsObjectP(p1).Field27 = fpu.F32(fpu.Sub(float64(AsObjectP(p1).Field27), 0.5))
 			} else {
 				nox_xxx_unitRaise_4E46F0(a1p, 0.0)
-				v8 := -float64(AsObjectP(p1).Field27) * float64(math.Float32frombits(AsObjectP(p1).Field29)) * 0.1
-				AsObjectP(p1).Field27 = float32(v8)
+				const k01 = float32(0.1) // 0x583b54 = 0x3dcccccd
+				v8 := fpu.Mul(fpu.Mul(-float64(AsObjectP(p1).Field27), float64(math.Float32frombits(AsObjectP(p1).Field29))), float64(k01))
+				AsObjectP(p1).Field27 = fpu.F32(v8)
 				if v8 < 2.0 {
 					nox_xxx_unitRaise_4E46F0(a1p, 0.0)
 					AsObjectP(p1).Field27 = 0
@@ -896,9 +897,9 @@ func nox_xxx_updateFallLogic_51B870(a1p *nox_object_t) {
 				if AsObjectP(p1).Field27 <= 0.0 {
 					AsObjectP(p1).ObjFlags = object.Flags(v2 | 0x20000)
 				}
-				v12 := float32(AsObjectP(p1).ZVal + AsObjectP(p1).Field27)
+				v12 := fpu.F32(fpu.Add(float64(AsObjectP(p1).ZVal), float64(AsObjectP(p1).Field27)))
 				nox_xxx_unitRaise_4E46F0(a1p, v12)
-				AsObjectP(p1).Field27 = float32(float64(AsObjectP(p1).Field27) - 1.0)
+				AsObjectP(p1).Field27 = fpu.F32(fpu.Sub(float64(AsObjectP(p1).Field27), 1.0))
 			}
 			if AsObjectP(p1).ZVal <= 0.0 {
 				v9 := float64(AsObjectP(p1).Field27)
