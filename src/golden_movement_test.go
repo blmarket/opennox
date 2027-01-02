@@ -170,61 +170,6 @@ func forceProgram(cases []forceCase, perturb bool) (*golden.Program, []golden.Fi
 	return p, fields, mask
 }
 
-// forceModel predicts ForceVec after each round of forceProgram. The
-// original keeps 10*force/mass and the products on the x87 stack with
-// 53-bit precision and rounds once when adding to the force. OpenNox
-// rounds 10*force/mass to float32 and rounds the quotient to float32
-// before adding. Both models follow the code at 0x52DF80 and applyForce.
-func forceModel(c forceCase, orig bool) [2][2]uint32 {
-	var out [2][2]uint32
-	movable := c.class&object.ClassImmobile == 0 && c.flags&0x8068 == 0
-	var fx, fy float32
-	for round := 0; round < 2; round++ {
-		from := c.from
-		if round == 1 {
-			from = types.Pointf{X: c.pos.X + 3, Y: c.pos.Y - 4}
-		}
-		if movable {
-			if orig {
-				dxe := float64(c.pos.X) - float64(from.X)
-				dye := float64(c.pos.Y) - float64(from.Y)
-				dx, dy := float32(dxe), float32(dye)
-				r := float32(math.Sqrt(dye*float64(dy)+float64(dx)*float64(dx)) + float64(float32(0.1)))
-				f10 := float32(float64(c.force) * 10)
-				q := float64(f10) / float64(c.mass)
-				fx = float32(float64(dx)*q/float64(r) + float64(fx))
-				fy = float32(float64(dy)*q/float64(r) + float64(fy))
-			} else {
-				dx, dy := c.pos.X-from.X, c.pos.Y-from.Y
-				r := float32(math.Hypot(float64(dx), float64(dy)) + 0.1)
-				f := 10.0 * c.force / c.mass
-				fx += float32(float64(dx) * float64(f) / float64(r))
-				fy += float32(float64(dy) * float64(f) / float64(r))
-			}
-		}
-		out[round] = [2]uint32{math.Float32bits(fx), math.Float32bits(fy)}
-	}
-	return out
-}
-
-// knownForceRounding accepts ForceVec differences only where both models
-// predict the exact Game.exe and OpenNox words.
-func knownForceRounding(cases []forceCase) golden.Known {
-	return golden.Known{
-		ID:      "force-double-rounding",
-		Explain: "nox_xxx_objectApplyForce_52DF80 rounds 10*force/mass and the quotient to float32 in OpenNox; Game.exe rounds once on the x87 stack",
-		Match: func(m golden.Mismatch) bool {
-			if m.Read < 0 || m.Read%2 != 0 || (m.Offset&^3 != 88 && m.Offset&^3 != 92) {
-				return false
-			}
-			pair := m.Read / 2
-			round, i := pair/len(cases), pair%len(cases)
-			axis := (m.Offset&^3 - 88) / 4
-			return m.W == forceModel(cases[i], true)[round][axis] && m.G == forceModel(cases[i], false)[round][axis]
-		},
-	}
-}
-
 func forceSide(t *testing.T) *golden.GoSide {
 	return goldenSide(t, map[uint32]func(*golden.GoCall){
 		vaApplyForce: func(c *golden.GoCall) {
@@ -237,8 +182,8 @@ func TestGoldenMovementForce(t *testing.T) {
 	golden.RequireData(t)
 	cases := forceCases()
 	p, fields, mask := forceProgram(cases, false)
-	res := golden.Check{Program: p, Setup: forceSide, Fields: fields, Mask: mask, Known: []golden.Known{knownForceRounding(cases)}}.Compare(t)
-	t.Logf("force: %d cases x 2 rounds, %d calls and %d state reads compared, %d words differ (%v)", len(cases), res.Calls, res.Reads, res.Mismatches, res.Known)
+	res := golden.Check{Program: p, Setup: forceSide, Fields: fields, Mask: mask}.Compare(t)
+	t.Logf("force: %d cases x 2 rounds, %d calls and %d state reads compared, %d words differ", len(cases), res.Calls, res.Reads, res.Mismatches)
 	goldenObserve(t, "move.knockback", len(cases), res, "force-applied", "force-accumulates", "collide-list-join", "collide-list-append", "collide-list-already-queued", "inactive-not-queued")
 	goldenObserve(t, "move.blocked", 5, res, "rejected-immobile-class", "rejected-not-movable-flag")
 }

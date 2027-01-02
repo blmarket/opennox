@@ -10,6 +10,7 @@ import (
 	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/legacy"
@@ -642,13 +643,23 @@ func (obj *Object) applyForce(vec types.Pointf, force float64) { // nox_xxx_obje
 	if !obj.IsMovable() {
 		return
 	}
-	dp := obj.Pos().Sub(vec)
-	r := float32(dp.Len() + 0.1)
-	f := 10.0 * float32(force) / obj.Mass
-	// This weird conversion is how Nox is doing it.
-	// Be aware that changing it may cause minor deviation in physics.
-	obj.ForceVec.X += float32(float64(dp.X) * float64(f) / float64(r))
-	obj.ForceVec.Y += float32(float64(dp.Y) * float64(f) / float64(r))
+	// Match Game.exe 0x52DF80 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP):
+	// dx and dy are spilled to float32 while dye stays on the x87 stack, and
+	// 10*force/mass and the force increments stay in 53-bit precision before a
+	// single chopped store into ForceVec.
+	pos := obj.Pos()
+	dxe := fpu.Sub(float64(pos.X), float64(vec.X))
+	dx := fpu.F32(dxe)
+	dye := fpu.Sub(float64(pos.Y), float64(vec.Y))
+	dy := fpu.F32(dye)
+	r := fpu.F32(fpu.Add(
+		fpu.Sqrt(fpu.Add(fpu.Mul(dye, float64(dy)), fpu.Mul(float64(dx), float64(dx)))),
+		float64(float32(0.1)),
+	))
+	f10 := fpu.F32(fpu.Mul(float64(float32(force)), 10.0))
+	q := fpu.Div(float64(f10), float64(obj.Mass))
+	obj.ForceVec.X = fpu.F32(fpu.Add(fpu.Div(fpu.Mul(float64(dx), q), float64(r)), float64(obj.ForceVec.X)))
+	obj.ForceVec.Y = fpu.F32(fpu.Add(fpu.Div(fpu.Mul(float64(dy), q), float64(r)), float64(obj.ForceVec.Y)))
 	if !obj.Class().Has(object.ClassMissile) {
 		legacy.Nox_xxx_unitHasCollideOrUpdateFn_537610(obj.SObj())
 	}
