@@ -60,47 +60,9 @@ func TestGoldenMovementFacing(t *testing.T) {
 				vaDirFromVec: func(c *golden.GoCall) { c.EAX = uint32(legacy.Nox_xxx_math_509ED0(*arenaPt(c.Args[0]))) },
 			})
 		},
-		Known: []golden.Known{knownFloat2Int(func(m golden.Mismatch) (types.Pointf, bool) {
-			if m.Read >= 0 || m.Record >= len(vecs) {
-				return types.Pointf{}, false
-			}
-			return vecs[m.Record], true
-		})},
 	}.Compare(t)
-	t.Logf("facing: %d vectors, %d calls compared, %d differ (%v)", len(vecs), res.Calls, res.Mismatches, res.Known)
+	t.Logf("facing: %d vectors, %d calls compared, %d differ", len(vecs), res.Calls, res.Mismatches)
 	goldenObserve(t, "move.turn-in-place", len(vecs), res, "facing-cardinal", "facing-diagonal", "facing-near-axis", "facing-zero-vector", "facing-sweep")
-}
-
-// facingModel reproduces 0x509ED0 with a given float-to-int conversion.
-func facingModel(v types.Pointf, round bool) uint32 {
-	x := float32((math.Atan2(float64(v.Y), float64(v.X))+float64(float32(6.2831855)))*float64(float32(40.743664)) + 0.5)
-	var r int32
-	if round {
-		r = int32(math.RoundToEven(float64(x))) // fistp, round to nearest
-	} else {
-		r = int32(x) // Go conversion truncates
-	}
-	if r < 0 {
-		r += int32((uint32(255-r) >> 8) << 8)
-	}
-	if r >= 256 {
-		r += -256 * int32(uint32(r)>>8)
-	}
-	return uint32(r)
-}
-
-// knownFloat2Int explains facing differences: nox_float2int (0x419A70) is
-// FLD/FISTP and rounds to nearest, while OpenNox's nox_float2int truncates.
-// Only results that both models predict exactly are accepted.
-func knownFloat2Int(input func(golden.Mismatch) (types.Pointf, bool)) golden.Known {
-	return golden.Known{
-		ID:      "float2int-truncates",
-		Explain: "nox_float2int at 0x419A70 rounds to nearest (FISTP); OpenNox truncates, so facing from a vector is one step lower for about half of all angles",
-		Match: func(m golden.Mismatch) bool {
-			v, ok := input(m)
-			return ok && m.W == facingModel(v, true) && m.G == facingModel(v, false)
-		},
-	}
 }
 
 // forceCase is one knockback or push applied to an object.
@@ -412,14 +374,8 @@ func TestGoldenMovementRecordingFacing(t *testing.T) {
 				vaDirFromVec: func(c *golden.GoCall) { c.EAX = uint32(legacy.Nox_xxx_math_509ED0(*arenaPt(c.Args[0]))) },
 			})
 		},
-		Known: []golden.Known{knownFloat2Int(func(m golden.Mismatch) (types.Pointf, bool) {
-			if m.Read >= 0 || m.Record >= len(vecs) {
-				return types.Pointf{}, false
-			}
-			return vecs[m.Record], true
-		})},
 	}.Compare(t)
-	t.Logf("recording facing: %d recordings, %d distinct cursor vectors (%d MoveForward inputs), %d calls compared, %d differ (%v)",
-		len(files), len(vecs), moveSamples, res.Calls, res.Mismatches, res.Known)
+	t.Logf("recording facing: %d recordings, %d distinct cursor vectors (%d MoveForward inputs), %d calls compared, %d differ",
+		len(files), len(vecs), moveSamples, res.Calls, res.Mismatches)
 	goldenObserve(t, "move.player-facing", len(vecs), res, "cursor-facing")
 }

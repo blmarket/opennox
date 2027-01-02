@@ -297,8 +297,10 @@ exit:
     int $0x80
 
 .data
-# MSVC's CRT runs with 53-bit x87 precision and all exceptions masked.
-fpucw: .word 0x027f
+# Nox sets _controlfp/_control87(_RC_CHOP, _MCW_RC) in WinMain (0x4014bf) and
+# mainloop_43E290 (0x43e2cb) on top of MSVC CRT's 53-bit precision (0x4031fc):
+# 53-bit x87 precision, round toward zero (chop), all exceptions masked.
+fpucw: .word 0x0e7f
 sigact:
     .long on_signal
     .long 0x08000004 # SA_ONSTACK | SA_SIGINFO
