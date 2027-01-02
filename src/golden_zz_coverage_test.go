@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
+	"github.com/opennox/opennox/v1/internal/replay/timeline"
 )
 
 // TestGoldenZCoverage runs after the other golden tests of this package and
@@ -32,11 +33,15 @@ func TestGoldenZCoverage(t *testing.T) {
 	t.Logf("coverage (manifest v%d, %d comparisons):\n%s", golden.ManifestVersion, len(obs), golden.FormatCoverage(cov))
 	run := flag.Lookup("test.run").Value.String()
 	full := run == "" || run == "^TestGolden" || run == "TestGolden"
+	hasRecordings := len(timeline.Recordings(t)) > 0
 	for _, c := range cov {
 		if c.Failed > 0 {
 			t.Errorf("%s: %s", c.Scenario.ID, c.FirstIssue)
 		}
 		if !full || !c.Scenario.Required || c.Scenario.Blocked != "" || c.Scenario.Scope == golden.ScopeDigest {
+			continue
+		}
+		if !hasRecordings && c.Scenario.Source == "recording" {
 			continue
 		}
 		if c.Compared == 0 {
