@@ -1,0 +1,109 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "life.spawn",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "pending-list-insert"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.link",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "world-list-insert",
+    "missile-list-insert"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.transfer-owner",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "owner-set",
+    "owner-changed",
+    "owner-cleared"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.queue-delete",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "deleted-list-insert",
+    "destroyed-flag"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.unlink",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "world-list-remove",
+    "inactive-flag"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.free",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "slot-freed"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.reuse-slot",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "slot-reused"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.same-tick",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "spawn-and-delete-same-tick"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "life.teardown",
+   "Priority": "P0",
+   "Area": "Object lifetime",
+   "Transitions": [
+    "map-teardown"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  }
+ ]
+}

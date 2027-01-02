@@ -1,0 +1,120 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "inv.pickup",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "item-first-in-list",
+    "holder-set",
+    "owner-set"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.reject",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "reject-destroyed",
+    "reject-nil"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.equip",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "equipped-flag"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.swap-identical",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "identical-items-ordered"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.unequip",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "unequipped-flag"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.consume",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "item-consumed",
+    "charges-recharged"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.drop",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "item-removed",
+    "holder-cleared"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.repickup",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "item-first-again"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.gold",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "gold-changed"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "inv.recording-ops",
+   "Priority": "P0",
+   "Area": "Inventory",
+   "Transitions": [
+    "recording-inv-ops"
+   ],
+   "Scope": "original-sequence",
+   "Source": "recording",
+   "Required": true
+  }
+ ]
+}

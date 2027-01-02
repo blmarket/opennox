@@ -1,0 +1,137 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "replay.decode",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "frames",
+    "slots",
+    "batches",
+    "paused-batches",
+    "checkpoints",
+    "end-marker"
+   ],
+   "Scope": "projected-packets",
+   "Source": "recording",
+   "Required": true
+  },
+  {
+   "ID": "replay.fresh",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "init-map",
+    "rng-counter",
+    "player-options"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.embedded-save",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "embedded-save"
+   ],
+   "Scope": "recorded-digest",
+   "Source": "recording",
+   "Required": true
+  },
+  {
+   "ID": "replay.idle-gap",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "idle-frame"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.paused-batches",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "repeated-paused-batch",
+    "frame-held"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.resume",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "resume-after-pause"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.manual-save",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "manual-save"
+   ],
+   "Scope": "recorded-digest",
+   "Source": "recording",
+   "Required": true
+  },
+  {
+   "ID": "replay.manual-load",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "manual-load"
+   ],
+   "Scope": "recorded-digest",
+   "Source": "recording",
+   "Required": true
+  },
+  {
+   "ID": "replay.map-transition",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "map-change"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.end",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "end-marker",
+    "exit"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.player-input",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Transitions": [
+    "player-input-packet",
+    "mouse-after-input",
+    "two-slots-one-frame"
+   ],
+   "Scope": "original-sequence",
+   "Source": "recording",
+   "Required": true
+  }
+ ]
+}

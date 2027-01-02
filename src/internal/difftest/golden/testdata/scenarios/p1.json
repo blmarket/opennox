@@ -1,0 +1,72 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "combat.damage",
+   "Priority": "P1",
+   "Area": "Combat and effects",
+   "Transitions": [
+    "hit",
+    "armor",
+    "resisted",
+    "death"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "combat.heal",
+   "Priority": "P1",
+   "Area": "Combat and effects",
+   "Transitions": [
+    "heal",
+    "heal-cap"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "combat.buffs",
+   "Priority": "P1",
+   "Area": "Combat and effects",
+   "Transitions": [
+    "buff-test",
+    "buff-refresh",
+    "buff-expiry"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "spell.cast",
+   "Priority": "P1",
+   "Area": "Spells and abilities",
+   "Transitions": [
+    "cast",
+    "insufficient-mana",
+    "cooldown"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "ai.actions",
+   "Priority": "P1",
+   "Area": "AI and scripts",
+   "Transitions": [
+    "action-push",
+    "action-pop",
+    "action-query",
+    "door-trigger",
+    "timer-order"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  }
+ ]
+}

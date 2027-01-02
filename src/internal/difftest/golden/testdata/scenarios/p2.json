@@ -1,0 +1,51 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "mp.two-slots",
+   "Priority": "P2",
+   "Area": "Multiplayer and teams",
+   "Transitions": [
+    "two-slots-one-frame"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "mp.teams",
+   "Priority": "P2",
+   "Area": "Multiplayer and teams",
+   "Transitions": [
+    "team-compare",
+    "score-change",
+    "objective-transfer"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "client.music",
+   "Priority": "P2",
+   "Area": "Client and audio",
+   "Transitions": [
+    "music-transition"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  },
+  {
+   "ID": "combined.gameplay",
+   "Priority": "P2",
+   "Area": "Combined sequence",
+   "Transitions": [
+    "combined-sequence"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": false
+  }
+ ]
+}

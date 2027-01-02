@@ -213,3 +213,113 @@ For a large collection, increase the Go test timeout as needed.
 GOARCH=386 CGO_ENABLED=1 go test -count=1 -v -run '^TestGoldenRecordings$' .
 GOARCH=386 CGO_ENABLED=1 go test -count=1 -v -run '^TestGoldenRecordings$/^20270101-013822' .
 ```
+
+### Whole-image gameplay comparisons (`golden.Machine`)
+
+To verify multi-step gameplay state against the pinned Nox 1.2b `Game.exe`
+beyond single-routine batches, [machine.go](golden/machine.go),
+[machine_compare.go](golden/machine_compare.go) and
+[machine.S](golden/testdata/machine.S) map the entire pinned PE image at
+`0x400000` in a fresh Linux/386 process alongside a shared fixture arena at
+`0x40000000`. The same deterministic program of writes, calls, return-register
+captures (`SaveRet`/`RegArg`/`ReadReg`) and reads runs against both `Game.exe`
+and an isolated OpenNox worker process.
+
+Only two runtime services are patched in the `Game.exe` driver (never gameplay
+logic):
+* The MSVC CRT heap allocators (`0x403560` `malloc`, `0x4041D0` `calloc`,
+  `0x40425D` `free`), replaced by a zeroing bump allocator in a 64 MiB `.heap`
+  section.
+* The Win32 monotonic clock (`0x416BB0` `platformTicks`), replaced with a
+  deterministic constant so `nox_alloc_class` pool allocations succeed without
+  WinMM/QPC imports.
+Every other PE import traps cleanly and reports the exact DLL!Function name and
+caller EIP as `unsupported`.
+
+#### Lossless replay timeline decoder
+
+[timeline.go](../replay/timeline/timeline.go) decodes `.rep` recordings without
+executing console commands or requiring game assets. It preserves original
+frame numbers, player slots, packet order, input batch boundaries, repeated
+paused batches, map generations, checkpoints, saves/loads and end markers, and
+reports any unknown opcodes or unparsed tail bytes explicitly.
+
+```sh
+export NOX_DATA=/abs/path/to/Nox GOARCH=386 CGO_ENABLED=1
+go test -count=1 -v ./internal/replay/...
+```
+
+#### Coverage manifest and commands
+
+The versioned scenario manifest lives under
+[golden/testdata/scenarios](golden/testdata/scenarios) (`ManifestVersion = 1`).
+No generated state or `.state` expectations are stored; all expectations are
+computed live from `Game.exe` during test execution.
+[TestGoldenZCoverage](../../golden_zz_coverage_test.go) joins executed
+observations with the manifest, separates comparison scopes
+(`original-sequence`, `original-routine`, `projected-packets`,
+`recorded-digest`) and fails when the full golden suite runs with zero
+comparisons or missing transitions for any required P0 scenario.
+
+Run the focused P0 suite (and verify repeatability across fresh processes):
+
+```sh
+export NOX_DATA=/abs/path/to/Nox GOARCH=386 CGO_ENABLED=1
+for i in 1 2 3; do
+  go test -count=1 -v -run '^TestGolden(Movement|Inventory|Lifetime|ReplayTiming|ReplayShift|ReplayTruncate|ZCoverage)' .
+done
+```
+
+Run the full golden suite (including P1/P2/combined sequence and recordings):
+
+```sh
+export NOX_DATA=/abs/path/to/Nox GOARCH=386 CGO_ENABLED=1
+go test -count=1 -v -run '^TestGolden' . ./legacy ./server ./internal/difftest/golden ./common/memmap/nox/blobdata
+go test -count=1 ./...
+```
+
+#### Adding fixtures and negative controls
+
+* Place deterministic fixtures in the shared arena (`golden.ArenaBase`) or
+  allocate from the real object pool (`0x4E3360`/`0x4E3470`/`0x4E38A0`) using
+  `SaveRet`/`RegArg`/`ReadReg` to compare logical identity (`NetCode`, flags,
+  list order) across distinct process heap addresses.
+* Register any OpenNox Go globals that replaced memmap blobs in
+  [golden_vars.go](../../legacy/golden_vars.go).
+* Assert on the `Game.exe` trace that every intended transition or rejection
+  occurred, and call `goldenObserve` with the manifest scenario ID and reached
+  transitions.
+* Record negative controls (`*Negative` tests) that inject a deliberate
+  single-side perturbation (e.g. facing without moving, swapped identical items,
+  altered gold/charges, omitted deletion, reused NetCode, reversed callbacks,
+  shifted paused batch, truncated trace) and assert the exact diagnostic field.
+
+#### Supported boundaries, known divergences and limitations
+
+* **Reproduced gameplay divergences** (explained via exact predictive models in
+  `Known` entries; any unexpected mismatch still fails):
+  1. `nox_float2int` (`0x419A70`) uses x87 `FLD/FISTP` (round-to-nearest-even)
+     in `Game.exe`, whereas OpenNox truncates toward zero. In `0x509ED0`
+     (`facing`), this shifts player facing by 1/256 turn on ~half of vectors
+     (25/67 scripted vectors and 150/256 cursor vectors from recordings).
+  2. `nox_xxx_objectApplyForce_52DF80` (`0x52DF80`) keeps `10*force/mass` and
+     products in x87 53-bit precision before rounding once to `float32`, while
+     OpenNox double-rounds intermediate `float32` values (1-ULP `ForceVec`
+     drift on 8/52 state reads).
+  3. `nox_xxx_updateObjectsVelocity_5118A0` (`0x5118A0`) keeps intermediate
+     acceleration and `step*VelVec` products in x87 53-bit precision, while
+     OpenNox rounds `VelVec*Float28` and `step*VelVec` to `float32` before
+     adding (1-ULP `VelVec`/`NewPos` drift across moving ticks).
+* **Current limitations**:
+  * Full-world tick simulation of an entire `.map` inside `Game.exe` is not
+    executed because Win32 file I/O (`CreateFileA`/`ReadFile`), `thing.bin`
+    loading, DirectSound/DirectDraw, and networking imports remain unemulated.
+    Recording-driven world checkpoints (`TestGoldenRecordings/*/playback`) are
+    labeled `recorded-digest` and earn no original gameplay coverage; original
+    coverage comes from `original-sequence` and `original-routine` executions
+    against `Game.exe`.
+  * The current recording corpus (`$NOX_DATA/recordings/*.rep`) contains four
+    solo warrior campaign restored sessions (`war04b.map`, `war05a.map`,
+    `war05b.map`); wizard/conjurer, quest, fresh-start, `OpLoadSave` and
+    multiplayer two-slot coverage are supplied by scripted fixtures and
+    reported separately from recording-driven observations.

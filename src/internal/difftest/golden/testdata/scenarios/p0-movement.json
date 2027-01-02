@@ -1,0 +1,121 @@
+{
+ "Version": 1,
+ "Scenarios": [
+  {
+   "ID": "move.turn-in-place",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "facing-cardinal",
+    "facing-diagonal",
+    "facing-near-axis",
+    "facing-zero-vector",
+    "facing-sweep"
+   ],
+   "Scope": "original-routine",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.knockback",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "force-applied",
+    "force-accumulates",
+    "collide-list-join",
+    "collide-list-append",
+    "collide-list-already-queued",
+    "inactive-not-queued"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.blocked",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "rejected-immobile-class",
+    "rejected-not-movable-flag"
+   ],
+   "Scope": "original-routine",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.idle",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "idle-no-force",
+    "idle-position-kept"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.start",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "velocity-from-force",
+    "position-advances"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.stop",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "velocity-decays",
+    "position-settles"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.diagonal",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "diagonal-velocity",
+    "diagonal-position"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.collision",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "wall-blocked",
+    "collision-response",
+    "height-fall-land",
+    "player-action-state"
+   ],
+   "Scope": "original-sequence",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "move.player-facing",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Transitions": [
+    "cursor-facing"
+   ],
+   "Scope": "original-routine",
+   "Source": "recording",
+   "Required": true
+  }
+ ]
+}
