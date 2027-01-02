@@ -5,15 +5,21 @@ import (
 	"math"
 
 	"github.com/opennox/libs/types"
+
+	"github.com/opennox/opennox/v1/common/fpu"
 )
 
-// RoundCoord rounds float coordinate in range [0, N) to be used as a map key.
+// RoundCoord converts a float coordinate in range [0, N) to a map partition key.
+// Matches Game.exe 0x5175E0 under x87 FPU control word 0x0e7f (_PC_53 | _RC_CHOP):
+// negative values truncate via nox_float2int, non-negative values multiply by
+// float32(1/85) and bias by 2^23 with round-toward-zero.
 func RoundCoord(v float32) int {
 	if float64(v) < 0.0 {
 		return int(int32(v))
 	}
-	v = float32(float64(v)/85 + 8.388608e+06)
-	return int(int32(math.Float32bits(v) & 0x7FFFFF))
+	const inv85 = float32(1.0 / 85.0) // 0x583cd8 = 0x3c40c0c1
+	f := fpu.F32(fpu.Add(fpu.Mul(float64(v), float64(inv85)), 8388608.0))
+	return int(int32(math.Float32bits(f) & 0x7FFFFF))
 }
 
 // RoundPos is similar to RoundCoord, but accepts a point.
