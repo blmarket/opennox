@@ -6,6 +6,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/funcptr"
@@ -160,25 +161,31 @@ func nox_xxx_updateObjectsVelocity_5118A0(step float32) int32 {
 			AsObjectP(j).VelVec.Y = 0
 			AsObjectP(j).VelVec.X = 0
 		} else {
-			var v4 float64
-			var v13 float32
+			// Match Game.exe 0x5119dc..0x511a56 under x87 FPU control word
+			// 0x0e7f (_PC_53 | _RC_CHOP): ax stays in 53-bit precision while ay
+			// spills to float32 at 0x18(%esp), and VelVec/NewPos integrate in
+			// 53-bit chop precision before storing to float32.
+			var ax float64
+			var ay float32
 			if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(j), 5) != 0 ||
 				nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(j), 25) != 0 ||
 				nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(j), 28) != 0 {
-				v4 = float64(AsObjectP(j).Pos24.X)
-				v13 = AsObjectP(j).Pos24.Y
+				ax = float64(AsObjectP(j).Pos24.X)
+				ay = AsObjectP(j).Pos24.Y
 			} else {
-				v4 = float64(AsObjectP(j).Pos24.X + AsObjectP(j).ForceVec.X)
-				v13 = AsObjectP(j).Pos24.Y + AsObjectP(j).ForceVec.Y
+				ax = fpu.Add(float64(AsObjectP(j).Pos24.X), float64(AsObjectP(j).ForceVec.X))
+				ay = fpu.F32(fpu.Add(float64(AsObjectP(j).Pos24.Y), float64(AsObjectP(j).ForceVec.Y)))
 			}
 			v5 := AsObjectP(j).NewPos.X
-			AsObjectP(j).VelVec.X = AsObjectP(j).VelVec.X + float32((v4-float64(AsObjectP(j).VelVec.X*AsObjectP(j).Float28))*float64(step))
-			AsObjectP(j).VelVec.Y = AsObjectP(j).VelVec.Y + (v13-AsObjectP(j).VelVec.Y*AsObjectP(j).Float28)*float32(step)
+			ax = fpu.Sub(ax, fpu.Mul(float64(AsObjectP(j).Float28), float64(AsObjectP(j).VelVec.X)))
+			ay = fpu.F32(fpu.Sub(float64(ay), fpu.Mul(float64(AsObjectP(j).VelVec.Y), float64(AsObjectP(j).Float28))))
+			AsObjectP(j).VelVec.X = fpu.F32(fpu.Add(fpu.Mul(ax, float64(step)), float64(AsObjectP(j).VelVec.X)))
+			AsObjectP(j).VelVec.Y = fpu.F32(fpu.Add(fpu.Mul(float64(ay), float64(step)), float64(AsObjectP(j).VelVec.Y)))
 			var v16 float4
 			v16.field_0 = float32(v5)
 			v16.field_4 = float32(AsObjectP(j).NewPos.Y)
-			v16.field_8 = float32(float32(step)*AsObjectP(j).VelVec.X + AsObjectP(j).NewPos.X)
-			v16.field_C = float32(float32(step)*AsObjectP(j).VelVec.Y + AsObjectP(j).NewPos.Y)
+			v16.field_8 = fpu.F32(fpu.Add(fpu.Mul(float64(step), float64(AsObjectP(j).VelVec.X)), float64(AsObjectP(j).NewPos.X)))
+			v16.field_C = fpu.F32(fpu.Add(fpu.Mul(float64(step), float64(AsObjectP(j).VelVec.Y)), float64(AsObjectP(j).NewPos.Y)))
 			v8 := int8(((uint32(AsObjectP(j).ObjFlags) >> 12) & 4) | 1)
 			objType := uint32(AsObjectP(j).TypeInd)
 			for off := uintptr(2386580); off < 2386620; off += 4 {

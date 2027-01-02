@@ -71,100 +71,6 @@ func velocityCases() []velocityCase {
 	}
 }
 
-// velocityTickSnap holds predicted float32 bits for PosVec, NewPos, PrevPos, VelVec.
-type velocityTickSnap struct {
-	pos, newPos, prevPos, vel [2]uint32
-}
-
-// velocityModel reproduces 0x5118A0 across ticks for either Game.exe (x87 53-bit
-// intermediate precision on X/Y velocity & NewPos integration) or OpenNox (float32
-// intermediate rounding in globals295.go).
-func velocityModel(c velocityCase, orig bool) []velocityTickSnap {
-	var out []velocityTickSnap
-	pos, newPos, prevPos := c.pos, c.pos, c.pos
-	var vel types.Pointf
-	const step = float32(0.2)
-	held := c.buffs&((1<<5)|(1<<25)|(1<<28)) != 0
-	frozen := uint8(c.flags)&2 != 0
-	for _, st := range c.steps {
-		for i := 0; i < st.ticks; i++ {
-			force := st.force
-			for j := 0; j < 5; j++ {
-				if frozen {
-					vel = types.Pointf{}
-				} else if orig {
-					var ax float64
-					var ay float32
-					if !held {
-						ax = float64(force.X)
-						ay = float32(float64(force.Y))
-					}
-					ax -= float64(c.damp) * float64(vel.X)
-					ay = float32(float64(ay) - float64(vel.Y)*float64(c.damp))
-					vel.X = float32(ax*float64(step) + float64(vel.X))
-					vel.Y = float32(float64(ay)*float64(step) + float64(vel.Y))
-					newPos.X = float32(float64(step)*float64(vel.X) + float64(newPos.X))
-					newPos.Y = float32(float64(step)*float64(vel.Y) + float64(newPos.Y))
-				} else {
-					var v4 float64
-					var v13 float32
-					if !held {
-						v4 = float64(force.X)
-						v13 = force.Y
-					}
-					vel.X = vel.X + float32((v4-float64(vel.X*c.damp))*float64(step))
-					vel.Y = vel.Y + (v13-vel.Y*c.damp)*step
-					newPos.X = step*vel.X + newPos.X
-					newPos.Y = step*vel.Y + newPos.Y
-				}
-			}
-			out = append(out, velocityTickSnap{
-				pos:     [2]uint32{math.Float32bits(pos.X), math.Float32bits(pos.Y)},
-				newPos:  [2]uint32{math.Float32bits(newPos.X), math.Float32bits(newPos.Y)},
-				prevPos: [2]uint32{math.Float32bits(prevPos.X), math.Float32bits(prevPos.Y)},
-				vel:     [2]uint32{math.Float32bits(vel.X), math.Float32bits(vel.Y)},
-			})
-			prevPos = pos
-			pos = newPos
-		}
-	}
-	return out
-}
-
-func knownVelocityRounding(c velocityCase) golden.Known {
-	want := velocityModel(c, true)
-	got := velocityModel(c, false)
-	return golden.Known{
-		ID:      "velocity-x87-rounding",
-		Explain: "nox_xxx_updateObjectsVelocity_5118A0 keeps intermediate acceleration/step products in x87 53-bit precision in Game.exe, while OpenNox rounds VelVec*Float28 and step*VelVec to float32 before adding",
-		Match: func(m golden.Mismatch) bool {
-			if m.Read < 0 || m.Read >= len(want) {
-				return false
-			}
-			w, g := want[m.Read], got[m.Read]
-			switch m.Offset &^ 3 {
-			case 56:
-				return m.W == w.pos[0] && m.G == g.pos[0]
-			case 60:
-				return m.W == w.pos[1] && m.G == g.pos[1]
-			case 64:
-				return m.W == w.newPos[0] && m.G == g.newPos[0]
-			case 68:
-				return m.W == w.newPos[1] && m.G == g.newPos[1]
-			case 72:
-				return m.W == w.prevPos[0] && m.G == g.prevPos[0]
-			case 76:
-				return m.W == w.prevPos[1] && m.G == g.prevPos[1]
-			case 80:
-				return m.W == w.vel[0] && m.G == g.vel[0]
-			case 84:
-				return m.W == w.vel[1] && m.G == g.vel[1]
-			}
-			return false
-		},
-	}
-}
-
 func velocityProgram(c velocityCase) *golden.Program {
 	p := golden.NewProgram()
 	obj := uint32(golden.ArenaBase + 0x1000)
@@ -263,38 +169,39 @@ func TestGoldenMovementVelocity(t *testing.T) {
 				fields[i] = objField(c.name)
 				mask[i] = callbackMask
 			}
-			var known []golden.Known
-			want, got := velocityModel(c, true), velocityModel(c, false)
-			for i := range want {
-				if want[i] != got[i] {
-					known = []golden.Known{knownVelocityRounding(c)}
-					break
-				}
-			}
-			res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask, Known: known}.Compare(t)
+			res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask}.Compare(t)
 			t.Logf("%s: %d ticks, %d calls, %d states compared, %d differ", c.name, n, res.Calls, res.Reads, res.Mismatches)
 			if golden.IsWorker() {
 				return
 			}
 			// Verify the intended gameplay transition occurred on Game.exe.
-			first, last := want[0], want[len(want)-1]
+			var reads [][]byte
+			for _, r := range (golden.Machine{}).Run(t, p) {
+				if r.Kind == "read" {
+					reads = append(reads, r.Data)
+				}
+			}
+			readF := func(idx, off int) float32 {
+				return math.Float32frombits(binary.LittleEndian.Uint32(reads[idx][off : off+4]))
+			}
+			last := len(reads) - 1
 			switch c.name {
 			case "idle", "held", "frozen flag":
-				if f32(last.newPos[0]) != c.pos.X || f32(last.newPos[1]) != c.pos.Y {
-					t.Errorf("%s moved unexpectedly: (%v,%v) -> (%v,%v)", c.name, c.pos.X, c.pos.Y, f32(last.newPos[0]), f32(last.newPos[1]))
+				if readF(last, 64) != c.pos.X || readF(last, 68) != c.pos.Y {
+					t.Errorf("%s moved unexpectedly: (%v,%v) -> (%v,%v)", c.name, c.pos.X, c.pos.Y, readF(last, 64), readF(last, 68))
 				}
 			case "start east":
-				if !(f32(last.vel[0]) > 0 && f32(last.newPos[0]) > c.pos.X) {
-					t.Errorf("start east did not advance: vel=%v pos=%v", f32(last.vel[0]), f32(last.newPos[0]))
+				if !(readF(last, 80) > 0 && readF(last, 64) > c.pos.X) {
+					t.Errorf("start east did not advance: vel=%v pos=%v", readF(last, 80), readF(last, 64))
 				}
 			case "start and stop":
-				peak := math.Abs(float64(f32(want[3].vel[1])))
-				end := math.Abs(float64(f32(last.vel[1])))
+				peak := math.Abs(float64(readF(3, 84)))
+				end := math.Abs(float64(readF(last, 84)))
 				if !(peak > 1 && end < peak*0.25) {
 					t.Errorf("start and stop did not decay: peak=%v end=%v", peak, end)
 				}
 			case "diagonal":
-				if !(f32(first.vel[0]) > 0 && f32(first.vel[1]) > 0 && f32(last.newPos[1]) > c.pos.Y) {
+				if !(readF(0, 80) > 0 && readF(0, 84) > 0 && readF(last, 68) > c.pos.Y) {
 					t.Errorf("diagonal did not move on both axes")
 				}
 			}
@@ -344,27 +251,11 @@ func TestGoldenMovementCollision(t *testing.T) {
 			p.Copy(obj+72, obj+56, 8)
 			p.Copy(obj+56, obj+64, 8)
 		}
-		// Velocity still accrues with the same x87 rounding difference; NewPos stays blocked by the wall.
 		res := golden.Check{
 			Program: p,
 			Setup:   velocitySide,
 			Fields:  fields,
 			Mask:    mask,
-			Known: []golden.Known{{
-				ID:      "velocity-x87-rounding-wall",
-				Explain: "nox_xxx_updateObjectsVelocity_5118A0 x87 vs float32 1-ULP rounding in VelVec/PosVec before wall block",
-				Match: func(m golden.Mismatch) bool {
-					if m.Read < 0 {
-						return false
-					}
-					off := m.Offset &^ 3
-					if off != 56 && off != 64 && off != 72 && off != 80 {
-						return false
-					}
-					d := int64(m.W) - int64(m.G)
-					return d >= -2 && d <= 2
-				},
-			}},
 		}.Compare(t)
 		if golden.IsWorker() {
 			return
