@@ -17,6 +17,7 @@ import (
 	ns4 "github.com/opennox/noxscript/ns/v4"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/common/unit/ai"
@@ -1175,7 +1176,8 @@ func (obj *Object) LookAtObject(targ ns4.Positioner) {
 }
 
 func (obj *Object) Sub548600(dp types.Pointf) {
-	obj.Pos24 = obj.Pos24.Add(dp.Div(obj.Mass))
+	obj.Pos24.X = fpu.F32(fpu.Add(fpu.Div(float64(dp.X), float64(obj.Mass)), float64(obj.Pos24.X)))
+	obj.Pos24.Y = fpu.F32(fpu.Add(fpu.Div(float64(dp.Y), float64(obj.Mass)), float64(obj.Pos24.Y)))
 }
 
 func (obj *Object) Health() (cur, max int) {

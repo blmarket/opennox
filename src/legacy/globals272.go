@@ -7,6 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -482,20 +483,23 @@ func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 int32) {
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
 	var v18 float2
-	v18.field_0 = float32(obj2.NewPos.X - obj1.NewPos.X)
-	v18.field_4 = float32(obj2.NewPos.Y - obj1.NewPos.Y)
+	v18.field_0 = fpu.F32(fpu.Sub(float64(obj2.NewPos.X), float64(obj1.NewPos.X)))
+	v18.field_4 = fpu.F32(fpu.Sub(float64(obj2.NewPos.Y), float64(obj1.NewPos.Y)))
 	if v18.field_0 == 0.0 && v18.field_4 == 0.0 {
 		v4 := uintptr(nox_common_randomInt_415FA0(0, 3))
 		v18.field_0 = float32(memmap.Float32(0x587000, 292784+8*v4))
 		v18.field_4 = float32(memmap.Float32(0x587000, 292788+8*v4))
 	}
-	v5 := math.Sqrt(float64(v18.field_4*v18.field_4 + v18.field_0*v18.field_0))
-	v22 := float32(v5)
+	v5 := fpu.Sqrt(fpu.Add(
+		fpu.Mul(float64(v18.field_4), float64(v18.field_4)),
+		fpu.Mul(float64(v18.field_0), float64(v18.field_0)),
+	))
+	v22 := fpu.F32(v5)
 	if v5 == 0.0 {
-		v22 = 0.0099999998
+		v22 = math.Float32frombits(0x3c23d70a) // 0.01f
 	}
-	v6 := float64(obj1.Shape.Circle.R + obj2.Shape.Circle.R - v22)
-	v20 := float32(v6)
+	v6 := fpu.Sub(fpu.Add(float64(obj1.Shape.Circle.R), float64(obj2.Shape.Circle.R)), float64(v22))
+	v20 := fpu.F32(v6)
 	if v6 > 0.0 {
 		v7 := 1
 		var a1a float4
@@ -513,28 +517,29 @@ func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 int32) {
 				v7 = 0
 			}
 			if (byte(obj1.ObjClass)&6 == 0 || uint32(obj2.ObjFlags)&0x2000 != 0x2000) && v7 != 0 {
-				a1a.field_0 = v18.field_0 / float32(v22)
-				a1a.field_4 = v18.field_4 / float32(v22)
-				v15 := obj1.VelVec.X - obj2.VelVec.X
-				v17 := obj1.VelVec.Y - obj2.VelVec.Y
-				v23 := float32(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
+				a1a.field_0 = fpu.F32(fpu.Div(float64(v18.field_0), float64(v22)))
+				a1a.field_4 = fpu.F32(fpu.Div(float64(v18.field_4), float64(v22)))
+				v15 := fpu.F32(fpu.Sub(float64(obj1.VelVec.X), float64(obj2.VelVec.X)))
+				v17 := fpu.F32(fpu.Sub(float64(obj1.VelVec.Y), float64(obj2.VelVec.Y)))
+				v23 := fpu.F32(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
 				var v11 float64
-				if float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2)))) <= float64(v23) {
-					v11 = float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2))))
+				if nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2))) <= float64(v23) {
+					v11 = nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2)))
 				} else {
-					v11 = float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
+					v11 = nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1)))
 				}
-				v12 := float64(math.Float32frombits(uint32(dword_587000_292488)) * v20)
-				v21 := float32(-(v12 * float64(a1a.field_0)))
-				v24 := float32(-(v12 * float64(a1a.field_4)))
+				v12 := fpu.Mul(float64(math.Float32frombits(uint32(dword_587000_292488))), float64(v20))
+				v21 := fpu.F32(-fpu.Mul(v12, float64(a1a.field_0)))
+				v24 := fpu.F32(-fpu.Mul(v12, float64(a1a.field_4)))
 				if byte(obj1.ObjClass)&6 == 0 || byte(obj2.ObjClass)&6 == 0 {
+					const k07 = float32(0.7) // 0x583bd0 = 0x3f333333
 					v13 := float64(-a1a.field_4)
-					v14 := v13*float64(v15) + float64(v17)*float64(a1a.field_0)
-					v16 := float32(v14)
-					v21 = float32(float64(v21) - v14*v13*v11*0.69999999)
-					v24 = float32(float64(v24) - float64(v16)*v11*float64(a1a.field_0)*0.69999999)
+					v14 := fpu.Add(fpu.Mul(v13, float64(v15)), fpu.Mul(float64(v17), float64(a1a.field_0)))
+					v16 := fpu.F32(v14)
+					v21 = fpu.F32(fpu.Sub(float64(v21), fpu.Mul(fpu.Mul(fpu.Mul(v14, v13), v11), float64(k07))))
+					v24 = fpu.F32(fpu.Sub(float64(v24), fpu.Mul(fpu.Mul(fpu.Mul(float64(v16), v11), float64(a1a.field_0)), float64(k07))))
 				}
-				sub_548600((*nox_object_t)(p1), float32(v21), float32(v24))
+				sub_548600((*nox_object_t)(p1), v21, v24)
 			}
 			if uint32(obj1.ObjFlags)&0x8000000 != 0 {
 				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p1))
