@@ -450,12 +450,18 @@ MousePickup = Left
 		t.Fatalf("expected parse error from default.cfg, got %v", err)
 	}
 	// 6) nox_common_readcfgfile: missing file AND valid default.cfg -> reads default and writes nox.cfg.
-	diffWriteFile(t, filepath.Join(tmpDir, "default.cfg"), []byte("Version = 65540\n---\n"))
+	diffWriteFile(t, filepath.Join(tmpDir, "default.cfg"), []byte("Version = 65540\nFXVolume = 1000\nDialogVolume = 2000\nMusicVolume = 3000\n---\n"))
 	if err := nox_common_readcfgfile("missing.cfg", false); err != nil {
 		t.Fatalf("fallback default.cfg failed: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(tmpDir, "nox.cfg")); err != nil {
-		t.Fatalf("expected nox.cfg written on fallback: %v", err)
+	// The fallback writes nox.cfg before the audio device is opened.
+	if err := noxConfigRead("nox.cfg", false); err != nil {
+		t.Fatal(err)
+	}
+	for channel, want := range []int{1000, 2000, 3000} {
+		if got := configGetVolume(VolumeControl(channel)); got != want {
+			t.Errorf("volume %d after fallback = %d, want %d", channel, got, want)
+		}
 	}
 	_ = ifs.Open
 }

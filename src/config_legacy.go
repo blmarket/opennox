@@ -13,10 +13,10 @@ import (
 	"github.com/opennox/libs/ifs"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
-	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/common/interp"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -701,23 +701,20 @@ func writeConfigLegacyMain(sect *cfg.Section) {
 	}
 	sect.Set("InputSensitivity", strconv.FormatFloat(float64(noxClient.GetSensitivity()), 'g', -1, 32))
 
-	v := 0
-	if legacy.Sub_453070() == 1 {
-		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_127004())).Current >> 16)
+	// Before audio startup and in runs without a device, the mixer does
+	// not reflect the loaded settings. Keep those volumes across saves.
+	volume := func(channel VolumeControl, enabled int, timer unsafe.Pointer) string {
+		if audioDev == 0 {
+			return strconv.Itoa(configGetVolume(channel))
+		}
+		if enabled != 1 {
+			return "0"
+		}
+		return strconv.Itoa(int((*interp.Timer)(timer).Current >> 16))
 	}
-	sect.Set("FXVolume", strconv.Itoa(v))
-
-	v = 0
-	if legacy.Sub_44D990() == 1 {
-		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_122852())).Current >> 16)
-	}
-	sect.Set("DialogVolume", strconv.Itoa(v))
-
-	v = 0
-	if legacy.Sub_43DC30() == 1 {
-		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_93164())).Current >> 16)
-	}
-	sect.Set("MusicVolume", strconv.Itoa(v))
+	sect.Set("FXVolume", volume(VolumeFX, legacy.Sub_453070(), legacy.Get_dword_587000_127004()))
+	sect.Set("DialogVolume", volume(VolumeDialog, legacy.Sub_44D990(), legacy.Get_dword_587000_122852()))
+	sect.Set("MusicVolume", volume(VolumeMusic, legacy.Sub_43DC30(), legacy.Get_dword_587000_93164()))
 
 	sect.Set("LastServer", alloc.GoString((*byte)(memmap.PtrOff(0x5D4594, 806060))))
 	sect.Set("ServerName", sub_433890())
