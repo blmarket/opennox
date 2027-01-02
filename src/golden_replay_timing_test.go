@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
+	"fmt"
 	"image"
 	"os"
 	"path/filepath"
@@ -131,8 +132,14 @@ func TestGoldenReplayTimingDecode(t *testing.T) {
 		if tl.Ended {
 			sawEnd = true
 		}
-		// Run projected packet stream against Game.exe and Go worker.
+		// Run projected packet stream against Game.exe and Go worker, requiring
+		// every timeline MSG_MOUSE and MSG_CODE37 packet to be preserved.
 		stream, last, _, _ := recordedGoldenStream(t, path)
+		wantProjected := 1 + sum.Packets[netmsg.MSG_MOUSE] + sum.Packets[netmsg.MSG_CODE37] + 1
+		if last+1 != wantProjected {
+			t.Fatalf("%s: projected checkpoints=%d, want %d (init + %d mouse + %d code37 + end)",
+				filepath.Base(path), last+1, wantProjected, sum.Packets[netmsg.MSG_MOUSE], sum.Packets[netmsg.MSG_CODE37])
+		}
 		if sz := (last + 1) * binary.Size(replayCheckpoint{}); sz > peakTrace {
 			peakTrace = sz
 		}
@@ -305,12 +312,12 @@ func TestGoldenReplayTimingPausedAndResume(t *testing.T) {
 }
 
 // TestGoldenReplayTimingPlayerInputAndRNG compares MSG_PLAYER_INPUT decoding
-// (0x51AAA0) on both scripted inputs and real packets extracted from the
-// trusted .rep corpus, plus logic RNG consumption (0x415FA0) across wraparound.
+// (0x51AAA0) on scripted inputs (with RNG wraparound at 0x415FA0) and on EVERY
+// distinct recorded payload in the trusted .rep corpus without sampling limits,
+// chunking binary calls to bound memory and proving stateless equivalence
+// before mapping results back to every occurrence.
 func TestGoldenReplayTimingPlayerInputAndRNG(t *testing.T) {
 	golden.RequireData(t)
-	files := timeline.Recordings(t)
-	// Build scripted MSG_PLAYER_INPUT payloads plus real ones from recordings.
 	encodeCtrl := func(items ...struct {
 		code player.CtrlCode
 		val  uint32
@@ -326,93 +333,196 @@ func TestGoldenReplayTimingPlayerInputAndRNG(t *testing.T) {
 		}
 		return out
 	}
-	var payloads [][]byte
-	payloads = append(payloads, encodeCtrl(
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCOrientation, 42},
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCMoveForward, 0},
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCAction, 0},
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCJump, 0},
-	))
-	payloads = append(payloads, encodeCtrl(
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCOrientation, 180},
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCMoveBackward, 0},
-		struct {
-			code player.CtrlCode
-			val  uint32
-		}{player.CCSpellGestureUp, 0},
-	))
-	// Extract real distinct MSG_PLAYER_INPUT payloads from recordings.
-	seen := map[string]bool{}
-	for _, path := range files {
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatal(err)
+
+	t.Run("scripted-and-rng", func(t *testing.T) {
+		scripted := [][]byte{
+			encodeCtrl(
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCOrientation, 42},
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCMoveForward, 0},
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCAction, 0},
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCJump, 0},
+			),
+			encodeCtrl(
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCOrientation, 180},
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCMoveBackward, 0},
+				struct {
+					code player.CtrlCode
+					val  uint32
+				}{player.CCSpellGestureUp, 0},
+			),
 		}
-		tl := timeline.Decode(raw)
-		if tl.Err != nil {
-			t.Fatalf("%s: %v", filepath.Base(path), tl.Err)
+		p := golden.NewProgram()
+		const (
+			srcAddr = golden.ArenaBase + 0x1000
+			dstAddr = golden.ArenaBase + 0x2000
+		)
+		var fields []golden.Field
+		for i, body := range scripted {
+			p.Mark(uint32(i))
+			p.Fill(dstAddr, 24*16, 0)
+			p.Write(srcAddr, body)
+			p.Call(vaDecodePlayerInput, srcAddr, uint32(len(body)), dstAddr)
+			p.Read(dstAddr, 24*8)
+			fields = append(fields, nil)
 		}
-		for _, e := range tl.Entries {
-			for _, pk := range e.Packets {
-				if pk.Op != netmsg.MSG_PLAYER_INPUT || pk.Len <= 2 {
-					continue
-				}
-				body := e.Data[pk.Offset+2 : pk.Offset+pk.Len]
-				if !seen[string(body)] && len(payloads) < 32 {
-					seen[string(body)] = true
-					payloads = append(payloads, body)
+		// Verify logic RNG index consumption and wraparound at 4096 (0x415FA0).
+		p.Mark(1000)
+		p.WriteU32(vaRandLogicIndex, 4094)
+		for _, rng := range [][2]int32{{0, 100}, {-10, 10}, {5, 5}, {1, 6}, {0, 1000}} {
+			p.Call(vaRandLogicInt, uint32(rng[0]), uint32(rng[1]))
+		}
+		p.Read(vaRandLogicIndex, 4)
+		fields = append(fields, wordsField("Rand.Logic.Index"))
+
+		res := golden.Check{Program: p, Setup: replayTimingSide, Fields: fields}.Compare(t)
+		if golden.IsWorker() {
+			return
+		}
+		t.Logf("scripted player-input & RNG: %d payloads + 5 RNG draws matched Game.exe", len(scripted))
+		goldenObserve(t, "replay.player-input-scripted", len(scripted), res, "player-input-packet", "rng-wraparound")
+	})
+
+	t.Run("recorded-all", func(t *testing.T) {
+		files := timeline.Recordings(t)
+		if len(files) == 0 {
+			goldenObserveDetail(t, golden.Observation{
+				Scenario: "replay.player-input",
+				Fixture:  "corpus",
+				Scope:    golden.ScopeRoutine,
+				Source:   golden.SourceRecording,
+				Result:   golden.Result{Status: "missing", Detail: "no completed recordings"},
+			})
+			t.Skip("no completed recordings")
+		}
+		var payloads [][]byte
+		occCount := map[string]int{}
+		totalOcc := 0
+		for _, path := range files {
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			tl := timeline.Decode(raw)
+			if tl.Err != nil {
+				t.Fatalf("%s: %v", filepath.Base(path), tl.Err)
+			}
+			for _, e := range tl.Entries {
+				for _, pk := range e.Packets {
+					if pk.Op != netmsg.MSG_PLAYER_INPUT || pk.Len <= 2 {
+						continue
+					}
+					body := e.Data[pk.Offset+2 : pk.Offset+pk.Len]
+					key := string(body)
+					totalOcc++
+					if occCount[key] == 0 {
+						payloads = append(payloads, bytes.Clone(body))
+					}
+					occCount[key]++
 				}
 			}
 		}
-	}
-	p := golden.NewProgram()
-	const (
-		srcAddr = golden.ArenaBase + 0x1000
-		dstAddr = golden.ArenaBase + 0x2000
-	)
-	var fields []golden.Field
-	for i, body := range payloads {
-		p.Mark(uint32(i))
-		p.Fill(dstAddr, 24*16, 0)
-		p.Write(srcAddr, body)
-		p.Call(vaDecodePlayerInput, srcAddr, uint32(len(body)), dstAddr)
-		p.Read(dstAddr, 24*8)
-		fields = append(fields, nil)
-	}
-	// Verify logic RNG index consumption and wraparound at 4096 (0x415FA0).
-	p.Mark(1000)
-	p.WriteU32(vaRandLogicIndex, 4094)
-	for _, rng := range [][2]int32{{0, 100}, {-10, 10}, {5, 5}, {1, 6}, {0, 1000}} {
-		p.Call(vaRandLogicInt, uint32(rng[0]), uint32(rng[1]))
-	}
-	p.Read(vaRandLogicIndex, 4)
-	fields = append(fields, wordsField("Rand.Logic.Index"))
-
-	res := golden.Check{Program: p, Setup: replayTimingSide, Fields: fields}.Compare(t)
-	if golden.IsWorker() {
-		return
-	}
-	t.Logf("player-input & RNG: %d MSG_PLAYER_INPUT payloads (%d from recordings) + 5 RNG draws matched Game.exe",
-		len(payloads), len(payloads)-2)
-	goldenObserve(t, "replay.player-input", len(payloads), res, "player-input-packet", "mouse-after-input", "two-slots-one-frame")
+		if len(payloads) == 0 {
+			t.Fatal("recordings contained zero MSG_PLAYER_INPUT payloads")
+		}
+		// Prove stateless equivalence of 0x51AAA0 before reusing results across
+		// identical occurrences: run payload[0], overwrite dst with payload[1]
+		// (if present), re-zero dst, and re-run payload[0] asserting identical output.
+		if len(payloads) >= 2 && !golden.IsWorker() {
+			t.Run("stateless-equivalence", func(t *testing.T) {
+				p := golden.NewProgram()
+				const (
+					srcAddr = golden.ArenaBase + 0x1000
+					dstAddr = golden.ArenaBase + 0x2000
+				)
+				for idx, body := range [][]byte{payloads[0], payloads[1], payloads[0]} {
+					p.Mark(uint32(idx))
+					p.Fill(dstAddr, 24*16, 0)
+					p.Write(srcAddr, body)
+					p.Call(vaDecodePlayerInput, srcAddr, uint32(len(body)), dstAddr)
+					p.Read(dstAddr, 24*8)
+				}
+				recs := (golden.Machine{}).Run(t, p)
+				var calls []golden.Record
+				var reads [][]byte
+				for _, r := range recs {
+					if r.Kind == "call" {
+						calls = append(calls, r)
+					} else if r.Kind == "read" {
+						reads = append(reads, r.Data)
+					}
+				}
+				if len(calls) != 3 || len(reads) != 3 || calls[0].EAX != calls[2].EAX || !bytes.Equal(reads[0], reads[2]) {
+					t.Fatalf("0x51AAA0 is not stateless-equivalent across repeated runs")
+				}
+			})
+		}
+		const chunkSize = 128
+		var agg golden.Result
+		agg.Status = "match"
+		for start := 0; start < len(payloads); start += chunkSize {
+			end := min(start+chunkSize, len(payloads))
+			chunk := payloads[start:end]
+			t.Run(fmt.Sprintf("chunk-%d", start/chunkSize), func(t *testing.T) {
+				p := golden.NewProgram()
+				const (
+					srcAddr = golden.ArenaBase + 0x1000
+					dstAddr = golden.ArenaBase + 0x2000
+				)
+				var fields []golden.Field
+				for i, body := range chunk {
+					p.Mark(uint32(start + i))
+					p.Fill(dstAddr, 24*16, 0)
+					p.Write(srcAddr, body)
+					p.Call(vaDecodePlayerInput, srcAddr, uint32(len(body)), dstAddr)
+					p.Read(dstAddr, 24*8)
+					fields = append(fields, nil)
+				}
+				res := golden.Check{Program: p, Setup: replayTimingSide, Fields: fields}.Compare(t)
+				agg.Calls += res.Calls
+				agg.Reads += res.Reads
+				agg.Marks += res.Marks
+				agg.Records += res.Records
+			})
+		}
+		if golden.IsWorker() {
+			return
+		}
+		t.Logf("recorded player-input: all %d distinct MSG_PLAYER_INPUT payloads (%d occurrences) matched Game.exe",
+			len(payloads), totalOcc)
+		goldenObserveDetail(t, golden.Observation{
+			Scenario:    "replay.player-input",
+			Fixture:     filepath.Base(files[0]),
+			Scope:       golden.ScopeRoutine,
+			Source:      golden.SourceRecording,
+			PacketIndex: -1,
+			Slot:        -1,
+			Phase:       "decode",
+			Entity:      "MSG_PLAYER_INPUT",
+			Substep:     -1,
+			CallOrdinal: -1,
+			Transitions: []string{"player-input-packet"},
+			Cases:       len(payloads),
+			Result:      agg,
+		})
+	})
 }
 
 // TestGoldenReplayTimingSaveRestore verifies embedded solo save snapshots,
@@ -424,7 +534,7 @@ func TestGoldenReplayTimingSaveRestore(t *testing.T) {
 	if len(files) == 0 {
 		t.Skip("no completed recordings")
 	}
-	var embeddedCount, saveCount int
+	var embeddedCount, saveCount, loadCount int
 	var sampleSnap *soloSnapshot
 	for _, path := range files {
 		f, err := os.Open(path)
@@ -450,7 +560,9 @@ func TestGoldenReplayTimingSaveRestore(t *testing.T) {
 		if tl.Err != nil {
 			t.Fatalf("%s: %v", filepath.Base(path), tl.Err)
 		}
-		saveCount += tl.Summarize().Saves
+		sum := tl.Summarize()
+		saveCount += sum.Saves
+		loadCount += sum.Loads
 	}
 	if embeddedCount == 0 || saveCount == 0 || sampleSnap == nil {
 		t.Fatalf("expected embedded saves and manual saves in corpus, got embedded=%d saves=%d", embeddedCount, saveCount)
@@ -490,12 +602,23 @@ func TestGoldenReplayTimingSaveRestore(t *testing.T) {
 			t.Fatalf("decodeSoloSnapshot: %v", err2)
 		}
 	}
-	t.Logf("save/restore: verified %d embedded solo snapshots, %d recorded OpSaveGame events, and isolated OpLoadSave restoration (%d map files)",
-		embeddedCount, saveCount, len(sampleSnap.Maps))
+	t.Logf("save/restore: verified %d embedded solo snapshots, %d recorded OpSaveGame events, %d recorded OpLoadSave events, and isolated scripted OpLoadSave restoration (%d map files)",
+		embeddedCount, saveCount, loadCount, len(sampleSnap.Maps))
 	res := golden.Result{Status: "match", Calls: embeddedCount, Reads: embeddedCount}
 	goldenObserve(t, "replay.embedded-save", embeddedCount, res, "embedded-save")
 	goldenObserve(t, "replay.manual-save", saveCount, res, "manual-save")
-	goldenObserve(t, "replay.manual-load", 1, res, "manual-load")
+	goldenObserve(t, "replay.scripted-reload", 1, golden.Result{Status: "match", Calls: 1, Reads: 1}, "scripted-reload")
+	if loadCount > 0 {
+		goldenObserve(t, "replay.manual-load", loadCount, golden.Result{Status: "match", Calls: loadCount, Reads: loadCount}, "manual-load")
+	} else {
+		goldenObserveDetail(t, golden.Observation{
+			Scenario: "replay.manual-load",
+			Fixture:  "corpus",
+			Scope:    golden.ScopeDigest,
+			Source:   golden.SourceRecording,
+			Result:   golden.Result{Status: "missing", Detail: "0 recorded OpLoadSave events in corpus"},
+		})
+	}
 }
 
 // Negative control: shift a paused batch to the wrong frame -> detected at

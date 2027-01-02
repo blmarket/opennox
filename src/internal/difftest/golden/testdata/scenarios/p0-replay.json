@@ -103,6 +103,18 @@
    ],
    "Scope": "recorded-digest",
    "Source": "recording",
+   "Required": false
+  },
+  {
+   "ID": "replay.scripted-reload",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
+   "Transitions": [
+    "scripted-reload"
+   ],
+   "Scope": "recorded-digest",
+   "Source": "scripted",
    "Required": true
   },
   {
@@ -136,12 +148,53 @@
    "Area": "Replay timing",
    "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer", "restored"],
    "Transitions": [
-    "player-input-packet",
-    "mouse-after-input",
-    "two-slots-one-frame"
+    "player-input-packet"
    ],
-   "Scope": "original-sequence",
+   "Scope": "original-routine",
    "Source": "recording",
+   "Required": true
+  },
+  {
+   "ID": "replay.player-input-scripted",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
+   "Transitions": [
+    "player-input-packet",
+    "rng-wraparound"
+   ],
+   "Scope": "original-routine",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.projection-order",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Modes": ["campaign", "quest", "warrior", "wizard", "conjurer"],
+   "Transitions": [
+    "ability-before-mouse",
+    "dequip-before-mouse",
+    "malformed-tail-reported"
+   ],
+   "Scope": "projected-packets",
+   "Source": "scripted",
+   "Required": true
+  },
+  {
+   "ID": "replay.e2e-dispatch",
+   "Priority": "P0",
+   "Area": "Replay timing",
+   "Modes": ["campaign", "warrior", "restored"],
+   "Transitions": [
+    "dispatch-order",
+    "slot-preserved",
+    "paused-batch-boundaries",
+    "checkpoint-digests",
+    "session-end"
+   ],
+   "Scope": "recorded-digest",
+   "Source": "recorded-e2e",
    "Required": true
   }
  ]

@@ -143,8 +143,17 @@ func (s *Server) updateUnits() { // nox_xxx_updateUnits_51B100
 	s.updateUnitsAAA()
 	s.updateUnitsBBB()
 	s.updateUnitsCallUpdate()
+	if replayTrace != nil {
+		replayTrace.onAfterControl(s)
+	}
 	s.updateCollide()
+	if replayTrace != nil {
+		replayTrace.onAfterCollide(s)
+	}
 	s.updateUnitsCCC()
+	if replayTrace != nil {
+		replayTrace.onAfterCommit(s)
+	}
 	legacy.Nox_xxx_updateUnits_51B100_D()
 	legacy.Nox_xxx_decay_511750()
 	legacy.Nox_server_checkVictory_509A60()

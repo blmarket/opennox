@@ -126,6 +126,21 @@
    "Scope": "original-routine",
    "Source": "recording",
    "Required": true
+  },
+  {
+   "ID": "move.e2e-continuous",
+   "Priority": "P0",
+   "Area": "Movement",
+   "Modes": ["campaign", "warrior", "restored"],
+   "Transitions": [
+    "multi-tick-velocity",
+    "facing-at-decision",
+    "substep-integration",
+    "position-commit"
+   ],
+   "Scope": "original-sequence",
+   "Source": "recorded-e2e",
+   "Required": true
   }
  ]
 }

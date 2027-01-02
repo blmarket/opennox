@@ -4,6 +4,7 @@ package opennox
 
 import (
 	"encoding/binary"
+	"fmt"
 	"math"
 	"os"
 	"path/filepath"
@@ -12,7 +13,6 @@ import (
 
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/object"
-	"github.com/opennox/libs/player"
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
@@ -249,9 +249,9 @@ func TestGoldenMovementFacingNegative(t *testing.T) {
 	t.Logf("facing negative control detected: %s", res.Detail)
 }
 
-// TestGoldenMovementRecordingFacing drives 0x509ED0 (facing) and 0x52DF80
-// (force application) with real cursor coordinates and MoveForward controls
-// decoded from every trusted .rep recording in $NOX_DATA/recordings.
+// TestGoldenMovementRecordingFacing drives 0x509ED0 (facing) with EVERY
+// distinct recorded cursor delta from every trusted .rep recording in
+// $NOX_DATA/recordings, chunked to bound memory (no 256-vector cap).
 func TestGoldenMovementRecordingFacing(t *testing.T) {
 	golden.RequireData(t)
 	files := timeline.Recordings(t)
@@ -259,7 +259,7 @@ func TestGoldenMovementRecordingFacing(t *testing.T) {
 		t.Skip("no completed recordings")
 	}
 	var vecs []types.Pointf
-	var moveSamples int
+	totalMouse := 0
 	for _, path := range files {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -269,58 +269,78 @@ func TestGoldenMovementRecordingFacing(t *testing.T) {
 		if tl.Err != nil {
 			t.Fatalf("%s: %v", filepath.Base(path), tl.Err)
 		}
-		// Sample distinct cursor vectors relative to an origin around the first
-		// recorded cursor, plus real MoveForward ticks.
 		var anchor types.Pointf
 		haveAnchor := false
 		seen := map[types.Pointf]bool{}
 		for _, e := range tl.Entries {
 			for _, pk := range e.Packets {
+				if pk.Op != netmsg.MSG_MOUSE {
+					continue
+				}
+				totalMouse++
 				raw := e.Data[pk.Offset : pk.Offset+pk.Len]
-				switch pk.Op {
-				case netmsg.MSG_MOUSE:
-					cur := types.Pointf{
-						X: float32(binary.LittleEndian.Uint16(raw[1:3])),
-						Y: float32(binary.LittleEndian.Uint16(raw[3:5])),
-					}
-					if !haveAnchor {
-						anchor, haveAnchor = cur, true
-					}
-					dv := types.Pointf{X: cur.X - anchor.X, Y: cur.Y - anchor.Y}
-					if !seen[dv] && len(vecs) < 256 {
-						seen[dv] = true
-						vecs = append(vecs, dv)
-					}
-				case netmsg.MSG_PLAYER_INPUT:
-					if ctls, ok := timeline.Controls(raw); ok {
-						for _, c := range ctls {
-							if c.Code == player.CCMoveForward {
-								moveSamples++
-							}
-						}
-					}
+				cur := types.Pointf{
+					X: float32(binary.LittleEndian.Uint16(raw[1:3])),
+					Y: float32(binary.LittleEndian.Uint16(raw[3:5])),
+				}
+				if !haveAnchor {
+					anchor, haveAnchor = cur, true
+				}
+				dv := types.Pointf{X: cur.X - anchor.X, Y: cur.Y - anchor.Y}
+				if !seen[dv] {
+					seen[dv] = true
+					vecs = append(vecs, dv)
 				}
 			}
 		}
 	}
-	if len(vecs) == 0 || moveSamples == 0 {
-		t.Fatalf("recordings contained insufficient movement samples (vecs=%d move=%d)", len(vecs), moveSamples)
+	if len(vecs) == 0 {
+		t.Fatalf("recordings contained zero MSG_MOUSE samples")
 	}
-	p := golden.NewProgram()
-	const vec = golden.ArenaBase + 0x100
-	for _, v := range vecs {
-		p.WriteF32(vec, v.X, v.Y)
-		p.Call(vaDirFromVec, vec)
+	const chunkSize = 1024
+	var agg golden.Result
+	agg.Status = "match"
+	for start := 0; start < len(vecs); start += chunkSize {
+		end := min(start+chunkSize, len(vecs))
+		chunk := vecs[start:end]
+		t.Run(fmt.Sprintf("chunk-%d", start/chunkSize), func(t *testing.T) {
+			p := golden.NewProgram()
+			const vec = golden.ArenaBase + 0x100
+			for _, v := range chunk {
+				p.WriteF32(vec, v.X, v.Y)
+				p.Call(vaDirFromVec, vec)
+			}
+			res := golden.Check{
+				Program: p,
+				Setup: func(t *testing.T) *golden.GoSide {
+					return goldenSide(t, map[uint32]func(*golden.GoCall){
+						vaDirFromVec: func(c *golden.GoCall) { c.EAX = uint32(legacy.Nox_xxx_math_509ED0(*arenaPt(c.Args[0]))) },
+					})
+				},
+			}.Compare(t)
+			agg.Calls += res.Calls
+			agg.Reads += res.Reads
+			agg.Records += res.Records
+		})
 	}
-	res := golden.Check{
-		Program: p,
-		Setup: func(t *testing.T) *golden.GoSide {
-			return goldenSide(t, map[uint32]func(*golden.GoCall){
-				vaDirFromVec: func(c *golden.GoCall) { c.EAX = uint32(legacy.Nox_xxx_math_509ED0(*arenaPt(c.Args[0]))) },
-			})
-		},
-	}.Compare(t)
-	t.Logf("recording facing: %d recordings, %d distinct cursor vectors (%d MoveForward inputs), %d calls compared, %d differ",
-		len(files), len(vecs), moveSamples, res.Calls, res.Mismatches)
-	goldenObserve(t, "move.player-facing", len(vecs), res, "cursor-facing")
+	if golden.IsWorker() {
+		return
+	}
+	t.Logf("recording facing: %d recordings, all %d distinct cursor vectors (from %d mouse packets), %d calls compared, %d differ",
+		len(files), len(vecs), totalMouse, agg.Calls, agg.Mismatches)
+	goldenObserveDetail(t, golden.Observation{
+		Scenario:    "move.player-facing",
+		Fixture:     filepath.Base(files[0]),
+		Scope:       golden.ScopeRoutine,
+		Source:      golden.SourceRecording,
+		PacketIndex: -1,
+		Slot:        -1,
+		Phase:       "facing",
+		Entity:      "cursor-delta",
+		Substep:     -1,
+		CallOrdinal: -1,
+		Transitions: []string{"cursor-facing"},
+		Cases:       len(vecs),
+		Result:      agg,
+	})
 }

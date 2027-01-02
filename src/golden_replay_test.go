@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"image"
-	"io"
 	"log/slog"
 	"os"
 	"os/exec"
@@ -28,6 +27,7 @@ import (
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
 	codec "github.com/opennox/opennox/v1/internal/replay"
+	"github.com/opennox/opennox/v1/internal/replay/timeline"
 	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -184,40 +184,56 @@ func runGoReplay(t *testing.T, dir string) {
 	}
 }
 
+func runPlaybackWorker(t *testing.T, path string) {
+	t.Helper()
+	// Keep the client and renderer running without a display or live input.
+	newSeatSDL = func(_ *slog.Logger, _ string, sz image.Point) (seat.Seat, error) {
+		return newDiffMockSeat(sz), nil
+	}
+	var rec *playbackMusicRecorder
+	if musicPath := os.Getenv("NOX_PLAYBACK_MUSIC"); musicPath != "" {
+		rec = newPlaybackMusicRecorder()
+		defer func() {
+			music.SetTraceHook(nil)
+			data, err := json.Marshal(rec.finish())
+			if err != nil {
+				t.Errorf("marshal music trace: %v", err)
+				return
+			}
+			if err := os.WriteFile(musicPath, data, 0600); err != nil {
+				t.Errorf("write music trace: %v", err)
+			}
+		}()
+	}
+	var tr *replayTraceRecorder
+	if tracePath := os.Getenv("NOX_PLAYBACK_TRACE"); tracePath != "" {
+		tr = newReplayTraceRecorder()
+		replayTrace = tr
+		defer func() {
+			replayTrace = nil
+			if err := writeReplayE2ETrace(tracePath, tr.finish(replay.reachedEnd, replay.checked)); err != nil {
+				t.Errorf("write replay trace: %v", err)
+			}
+		}()
+	}
+	dir := t.TempDir()
+	if err := RunArgs([]string{"opennox", "-window", "-nolimit", "-config", filepath.Join(dir, "test.yml"), "-logs", dir, "-replay", path}); err != nil {
+		t.Fatal(err)
+	}
+	if !replay.reachedEnd {
+		t.Fatal("playback stopped before the recorded end marker")
+	}
+	if wantCount := os.Getenv("NOX_PLAYBACK_COUNT"); wantCount != "" && fmt.Sprint(replay.checked) != wantCount {
+		t.Fatalf("verified %d checkpoints, expected %s", replay.checked, wantCount)
+	}
+}
+
 // TestGoldenRecordings discovers only completed sessions. Never execute a
 // recording from an untrusted source: playback can run console commands.
 func TestGoldenRecordings(t *testing.T) {
 	golden.RequireData(t)
 	if path := os.Getenv("NOX_PLAYBACK_WORKER"); path != "" {
-		// Keep the client and renderer running without a display or live input.
-		newSeatSDL = func(_ *slog.Logger, _ string, sz image.Point) (seat.Seat, error) {
-			return newDiffMockSeat(sz), nil
-		}
-		var rec *playbackMusicRecorder
-		if tracePath := os.Getenv("NOX_PLAYBACK_MUSIC"); tracePath != "" {
-			rec = newPlaybackMusicRecorder()
-			defer func() {
-				music.SetTraceHook(nil)
-				data, err := json.Marshal(rec.finish())
-				if err != nil {
-					t.Errorf("marshal music trace: %v", err)
-					return
-				}
-				if err := os.WriteFile(tracePath, data, 0600); err != nil {
-					t.Errorf("write music trace: %v", err)
-				}
-			}()
-		}
-		dir := t.TempDir()
-		if err := RunArgs([]string{"opennox", "-window", "-nolimit", "-config", filepath.Join(dir, "test.yml"), "-logs", dir, "-replay", path}); err != nil {
-			t.Fatal(err)
-		}
-		if !replay.reachedEnd {
-			t.Fatal("playback stopped before the recorded end marker")
-		}
-		if fmt.Sprint(replay.checked) != os.Getenv("NOX_PLAYBACK_COUNT") {
-			t.Fatalf("verified %d checkpoints, expected %s", replay.checked, os.Getenv("NOX_PLAYBACK_COUNT"))
-		}
+		runPlaybackWorker(t, path)
 		return
 	}
 	root, err := filepath.Abs(os.Getenv("NOX_DATA"))
@@ -509,86 +525,188 @@ func comparePlaybackMusic(t *testing.T, tracePath string) {
 	t.Logf("matched %d music steps and %d stream actions against Game.exe: %+v", len(trace.Steps), len(trace.Actions), trace.Actions)
 }
 
-// The original driver has two player slots and a limited set of packet
-// handlers. Project supported messages onto slot zero in encounter order,
-// including multiple updates while paused. Never pass other opcodes to it.
-func recordedGoldenStream(t *testing.T, path string) ([]byte, int, int, bool) {
-	t.Helper()
-	f, err := os.Open(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer f.Close()
-	snap, err := readSoloSnapshot(f)
-	if err != nil {
-		t.Fatal(err)
-	}
-	r := codec.NewReader(f)
-	rng, err := r.ReadRandCounter()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opts, err := r.ReadPlayerOpts()
-	if err != nil {
-		t.Fatal(err)
+type projectionStats struct {
+	MousePackets         int
+	Code37Packets        int
+	ProjectedCheckpoints int
+	SkippedByOp          map[netmsg.Op]int
+}
+
+// projectGoldenStream projects a recording onto the original two-slot Game.exe
+// replay driver using timeline's validated packet boundaries. Only MSG_MOUSE
+// and MSG_CODE37 are emitted to the x86 driver; malformed tails are reported
+// with their exact entry index and byte offset instead of silently discarding
+// trailing packets.
+func projectGoldenStream(data []byte) ([]byte, int, int, bool, projectionStats, error) {
+	tl := timeline.Decode(data)
+	if tl.Err != nil {
+		return nil, 0, 0, false, projectionStats{}, fmt.Errorf("incomplete or invalid recording: %w", tl.Err)
 	}
 	var buf bytes.Buffer
 	w := codec.NewWriter(&buf)
-	if err := w.WriteRandCounter(rng); err != nil {
-		t.Fatal(err)
+	if err := w.WriteRandCounter(tl.RandCounter); err != nil {
+		return nil, 0, 0, false, projectionStats{}, err
 	}
-	if err := w.WritePlayerOpts(opts); err != nil {
-		t.Fatal(err)
+	if err := w.WritePlayerOpts(tl.PlayerOpts); err != nil {
+		return nil, 0, 0, false, projectionStats{}, err
 	}
+	stats := projectionStats{SkippedByOp: map[netmsg.Op]int{}}
 	last, count := 0, 0
-	write := func(ev codec.Event) {
+	write := func(ev codec.Event) error {
 		ev.Frame = uint32(last)
 		if err := w.Write(ev); err != nil {
-			t.Fatal(err)
+			return err
 		}
 		last++
+		return nil
 	}
-	var decoder netmsg.State
-	for {
-		ev, err := r.Next()
-		if err != nil {
-			t.Fatalf("incomplete recording: %v", err)
-		}
-		switch ev.Op {
+	for _, e := range tl.Entries {
+		switch e.Op {
 		case codec.OpInit:
-			if last != 0 || len(ev.MapName) > 80 {
-				t.Fatal("invalid map initialization")
+			if last != 0 || len(e.MapName) > 80 {
+				return nil, 0, 0, false, stats, fmt.Errorf("entry %d (frame %d): invalid map initialization %q", e.Index, e.Frame, e.MapName)
 			}
-			ev.Version = uint32(noxProtoVersionLegacy)
-			write(ev)
+			if err := write(codec.Event{Op: codec.OpInit, MapName: e.MapName, Version: uint32(noxProtoVersionLegacy)}); err != nil {
+				return nil, 0, 0, false, stats, err
+			}
 		case codec.OpMsg:
-			for data := ev.Data; len(data) > 0; {
-				op := netmsg.Op(data[0])
-				if op == netmsg.MSG_MOUSE && len(data) >= 5 {
-					write(codec.Event{Op: codec.OpMsg, Data: data[:5]})
-					data = data[5:]
-				} else if op == netmsg.MSG_CODE37 {
-					write(codec.Event{Op: codec.OpMsg, Data: data[:1]})
-					data = data[1:]
-				} else {
-					_, n, err := decoder.DecodeNext(data)
-					if err != nil || n <= 0 || n > len(data) {
-						break
+			if e.Unparsed > 0 {
+				off := e.Size - e.Unparsed
+				var op byte
+				if off >= 0 && off < len(e.Data) {
+					op = e.Data[off]
+				}
+				return nil, 0, 0, false, stats, fmt.Errorf("entry %d (frame %d, slot %d): malformed packet tail at byte offset %d (op=%#02x, %d unparsed bytes)", e.Index, e.Frame, e.Slot, off, op, e.Unparsed)
+			}
+			for _, pk := range e.Packets {
+				raw := e.Data[pk.Offset : pk.Offset+pk.Len]
+				switch pk.Op {
+				case netmsg.MSG_MOUSE:
+					if err := write(codec.Event{Op: codec.OpMsg, Data: raw}); err != nil {
+						return nil, 0, 0, false, stats, err
 					}
-					data = data[n:]
+					stats.MousePackets++
+				case netmsg.MSG_CODE37:
+					if err := write(codec.Event{Op: codec.OpMsg, Data: raw}); err != nil {
+						return nil, 0, 0, false, stats, err
+					}
+					stats.Code37Packets++
+				default:
+					stats.SkippedByOp[pk.Op]++
 				}
 			}
 		case codec.OpCheckpoint:
 			count++
 		case codec.OpFrame:
-			if last == 0 || (snap != nil && count == 0) {
-				t.Fatal("missing replay initialization or simulation checkpoints")
+			if last == 0 || (tl.Solo && count == 0) {
+				return nil, 0, 0, false, stats, fmt.Errorf("entry %d: missing replay initialization or simulation checkpoints", e.Index)
 			}
-			if _, err := r.PeekHeader(); err != io.EOF {
-				t.Fatal("trailing replay data")
+			if err := write(codec.Event{Op: codec.OpFrame}); err != nil {
+				return nil, 0, 0, false, stats, err
 			}
-			write(ev)
-			return buf.Bytes(), last - 1, count, snap != nil
+			stats.ProjectedCheckpoints = last
+			return buf.Bytes(), last - 1, count, tl.Solo, stats, nil
 		}
+	}
+	return nil, 0, 0, false, stats, fmt.Errorf("recording missing end marker")
+}
+
+// The original driver has two player slots and a limited set of packet
+// handlers. Project supported messages onto slot zero in encounter order,
+// including multiple updates while paused. Never pass other opcodes to it.
+func recordedGoldenStream(t *testing.T, path string) ([]byte, int, int, bool) {
+	t.Helper()
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stream, last, count, solo, stats, err := projectGoldenStream(raw)
+	if err != nil {
+		t.Fatalf("%s: %v", filepath.Base(path), err)
+	}
+	wantCheckpoints := 1 + stats.MousePackets + stats.Code37Packets + 1
+	if stats.ProjectedCheckpoints != wantCheckpoints || last+1 != wantCheckpoints {
+		t.Fatalf("%s: projected checkpoints=%d (last+1=%d), want %d (init + %d mouse + %d code37 + end)",
+			filepath.Base(path), stats.ProjectedCheckpoints, last+1, wantCheckpoints, stats.MousePackets, stats.Code37Packets)
+	}
+	return stream, last, count, solo
+}
+
+// TestGoldenProjectionPreservesMouseAfterCommands is an asset-free regression
+// test verifying that MSG_TRY_ABILITY and MSG_TRY_DEQUIP followed by MSG_MOUSE
+// in one OpMsg payload preserve every MSG_MOUSE packet, exclude unsupported
+// opcodes from the x86 replay driver, and report malformed tails with offsets.
+func TestGoldenProjectionPreservesMouseAfterCommands(t *testing.T) {
+	buildStream := func(msgs ...[]byte) []byte {
+		var buf bytes.Buffer
+		w := codec.NewWriter(&buf)
+		if err := w.WriteRandCounter(13); err != nil {
+			t.Fatal(err)
+		}
+		opts, err := (&PlayerOpts{Screen: image.Pt(800, 600)}).MarshalBinary()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := w.WritePlayerOpts(opts); err != nil {
+			t.Fatal(err)
+		}
+		if err := w.Write(codec.Event{Frame: 0, Op: codec.OpInit, MapName: "Estate.map\x00", Version: uint32(noxProtoVersionLegacy)}); err != nil {
+			t.Fatal(err)
+		}
+		for i, data := range msgs {
+			if err := w.Write(codec.Event{Frame: uint32(i + 1), Op: codec.OpMsg, PlayerInd: 31, Data: data}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := w.Write(codec.Event{Frame: uint32(len(msgs) + 1), Op: codec.OpFrame}); err != nil {
+			t.Fatal(err)
+		}
+		return buf.Bytes()
+	}
+	mouse := func(x, y uint16) []byte {
+		b := []byte{byte(netmsg.MSG_MOUSE)}
+		b = binary.LittleEndian.AppendUint16(b, x)
+		return binary.LittleEndian.AppendUint16(b, y)
+	}
+	abilityPlusMouse := append([]byte{byte(netmsg.MSG_TRY_ABILITY), 1}, mouse(111, 222)...)
+	dequipPlusMouse := append([]byte{byte(netmsg.MSG_TRY_DEQUIP), 0x05, 0x00}, mouse(333, 444)...)
+	combined := append(append([]byte{byte(netmsg.MSG_TRY_ABILITY), 2}, mouse(555, 666)...),
+		append([]byte{byte(netmsg.MSG_TRY_DEQUIP), 0x07, 0x00}, mouse(777, 888)...)...)
+
+	raw := buildStream(abilityPlusMouse, dequipPlusMouse, combined)
+	stream, last, _, _, stats, err := projectGoldenStream(raw)
+	if err != nil {
+		t.Fatalf("projectGoldenStream: %v", err)
+	}
+	if stats.MousePackets != 4 || stats.ProjectedCheckpoints != 6 || last != 5 {
+		t.Fatalf("unexpected projection stats: %+v last=%d (want 4 mouse packets, 6 checkpoints)", stats, last)
+	}
+	if stats.SkippedByOp[netmsg.MSG_TRY_ABILITY] != 2 || stats.SkippedByOp[netmsg.MSG_TRY_DEQUIP] != 2 {
+		t.Fatalf("unexpected skipped ops: %+v", stats.SkippedByOp)
+	}
+	// Verify projected stream contains ONLY init, MSG_MOUSE, and end (no unsupported opcodes).
+	ptl := timeline.Decode(stream)
+	if ptl.Err != nil || !ptl.Ended {
+		t.Fatalf("projected stream decode failed: %v", ptl.Err)
+	}
+	for _, e := range ptl.Entries {
+		if e.Op == codec.OpMsg {
+			for _, pk := range e.Packets {
+				if pk.Op != netmsg.MSG_MOUSE && pk.Op != netmsg.MSG_CODE37 {
+					t.Fatalf("unsupported opcode %v leaked into projected stream", pk.Op)
+				}
+			}
+		}
+	}
+	// Malformed tail after a valid mouse packet must fail with the exact byte offset (5).
+	badRaw := buildStream(append(mouse(10, 20), 0xfe, 1, 2))
+	if _, _, _, _, _, err := projectGoldenStream(badRaw); err == nil || !strings.Contains(err.Error(), "offset 5") {
+		t.Fatalf("malformed tail did not report byte offset 5: %v", err)
+	}
+	// When Game.exe assets are available, verify the projected stream end-to-end.
+	if os.Getenv("NOX_DATA") != "" {
+		compareGoldenStream(t, stream, last)
+		goldenObserve(t, "replay.projection-order", 3, golden.Result{Status: "match", Calls: last + 1, Reads: last + 1},
+			"ability-before-mouse", "dequip-before-mouse", "malformed-tail-reported")
 	}
 }

@@ -59,9 +59,13 @@ func (s *Server) onPacketRaw(pli ntype.PlayerInd, data []byte) bool {
 	if u == nil {
 		return true
 	}
+	off := 0
 	for len(data) > 0 {
 		op = netmsg.Op(data[0])
 		n, ok := s.onPacketOp(pli, op, data, pl, u)
+		if replayTrace != nil {
+			replayTrace.onPacket(s, pli, op, off, n, ok)
+		}
 		if !ok {
 			netstr.Log.Printf("SERVER: ERR: op=%d (%s) [%d:???]\n%02x %x", int(op), op.String(), op.Len(), data[0], data[1:])
 			return false
@@ -73,6 +77,7 @@ func (s *Server) onPacketRaw(pli ntype.PlayerInd, data []byte) bool {
 			panic(fmt.Errorf("incorrect length returned for op: %v", op))
 		}
 		data = data[n:]
+		off += n
 	}
 	pl.Frame3596 = s.Frame()
 	return true

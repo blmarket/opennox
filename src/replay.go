@@ -218,6 +218,9 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 	for {
 		hdr, err := replay.reader.PeekHeader()
 		if errors.Is(err, io.EOF) {
+			if replayTrace != nil {
+				replayTrace.onEOF(s, a1)
+			}
 			replayLog.Printf("end of replay at frame %d", s.Frame())
 			s.nox_xxx_replayStopReadMB_4D3530()
 			nox_game_exit_xxx2()
@@ -263,9 +266,18 @@ func (s *Server) nox_xxx_replayTickMB(a1 bool) error {
 		if err != nil {
 			return err
 		}
+		if replayTrace != nil {
+			replayTrace.onOp(s, a1, ev)
+		}
 		switch ev.Op {
 		case replaycodec.OpMsg:
+			if replayTrace != nil {
+				replayTrace.inMsg = true
+			}
 			s.onPacket(ntype.PlayerInd(ev.PlayerInd), ev.Data)
+			if replayTrace != nil {
+				replayTrace.inMsg = false
+			}
 		case replaycodec.OpInit:
 			s.nox_xxx_gameSetMapPath_409D70(strings.TrimSuffix(ev.MapName, "\x00"))
 			if (ev.Version&0xFF0000) != 0x10000 && !(replay.soloPlayback && ev.Version == uint32(noxProtoVersionHighRes)) {

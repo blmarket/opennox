@@ -1398,12 +1398,26 @@ func (obj *Object) UpdateCollider(pos types.Pointf) {
 		obj.CollideP1 = pos
 		obj.CollideP2 = pos
 	case ShapeKindCircle:
-		r := types.Ptf(sh.Circle.R, sh.Circle.R)
-		obj.CollideP1 = pos.Sub(r)
-		obj.CollideP2 = pos.Add(r)
+		// Match Game.exe 0x4E7290 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+		r := float64(sh.Circle.R)
+		obj.CollideP1 = types.Pointf{
+			X: fpu.F32(fpu.Sub(float64(pos.X), r)),
+			Y: fpu.F32(fpu.Sub(float64(pos.Y), r)),
+		}
+		obj.CollideP2 = types.Pointf{
+			X: fpu.F32(fpu.Add(r, float64(pos.X))),
+			Y: fpu.F32(fpu.Add(r, float64(pos.Y))),
+		}
 	case ShapeKindBox:
-		obj.CollideP1 = pos.Add(types.Ptf(sh.Box.LeftBottom2, sh.Box.LeftBottom))
-		obj.CollideP2 = pos.Add(types.Ptf(sh.Box.RightTop, sh.Box.RightTop2))
+		// Match Game.exe 0x4E7290 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+		obj.CollideP1 = types.Pointf{
+			X: fpu.F32(fpu.Add(float64(sh.Box.LeftBottom2), float64(pos.X))),
+			Y: fpu.F32(fpu.Add(float64(sh.Box.LeftBottom), float64(pos.Y))),
+		}
+		obj.CollideP2 = types.Pointf{
+			X: fpu.F32(fpu.Add(float64(sh.Box.RightTop), float64(pos.X))),
+			Y: fpu.F32(fpu.Add(float64(sh.Box.RightTop2), float64(pos.Y))),
+		}
 	}
 }
 

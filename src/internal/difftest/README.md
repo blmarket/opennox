@@ -257,9 +257,24 @@ No generated state or `.state` expectations are stored; all expectations are
 computed live from `Game.exe` during test execution.
 [TestGoldenZCoverage](../../golden_zz_coverage_test.go) joins executed
 observations with the manifest, separates comparison scopes
-(`original-sequence`, `original-routine`, `projected-packets`,
-`recorded-digest`) and fails when the full golden suite runs with zero
-comparisons or missing transitions for any required P0 scenario.
+(`original-world-tick`, `original-sequence`, `original-routine`,
+`projected-packets`, `recorded-digest`) and sources (`recorded-e2e`,
+`generated-e2e`, `recording`, `scripted`), prints per-opcode and per-control
+accounting (keeping protocol acknowledgements such as `MSG_IMPORTANT_ACK`
+outside gameplay totals and never summing overlapping scopes), reports missing
+fixtures explicitly, and fails when the full golden suite runs with zero
+comparisons or missing transitions for any required supported scenario—even if
+the observation list is empty.
+
+Run end-to-end replay verification (3 fresh runs to confirm deterministic
+coverage and outcomes):
+
+```sh
+export NOX_DATA=/abs/path/to/Nox GOARCH=386 CGO_ENABLED=1
+for run in 1 2 3; do
+  go test -count=1 -v -run '^TestGoldenReplayE2E' . || exit 1
+done
+```
 
 Run the focused P0 suite (and verify repeatability across fresh processes):
 
@@ -324,6 +339,36 @@ go test -count=1 ./...
        `nox_xxx_playerDecrementHPMana_4E20F0` (`0x4E20F0`): match x87 53-bit
        chop armor damage reduction and fractional HP remainder (preventing a
        1-HP over-damage divergence at armor ratings such as 15%, 20%, and 30%).
+    8. `(*Object).UpdateCollider` (`0x4E7290`, `nox_xxx_objectUnkUpdateCoords_4E7290`):
+       matches x87 53-bit chop precision when computing `CollideP1`/`CollideP2`
+       for circle and box shapes (discovered by `TestGoldenReplayE2E` on
+       `war05b.map` frames 540, 2142, 2349, and 2433).
+* **End-to-end replay movement comparison (`TestGoldenReplayE2E`)**:
+  * Runs each trusted completed recording once through the headless OpenNox
+    client/server with passive trace hooks (`replay_trace.go`, inactive during
+    normal play), verifying unchanged checkpoint digests, music output, and
+    exact dispatch order/slot/byte-range/pause-boundary equivalence against
+    `timeline.Decode`.
+  * Projects every timeline `MSG_MOUSE` and `MSG_CODE37` packet using
+    validated packet boundaries (preserving mouse updates following
+    `MSG_TRY_ABILITY` and `MSG_TRY_DEQUIP`, with asset-free regression tests in
+    `TestGoldenProjectionPreservesMouseAfterCommands` and
+    `TestGoldenReplayDispatchNegative`).
+  * Verifies all distinct `MSG_PLAYER_INPUT` payloads against `0x51AAA0` and
+    all real decision-point `(cursor - playerPos)` facing vectors against
+    `0x509ED0` in bounded chunks without sampling caps.
+  * Executes continuous carried-state movement intervals against `Game.exe`
+    (`0x51AAA0`, `0x4FA020`, `0x5486D0`, 5× `0x5118A0(0.2)`, 5× `0x548B60`,
+    `0x509ED0`) with real solid map walls loaded via `0x410250` and cross-checks
+    every tick bit-for-bit against the live E2E playback trace.
+  * **Harness-supplied phases (explicitly documented)**: `unitUpdatePlayerImplA`
+    movement force (`SinCosDir(dir2) * speed` and walk/run 100px check),
+    `unitUpdatePlayerImplB` control-to-state/direction dispatch, and
+    `updateUnitsCCC` pending-position commit (`PrevPos=PosVec`, `PosVec=NewPos`,
+    `ForceVec=0`, `Direction1=Direction2`, `SpeedCur` reset). Intervals close
+    cleanly on combat, abilities, buffs, vertical motion, entity collisions,
+    script/cutscene `FlagNoUpdate` locks, or non-movement packets, with every
+    break reason counted in the summary.
 * **Justified normalizations**:
   * Process-local function/descriptor pointers in `server.Object` (`+688..+764`
     via `callbackMask`) and heap-allocated pool pointers (`SaveRet`/`RegArg`

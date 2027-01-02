@@ -147,7 +147,7 @@ func goldenObserve(t *testing.T, scenario string, cases int, res golden.Result, 
 	if golden.IsWorker() {
 		return
 	}
-	if res.Calls+res.Reads == 0 {
+	if res.Status != "missing" && res.Calls+res.Reads == 0 {
 		t.Fatalf("scenario %s: zero comparisons", scenario)
 	}
 	scen, err := golden.Scenarios()
@@ -156,9 +156,44 @@ func goldenObserve(t *testing.T, scenario string, cases int, res golden.Result, 
 	}
 	for _, s := range scen {
 		if s.ID == scenario {
-			golden.Observe(golden.Observation{Scenario: scenario, Test: t.Name(), Scope: s.Scope, Source: s.Source, Transitions: transitions, Cases: cases, Result: res})
+			golden.Observe(golden.Observation{
+				Scenario:    scenario,
+				Test:        t.Name(),
+				Fixture:     t.Name(),
+				Scope:       s.Scope,
+				Source:      s.Source,
+				PacketIndex: -1,
+				Slot:        -1,
+				Phase:       "compare",
+				Entity:      t.Name(),
+				Substep:     -1,
+				CallOrdinal: -1,
+				Transitions: transitions,
+				Cases:       cases,
+				Result:      res,
+			})
 			return
 		}
 	}
 	t.Fatalf("unknown scenario %q", scenario)
+}
+
+// goldenObserveDetail records a rich observation with full provenance
+// (fixture, source, scope, map generation, frame, batch, event/packet index,
+// slot, phase, entity, substep, call ordinal, rejections and dependencies).
+func goldenObserveDetail(t *testing.T, obs golden.Observation) {
+	t.Helper()
+	if golden.IsWorker() {
+		return
+	}
+	if obs.Test == "" {
+		obs.Test = t.Name()
+	}
+	if obs.Fixture == "" {
+		obs.Fixture = t.Name()
+	}
+	if obs.Result.Status != "missing" && obs.Result.Calls+obs.Result.Reads == 0 {
+		t.Fatalf("scenario %s: zero comparisons", obs.Scenario)
+	}
+	golden.Observe(obs)
 }

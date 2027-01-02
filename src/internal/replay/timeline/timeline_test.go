@@ -136,4 +136,14 @@ func TestSplitPacketsUnparsed(t *testing.T) {
 	if p, rest := SplitPackets(mouse(1, 1)[:3]); len(p) != 0 || rest != 3 {
 		t.Fatalf("truncated: %+v %d", p, rest)
 	}
+	// Regression: MSG_TRY_ABILITY followed by MSG_MOUSE in one message.
+	abilMouse := append([]byte{byte(netmsg.MSG_TRY_ABILITY), 3}, mouse(123, 456)...)
+	if p, rest := SplitPackets(abilMouse); rest != 0 || len(p) != 2 || p[0].Op != netmsg.MSG_TRY_ABILITY || p[1].Op != netmsg.MSG_MOUSE || p[1].Offset != 2 || p[1].Len != 5 {
+		t.Fatalf("ability+mouse: %+v rest=%d", p, rest)
+	}
+	// Regression: MSG_TRY_DEQUIP followed by MSG_MOUSE in one message.
+	dequipMouse := append([]byte{byte(netmsg.MSG_TRY_DEQUIP), 0x10, 0x00}, mouse(789, 101)...)
+	if p, rest := SplitPackets(dequipMouse); rest != 0 || len(p) != 2 || p[0].Op != netmsg.MSG_TRY_DEQUIP || p[1].Op != netmsg.MSG_MOUSE || p[1].Offset != 3 || p[1].Len != 5 {
+		t.Fatalf("dequip+mouse: %+v rest=%d", p, rest)
+	}
 }

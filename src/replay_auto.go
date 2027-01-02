@@ -95,6 +95,9 @@ func (s *Server) checkReplayState() {
 			replay.err = err
 			nox_exit(1)
 		}
+		if replayTrace != nil {
+			replayTrace.onCheckpoint(s, replay.checked, ev.Digest)
+		}
 		replay.checked++
 	}
 }
@@ -112,5 +115,8 @@ func consumeQuestShutdown(frame uint32) bool {
 		return false
 	}
 	_, err = replay.reader.Next()
+	if err == nil && replayTrace != nil {
+		replayTrace.onQuestShutdown(noxServer)
+	}
 	return err == nil
 }

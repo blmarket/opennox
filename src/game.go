@@ -1431,6 +1431,9 @@ func (s *Server) nox_xxx_netlist_4DEB50() {
 		return
 	}
 	if noxflags.HasEngine(noxflags.EngineReplayRead) {
+		if replayTrace != nil {
+			replayTrace.onBeforeDispatch(s)
+		}
 		s.nox_xxx_replayTickMB_4D3580_net_playback(false)
 		s.NetList.ResetByInd(server.HostPlayerIndex, netlist.Kind0)
 	} else if !isDedicatedServer {
