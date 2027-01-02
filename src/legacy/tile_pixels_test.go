@@ -113,3 +113,29 @@ func TestSignedEdgeSize(t *testing.T) {
 		t.Fatal("edge outside the mapped tables")
 	}
 }
+
+func TestClearMissingFloorTiles(t *testing.T) {
+	const pitch = 96 * 2
+	const size = 92 * pitch
+	for _, start := range []int{0, size - 23*pitch - 42} {
+		for flags := byte(0); flags <= 3; flags++ {
+			buf := tilePixels(bytes.Repeat([]byte{0xab}, size))
+			want := bytes.Clone(buf)
+			// Use the flat renderer as a reference, then wrap its output.
+			flat := bytes.Clone(buf)
+			if flags&1 == 0 {
+				flatTile(flat[23*2:], nil, pitch, 0)
+			}
+			if flags&2 == 0 {
+				flatTile(flat[23*pitch:], nil, pitch, 0)
+			}
+			for i, v := range flat {
+				want[(start+i)%size] = v
+			}
+			buf.clearMissingTiles(flags, start, pitch)
+			if !bytes.Equal(buf, want) {
+				t.Errorf("incorrect floor pixels at start %d, flags %d", start, flags)
+			}
+		}
+	}
+}

@@ -127,6 +127,30 @@ func (s *serverArmor) Sub_415E40(bit uint32) string {
 	return ""
 }
 
+func (s *serverArmor) InitDefaults() {
+	s.table = armorTable
+}
+
+func (s *serverArmor) TableLen() int {
+	return len(s.table)
+}
+
+func (s *serverArmor) TableIndex(typ int) int {
+	if typ == 0 {
+		return -1
+	}
+	for i := range s.table {
+		if s.table[i].TypeInd == typ {
+			return i
+		}
+	}
+	return -1
+}
+
+func (s *serverArmor) TypeIndPtr(i int) *int {
+	return &s.table[i].TypeInd
+}
+
 func (s *serverArmor) Sub_415B60(obj *Object) string {
 	for i := range s.table {
 		it := &s.table[i]

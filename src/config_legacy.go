@@ -57,6 +57,16 @@ func nox_common_readcfgfile(path string, skip bool) error {
 	}
 	err := noxConfigRead(path, skip)
 	if err == nil {
+		// A saved config can contain MousePickup but no controls. Recover
+		// only missing bindings, leaving custom layouts and settings intact.
+		if path == "nox.cfg" && c.ctrl.bindings == nil {
+			pickup := legacy.Nox_client_mousePriKey_430AF0()
+			err := noxConfigRead("default.cfg", true)
+			legacy.Sub_430AA0(pickup)
+			if err != nil {
+				configLog.Printf("cannot restore default controls: %v", err)
+			}
+		}
 		return nil
 	} else if !os.IsNotExist(err) {
 		return err

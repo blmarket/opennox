@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unsafe"
 
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/object"
@@ -40,6 +41,17 @@ const (
 	vaDamageArmor     = 0x4E1500 // nox_xxx_damageArmor_4E1500
 	vaDurabilityTier  = 0x57B190 // sub_57B190
 	vaDeletedList     = 0x752928 // s.Objs.DeletedList
+	vaRecalcArmor     = 0x53E300 // nox_xxx_recalculateArmorVal_53E300
+	vaDamageItems     = 0x4E2180 // nox_xxx_playerDamageItems_4E2180
+	vaCalcBoltDamage  = 0x4EF1E0 // nox_xxx_calcBoltDamage_4EF1E0
+	vaSetSecWeapon    = 0x53AB90 // sub_53AB90
+	vaPlayerEquipWep  = 0x53A420 // nox_xxx_playerEquipWeapon_53A420
+	vaPlayerDequipWep = 0x53A140 // nox_xxx_playerDequipWeapon_53A140
+	vaPlayerEquipArm  = 0x53E650 // nox_xxx_playerEquipArmor_53E650
+	vaPlayerDequipArm = 0x53E430 // sub_53E430
+	vaWepModHead      = 0x611C64 // s.Modif.Dword_5d4594_251600
+	vaArmModHead      = 0x611C6C // s.Modif.Dword_5d4594_251608
+	vaArcherBoltType  = 0x75339C // cached ArcherBolt type ID in 0x4EF1E0
 )
 
 // Player fixture: the unit's update data and player record live in the
@@ -249,8 +261,44 @@ func invSide(t *testing.T) *golden.GoSide {
 		vaDurabilityTier: func(c *golden.GoCall) {
 			c.EAX = uint32(legacy.GoldenDurabilityTier_57B190(uint16(c.Args[0]), uint16(c.Args[1])))
 		},
+		vaRecalcArmor: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenRecalcArmor_53E300(arenaObj(c.Args[0])))
+		},
+		vaDamageItems: func(c *golden.GoCall) {
+			u := attachArenaServer(arenaObj(c.Args[0]))
+			for it := u.InvFirstItem; it != nil; it = it.InvNextItem {
+				attachArenaServer(it)
+				if it.Damage == nil {
+					it.Damage = server.DefaultDamage
+				}
+			}
+			legacy.GoldenDamageItems_4E2180(u, attachArenaServer(arenaObj(c.Args[1])), attachArenaServer(arenaObj(c.Args[2])), int32(c.Args[3]), int32(c.Args[4]))
+		},
+		vaCalcBoltDamage: func(c *golden.GoCall) {
+			mod := (*server.Modifier)(unsafe.Pointer(uintptr(c.Args[1])))
+			c.ST0 = legacy.GoldenCalcBoltDamage_4EF1E0(int32(c.Args[0]), mod)
+		},
+		vaSetSecWeapon: func(c *golden.GoCall) {
+			legacy.GoldenSetSecondaryWeapon_53AB90(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
+		},
+		vaPlayerEquipWep: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerEquipWeapon_53A420(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerDequipWep: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerDequipWeapon_53A140(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerEquipArm: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerEquipArmor_53E650(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerDequipArm: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerDequipArmor_53E430(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
 	})
-	side.Globals = append(side.Globals, golden.Var(vaDeletedList, &noxServer.Objs.DeletedList))
+	side.Globals = append(side.Globals,
+		golden.Var(vaDeletedList, &noxServer.Objs.DeletedList),
+		golden.Var(vaWepModHead, &noxServer.Modif.Dword_5d4594_251600),
+		golden.Var(vaArmModHead, &noxServer.Modif.Dword_5d4594_251608),
+	)
 	return side
 }
 
@@ -921,4 +969,140 @@ func TestGoldenInventoryDurabilityNegative(t *testing.T) {
 		t.Fatalf("expected mismatch on sword.DurCur/Prev, got %s: %s", res.Status, res.Detail)
 	}
 	t.Logf("durability negative control detected: %s", res.Detail)
+}
+
+// TestGoldenInventoryPlayerEquipAndArmor compares real player armor rating
+// summation (0x53E300), proportional multi-piece armor durability damage
+// (0x4E2180), weapon strength-scaled damage (0x4EF1E0), player weapon/armor
+// equip & dequip (0x53A420/0x53A140/0x53E650/0x53E430) with class/strength
+// checks, and secondary weapon selection (0x53AB90) against Game.exe.
+func TestGoldenInventoryPlayerEquipAndArmor(t *testing.T) {
+	golden.RequireData(t)
+	const (
+		modArm1  = golden.ArenaBase + 0x15000
+		modArm2  = golden.ArenaBase + 0x15100
+		modArm3  = golden.ArenaBase + 0x15200
+		modWep1  = golden.ArenaBase + 0x15300
+		modWep2  = golden.ArenaBase + 0x15400
+		zeroInit = golden.ArenaBase + 0x15500
+		hpArm1   = golden.ArenaBase + 0x15600
+		hpArm2   = golden.ArenaBase + 0x15640
+		hpArm3   = golden.ArenaBase + 0x15680
+		udArm1   = golden.ArenaBase + 0x15700
+		udArm2   = golden.ArenaBase + 0x15740
+		udArm3   = golden.ArenaBase + 0x15780
+	)
+	ip := newInvProgram(
+		invFixture{name: "player", class: object.ClassPlayer, flags: object.FlagActive, capacity: 200},
+		invFixture{name: "helm", class: invClassArmor, subclass: 0x01, flags: object.FlagActive, typ: 301, weight: 8},
+		invFixture{name: "plate", class: invClassArmor, subclass: 0x04, flags: object.FlagActive, typ: 302, weight: 20},
+		invFixture{name: "shield", class: invClassArmor, subclass: 0x02, flags: object.FlagActive, typ: 303, weight: 12},
+		invFixture{name: "sword", class: invClassWeapon, subclass: 0x10, flags: object.FlagActive, typ: 401, weight: 10},
+		invFixture{name: "warhammer", class: invClassWeapon, subclass: 0x20, flags: object.FlagActive, typ: 402, weight: 18},
+	)
+	ip.linkPlayer(0, 500)
+	// Player class = Warrior (0) at Info offset 2238 (+0x8be?), Strength = 75 at Info.Field2239 (+2239 = 0x8bf).
+	// Wait: Info() starts at Player+2072; Class is +2238 (2072+166), Strength Field2239 is +2239 (2072+167).
+	ip.p.Write(invPlayerRec+2238, []byte{0, 75}) // Warrior, Strength=75
+	ip.p.Write(invPlayerRec+0x810, []byte{0})    // PlayerInd = 0
+	ip.p.WriteU32(invPlayerRec+0x808, invObjAddr(0))
+	ip.p.WriteU32(vaArcherBoltType, 9999)
+
+	// Populate armor & weapon Modifier definitions in shared arena.
+	writeMod := func(addr, next uint32, typ uint32, reqStr uint16, classes byte, coeffOrArmor float32, dmgMin uint16) {
+		ip.p.Fill(addr, 88, 0)
+		ip.p.WriteU32(addr+4, typ)
+		var b [4]byte
+		binary.LittleEndian.PutUint16(b[0:2], reqStr)
+		b[2] = classes
+		ip.p.Write(addr+60, b[:])
+		ip.p.WriteF32(addr+64, coeffOrArmor)
+		var dm [2]byte
+		binary.LittleEndian.PutUint16(dm[:], dmgMin)
+		ip.p.Write(addr+72, dm[:])
+		ip.p.WriteU32(addr+80, next)
+	}
+	writeMod(modArm1, modArm2, 301, 20, 0x07, 0.15, 0)  // helm: 0.15 armor
+	writeMod(modArm2, modArm3, 302, 40, 0x01, 0.35, 0)  // plate: 0.35 armor (warrior only)
+	writeMod(modArm3, 0, 303, 30, 0x01, 0.20, 0)        // shield: 0.20 armor
+	writeMod(modWep1, modWep2, 401, 30, 0x01, 0.35, 18) // sword: req 30, coeff 0.35, min 18
+	writeMod(modWep2, 0, 402, 85, 0x01, 0.75, 35)       // warhammer: req 85 (too heavy for str 75!), coeff 0.75, min 35
+	ip.p.WriteU32(vaArmModHead, modArm1)
+	ip.p.WriteU32(vaWepModHead, modWep1)
+
+	ip.p.Fill(zeroInit, 64, 0)
+	setupItem := func(idx int, hpAddr, udAddr uint32, cur uint16) {
+		ip.p.WriteU32(invObjAddr(idx)+692, zeroInit)
+		if hpAddr != 0 {
+			ip.p.WriteU32(hpAddr, uint32(cur)|(uint32(cur)<<16), uint32(cur), 0, 0, 0)
+			ip.p.WriteU32(invObjAddr(idx)+556, hpAddr)
+			ip.p.Fill(udAddr, 16, 0)
+			ip.p.WriteU32(invObjAddr(idx)+748, udAddr)
+			ip.p.Only(golden.Original)
+			ip.p.WriteU32(invObjAddr(idx)+716, 0x4E0B30) // DefaultDamage
+			ip.p.Only(golden.Both)
+		}
+	}
+	setupItem(1, hpArm1, udArm1, 20)
+	setupItem(2, hpArm2, udArm2, 30)
+	setupItem(3, hpArm3, udArm3, 25)
+	setupItem(4, 0, 0, 0)
+	setupItem(5, 0, 0, 0)
+
+	pl := invObjAddr(0)
+	helm, plate, shield, sword, hammer := invObjAddr(1), invObjAddr(2), invObjAddr(3), invObjAddr(4), invObjAddr(5)
+	for _, it := range []uint32{helm, plate, shield, sword, hammer} {
+		ip.p.CallVoid(vaInvPut, pl, it, 0)
+	}
+
+	// Mark 0: Equip helm, plate, shield (a3=0, a4=0 so no net/audio side effects) and recalculate armor rating.
+	ip.p.Mark(0)
+	ip.p.Call(vaPlayerEquipArm, pl, helm, 0, 0)
+	ip.p.Call(vaPlayerEquipArm, pl, plate, 0, 0)
+	ip.p.Call(vaPlayerEquipArm, pl, shield, 0, 0)
+	ip.p.Call(vaRecalcArmor, pl)
+	ip.p.Read(invPlayerUpdate+0xe4, 4)
+	ip.fields = append(ip.fields, wordsField("playerUD.ArmorVal"))
+	ip.p.Read(invPlayerRec, 8)
+	ip.fields = append(ip.fields, wordsField("player.ArmorEquip", "player.WeaponEquip"))
+
+	// Mark 1: Distribute armor durability damage (dmg=17, 23, 11) across all 3 equipped armor pieces.
+	ip.p.Mark(1)
+	ip.p.CallVoid(vaDamageItems, pl, 0, 0, 17, 2)
+	ip.p.CallVoid(vaDamageItems, pl, 0, 0, 23, 2)
+	ip.p.CallVoid(vaDamageItems, pl, 0, 0, 11, 0)
+	ip.p.Read(hpArm1, 4)
+	ip.fields = append(ip.fields, wordsField("helm.DurCur"))
+	ip.p.Read(udArm1, 4)
+	ip.fields = append(ip.fields, wordsField("helm.WearFrac"))
+	ip.p.Read(hpArm2, 4)
+	ip.fields = append(ip.fields, wordsField("plate.DurCur"))
+	ip.p.Read(udArm2, 4)
+	ip.fields = append(ip.fields, wordsField("plate.WearFrac"))
+	ip.p.Read(hpArm3, 4)
+	ip.fields = append(ip.fields, wordsField("shield.DurCur"))
+	ip.p.Read(udArm3, 4)
+	ip.fields = append(ip.fields, wordsField("shield.WearFrac"))
+
+	// Mark 2: Equip sword, set secondary weapon (valid sword), dequip sword, dequip shield.
+	ip.p.Mark(2)
+	ip.p.Call(vaPlayerEquipWep, pl, sword, 0, 0)
+	ip.p.CallVoid(vaSetSecWeapon, pl, sword)
+	ip.p.Read(invPlayerUpdate+104, 8) // Field26 (active wep), Field27 (secondary wep)
+	ip.fields = append(ip.fields, wordsField("playerUD.ActiveWep", "playerUD.SecondaryWep"))
+	ip.p.Call(vaPlayerDequipWep, pl, sword, 0, 0)
+	ip.p.Call(vaPlayerDequipArm, pl, shield, 0, 0)
+	ip.p.Read(invPlayerUpdate+0xe4, 4)
+	ip.fields = append(ip.fields, wordsField("playerUD.ArmorValAfterDequip"))
+
+	// Mark 3: Weapon damage scaling with strength (0x4EF1E0) across fractional coefficients.
+	ip.p.Mark(3)
+	ip.p.CallF(vaCalcBoltDamage, 75, modWep1)
+	ip.p.CallF(vaCalcBoltDamage, 97, modWep2)
+	ip.p.CallF(vaCalcBoltDamage, 53, modWep1)
+
+	res := golden.Check{Program: ip.p, Setup: invSide, Fields: ip.fields, Mask: ip.mask}.Compare(t)
+	t.Logf("player equip/armor/damage-items/calc-bolt: %d calls and %d reads matched Game.exe", res.Calls, res.Reads)
+	goldenObserve(t, "inv.equip", 3, res, "equipped-flag")
+	goldenObserve(t, "inv.unequip", 2, res, "unequipped-flag")
 }

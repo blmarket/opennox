@@ -7,6 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -118,35 +119,35 @@ func sub_5488B0(a1 *int32, a2 *float32, a3 int32) {
 	v25 := memmap.Int32(0x587000, uintptr(192088+8*v6))
 	v26 := memmap.Int32(0x587000, uintptr(192092+8*v6))
 	v30 := 2 * v26
-	a1a.field_8 = float32(float32(float64(2*v25) + float64(a1a.field_0)))
-	a1a.field_C = float32(float32(float64(v30) + float64(a1a.field_4)))
+	// Match Game.exe 0x5488B0 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	a1a.field_8 = fpu.F32(fpu.Add(float64(2*v25), float64(a1a.field_0)))
+	a1a.field_C = fpu.F32(fpu.Add(float64(v30), float64(a1a.field_4)))
 	var a3a float2
 	sub_57C790(&a1a, (*float2)(unsafe.Pointer(&obj2.NewPos)), &a3a, 32.0)
-	v9 := float64(obj2.NewPos.X - float32(a3a.field_0))
-	v10 := float64(obj2.NewPos.Y - float32(a3a.field_4))
+	v9 := fpu.Sub(float64(obj2.NewPos.X), float64(a3a.field_0))
+	v10 := fpu.Sub(float64(obj2.NewPos.Y), float64(a3a.field_4))
 	var v27 float2
-	v27.field_4 = float32(float32(v10))
-	v11 := math.Sqrt(v10*float64(v27.field_4) + v9*v9)
-	v31 := float32(v11)
+	v27.field_4 = fpu.F32(v10)
+	v11 := fpu.Sqrt(fpu.Add(fpu.Mul(v10, float64(v27.field_4)), fpu.Mul(v9, v9)))
+	v31 := fpu.F32(v11)
 	if v11 == 0.0 {
-		v31 = 0.1
+		v31 = math.Float32frombits(0x3dcccccd) // 0.1f
 	}
 	if float64(v31) < float64(obj2.Shape.Circle.R) {
-		v27.field_0 = float32(float32(v9 / float64(v31)))
-		v27.field_4 = float32(float32(float64(v27.field_4) / float64(v31)))
+		v27.field_0 = fpu.F32(fpu.Div(v9, float64(v31)))
+		v27.field_4 = fpu.F32(fpu.Div(float64(v27.field_4), float64(v31)))
 		nox_xxx_collSysAddCollision_548630(int32(uintptr(p2)), uint32(uintptr(p1)), &v27)
 		(*server.DoorUpdateData)(v4).Field44 = gameFrame()
 		if a3 == 1 {
-			v32 := obj2.Shape.Circle.R - v31
-			v24 := float32(-(float64(v27.field_4) * float64(obj2.VelVec.Y)) - float64(v27.field_0)*float64(obj2.VelVec.X))
-			v12 := float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(p2)))
-			v13 := math.Float32frombits(uint32(dword_587000_292492))
-			v14 := math.Sqrt(v12 * float64(v13) * 4.0)
-			v15 := math.Float32frombits(uint32(dword_587000_292492))
-			v16 := v14*float64(v24)*0.25 + float64(v15)*float64(v32)
-			v22 := float32(v16 * float64(v27.field_4))
-			v21 := float32(v16 * float64(v27.field_0))
-			sub_548600((*nox_object_t)(p2), float32(v21), float32(v22))
+			v32 := fpu.F32(fpu.Sub(float64(obj2.Shape.Circle.R), float64(v31)))
+			v24 := fpu.F32(fpu.Add(-fpu.Mul(float64(v27.field_4), float64(obj2.VelVec.Y)), -fpu.Mul(float64(v27.field_0), float64(obj2.VelVec.X))))
+			v12 := nox_xxx_objectGetMass_4E4A70((*server.Object)(p2))
+			v13 := float64(math.Float32frombits(uint32(dword_587000_292492)))
+			v14 := fpu.Sqrt(fpu.Mul(fpu.Mul(v12, v13), 4.0))
+			v16 := fpu.Add(fpu.Mul(fpu.Mul(v14, float64(v24)), 0.25), fpu.Mul(v13, float64(v32)))
+			v22 := fpu.F32(fpu.Mul(v16, float64(v27.field_4)))
+			v21 := fpu.F32(fpu.Mul(v16, float64(v27.field_0)))
+			sub_548600((*nox_object_t)(p2), v21, v22)
 		}
 		v17 := uint32(obj2.ObjFlags)
 		if v17&0x8000000 != 0 {
@@ -319,29 +320,31 @@ func sub_54AD50(a1, a2, a3 int32) {
 			}
 			if a3 != 0 || byte(obj1.ObjClass)&6 == 0 || uint32(obj2.ObjFlags)&0x2000 == 0 {
 				if v5 != 0 {
-					a3c := float32(v6)
-					v12 := float64(math.Float32frombits(uint32(dword_587000_292488))) * float64(a3c)
-					f4 := float32(a4.field_0)
-					v22 := float32(float64(a4.field_0) * v12)
-					a3a := float32(float64(a4.field_4) * v12)
-					v13 := float64(obj1.VelVec.X - obj2.VelVec.X)
-					v14 := float64(obj1.VelVec.Y - obj2.VelVec.Y)
-					f0 := float32(-a4.field_4)
-					v19 := float32(float64(f0)*v13 + v14*float64(a4.field_0))
-					v27 := float32(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
+					// Match Game.exe 0x54AE22..0x54AEEE under x87 control word 0x0e7f.
+					const k07 = float32(0.7) // 0x583bd0 = 0x3f333333
+					a3c := fpu.F32(v6)
+					v12 := fpu.Mul(float64(math.Float32frombits(uint32(dword_587000_292488))), float64(a3c))
+					f4 := a4.field_0
+					v22 := fpu.F32(fpu.Mul(float64(a4.field_0), v12))
+					a3a := fpu.F32(fpu.Mul(float64(a4.field_4), v12))
+					v13 := fpu.Sub(float64(obj1.VelVec.X), float64(obj2.VelVec.X))
+					v14 := fpu.Sub(float64(obj1.VelVec.Y), float64(obj2.VelVec.Y))
+					f0 := -a4.field_4
+					v19 := fpu.F32(fpu.Add(fpu.Mul(float64(f0), v13), fpu.Mul(v14, float64(a4.field_0))))
+					v27 := fpu.F32(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
 					var v15 float64
-					if float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2)))) <= float64(v27) {
-						v15 = float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2))))
+					if nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2))) <= float64(v27) {
+						v15 = nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a2)))
 					} else {
-						v15 = float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
+						v15 = nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1)))
 					}
-					v16 := v15 * float64(v19)
-					v23 := float32(float64(v22) - v16*float64(f0)*0.69999999)
-					a3b := float32(float64(a3a) - v16*float64(f4)*0.69999999)
+					v16 := fpu.Mul(v15, float64(v19))
+					v23 := fpu.F32(fpu.Sub(float64(v22), fpu.Mul(fpu.Mul(v16, float64(f0)), float64(k07))))
+					a3b := fpu.F32(fpu.Sub(float64(a3a), fpu.Mul(fpu.Mul(v16, float64(f4)), float64(k07))))
 					if a3 != 0 {
-						sub_548600((*nox_object_t)(p2), float32(-v23), float32(-a3b))
+						sub_548600((*nox_object_t)(p2), -v23, -a3b)
 					} else {
-						sub_548600((*nox_object_t)(p1), float32(v23), float32(a3b))
+						sub_548600((*nox_object_t)(p1), v23, a3b)
 					}
 				}
 			}
@@ -929,10 +932,11 @@ func nox_xxx_createSpark_54FD80(a1, a2 float32, a3, a4 int32, a5, a6, a7 float32
 func sub_54FEF0(a2 int32) {
 	obj2 := AsObjectP(intPtr(a2))
 	if uint32(obj2.ObjClass)&0x400000 == 0 {
-		a2a := int32(nox_float2int(float32(float32(float64(obj2.CollideP1.X) * 0.043478262))))
-		v2 := int32(nox_float2int(float32(float32(float64(obj2.CollideP1.Y) * 0.043478262))))
-		v3 := int32(nox_float2int(float32(float32(float64(obj2.CollideP2.X) * 0.043478262))))
-		v4 := int32(nox_float2int(float32(float32(float64(obj2.CollideP2.Y) * 0.043478262))))
+		inv23 := float64(math.Float32frombits(0x3d321643)) // 0x583a00
+		a2a := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP1.X), inv23))))
+		v2 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP1.Y), inv23))))
+		v3 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP2.X), inv23))))
+		v4 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP2.Y), inv23))))
 		var a1 int2
 		for i := v2; i <= v4; i++ {
 			a1.field_4 = int32(i)
@@ -947,33 +951,34 @@ func sub_54FEF0(a2 int32) {
 }
 
 func sub_550380(a1, a2 int32, a3 *float2) int32 {
+	// Match Game.exe 0x550380 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
-	v4 := float64(obj2.NewPos.X - float32(a3.field_0))
-	v5 := float64(obj2.NewPos.Y - float32(a3.field_4))
-	v15 := float32(v5)
-	v6 := math.Sqrt(v5*float64(v15) + v4*v4)
-	v14 := float32(v6)
+	v4 := fpu.Sub(float64(obj2.NewPos.X), float64(a3.field_0))
+	v5 := fpu.Sub(float64(obj2.NewPos.Y), float64(a3.field_4))
+	v15 := fpu.F32(v5)
+	v6 := fpu.Sqrt(fpu.Add(fpu.Mul(v5, float64(v15)), fpu.Mul(v4, v4)))
+	v14 := fpu.F32(v6)
 	if v6 == 0.0 {
-		v14 = 0.0099999998
+		v14 = math.Float32frombits(0x3c23d70a) // 0.01f
 	}
 	if float64(v14) >= float64(obj2.Shape.Circle.R) {
 		return 0
 	}
 	var v13 float2
-	v13.field_0 = float32(float32(v4 / float64(v14)))
-	v7 := float64(v15) / float64(v14)
-	v13.field_4 = float32(float32(v7))
-	v8 := -v7*float64(obj2.VelVec.Y) + -float64(v13.field_0)*float64(obj2.VelVec.X)
-	v16 := float32(v8)
+	v13.field_0 = fpu.F32(fpu.Div(v4, float64(v14)))
+	v7 := fpu.Div(float64(v15), float64(v14))
+	v13.field_4 = fpu.F32(v7)
+	v8 := fpu.Add(fpu.Mul(-v7, float64(obj2.VelVec.Y)), fpu.Mul(-float64(v13.field_0), float64(obj2.VelVec.X)))
+	v16 := fpu.F32(v8)
 	if v8 > 0.0 && sub_550480((*server.Object)(intPtr(a2))) == 0 {
-		obj2.VelVec.X = float32(float64(v16)*float64(v13.field_0) + float64(obj2.VelVec.X))
-		obj2.VelVec.Y = float32(float64(v16)*float64(v13.field_4) + float64(obj2.VelVec.Y))
+		obj2.VelVec.X = fpu.F32(fpu.Add(fpu.Mul(float64(v16), float64(v13.field_0)), float64(obj2.VelVec.X)))
+		obj2.VelVec.Y = fpu.F32(fpu.Add(fpu.Mul(float64(v16), float64(v13.field_4)), float64(obj2.VelVec.Y)))
 	}
-	v9 := float64(obj2.Shape.Circle.R-v14) * float64(math.Float32frombits(uint32(dword_587000_292492)))
-	v12 := float32(v9 * float64(v13.field_4))
-	v11 := float32(v9 * float64(v13.field_0))
-	sub_548600((*nox_object_t)(p2), float32(v11), float32(v12))
+	v9 := fpu.Mul(fpu.Sub(float64(obj2.Shape.Circle.R), float64(v14)), float64(math.Float32frombits(uint32(dword_587000_292492))))
+	v12 := fpu.F32(fpu.Mul(v9, float64(v13.field_4)))
+	v11 := fpu.F32(fpu.Mul(v9, float64(v13.field_0)))
+	sub_548600((*nox_object_t)(p2), v11, v12)
 	nox_xxx_collSysAddCollision_548630(a2, 0, &v13)
 	return 1
 }
@@ -982,10 +987,11 @@ func sub_5504B0(a2 int32) {
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
 	if uint32(obj2.ObjClass)&0x400000 == 0 {
-		a2a := int32(nox_float2int(float32(float32(float64(obj2.CollideP1.X) * 0.043478262))))
-		v2 := int32(nox_float2int(float32(float32(float64(obj2.CollideP1.Y) * 0.043478262))))
-		v3 := int32(nox_float2int(float32(float32(float64(obj2.CollideP2.X) * 0.043478262))))
-		v4 := int32(nox_float2int(float32(float32(float64(obj2.CollideP2.Y) * 0.043478262))))
+		inv23 := float64(math.Float32frombits(0x3d321643)) // 0x583a00
+		a2a := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP1.X), inv23))))
+		v2 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP1.Y), inv23))))
+		v3 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP2.X), inv23))))
+		v4 := int32(nox_float2int(fpu.F32(fpu.Mul(float64(obj2.CollideP2.Y), inv23))))
 		var a1 int2
 		for i := v2; i <= v4; i++ {
 			a1.field_4 = int32(i)

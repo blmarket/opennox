@@ -272,9 +272,33 @@ coverage and outcomes):
 ```sh
 export NOX_DATA=/abs/path/to/Nox GOARCH=386 CGO_ENABLED=1
 for run in 1 2 3; do
-  go test -count=1 -v -run '^TestGoldenReplayE2E' . || exit 1
+  go test -count=1 -v -run '^TestGolden(ReplayE2E|GeneratedE2E)$' . || exit 1
 done
 ```
+
+#### Minimal manual recording recipes for corpus gaps
+
+Automated E2E generation (`TestGoldenGeneratedE2E`) creates an isolated solo
+warrior session covering walk, run, turn, stop, weapon swap (`MSG_TRY_DEQUIP`,
+`MSG_TRY_EQUIP`, `MSG_REPORT_SECONDARY_WEAPON`), melee `Action`, ability
+activation + cooldown retry (`MSG_TRY_ABILITY`), `OpSaveGame`, real
+`OpLoadSave`, and post-load movement in a temporary installation. To expand
+trusted user recordings (`$NOX_DATA/recordings/*.rep`) across combinations
+that automation cannot seed without class-specific saves:
+
+1. **Wizard campaign (fresh start + spells + map transition)**: Start New Game
+   -> Wizard (`wiz01a.map`), cast Fireball / Magic Missile (valid cast + low-mana
+   rejection), pick up and equip a staff/robe, walk through the exit portal to
+   trigger a real map transition, then quit cleanly.
+2. **Conjurer campaign (summons + traps + bow)**: Start New Game -> Conjurer
+   (`con01a.map`), cast Summon Urchin / Charm, place a trap, equip bow + quiver,
+   save and reload once, then quit cleanly.
+3. **Quest mode (multi-stage + shop/obelisk + shutdown)**: Start Quest solo as
+   Warrior/Wizard/Conjurer, clear stage 1 monsters, interact with a shop/chest,
+   advance to stage 2, then exit via quest shutdown (`OpQuestShutdown`).
+4. **Authoritative multiplayer (2+ slots)**: Host a CTF or Arena match with 2
+   connected players, exchange simultaneous same-frame movement/attacks, pick up
+   and drop/capture a flag, disconnect and rejoin one client, then end cleanly.
 
 Run the focused P0 suite (and verify repeatability across fresh processes):
 
@@ -343,8 +367,30 @@ go test -count=1 ./...
        matches x87 53-bit chop precision when computing `CollideP1`/`CollideP2`
        for circle and box shapes (discovered by `TestGoldenReplayE2E` on
        `war05b.map` frames 540, 2142, 2349, and 2433).
-* **End-to-end replay movement comparison (`TestGoldenReplayE2E`)**:
-  * Runs each trusted completed recording once through the headless OpenNox
+    9. **Wall, box, and door collision geometry** (`sub_550280`, `sub_5502F0`,
+       `sub_54FEF0`, `sub_550380`, `sub_5504B0`, `sub_54A990`, `sub_54AD50`,
+       `sub_550F80`, `sub_5488B0`, `sub_57C790`, `sub_550580`, `sub_550760`,
+       `sub_550A10`): match x87 53-bit chop precision and exact `.rdata` float32
+       constants (`0x3d321643`, `0x3f350481`, `0x3f3504f3`, `0x41b80000`,
+       `0x3c23d70a`), fixing up to 17-ULP circle-box and 2-ULP box-wall/circle-wall
+       divergences.
+    10. **Player movement force & speed update** (`unitUpdatePlayerImplA`
+        `0x4F8460`, `updateUnitsCCC` `0x51B48C`): match x87 53-bit chop
+        `Cursor - PosVec` 100px walk/run threshold, `ForceVec += Dir2.Vec() * SpeedCur`,
+        and `(SpeedBonus + SpeedBase) * (5.0 - Field541) * float32(0.2)` (previously
+        1 ULP off on ~half of all non-cardinal movement ticks).
+    11. **Armor rating, item wear, shock multiplier, weapon damage & melee geometry**
+        (`nox_xxx_recalculateArmorVal_53E300`, `nox_xxx_playerDamageItems_4E2180`,
+        `sub_4E2220`, `nox_xxx_calcBoltDamage_4EF1E0`, `sub_5386A0`, `sub_4E6CE0`):
+        match x87 53-bit chop and exact `.rdata` slope constants (fixing 2-ULP
+        armor rating divergence on multi-piece armor that caused 1-HP damage error).
+    12. **Ability cooldown persistence** (`(*serverAbilities).SetCooldown`,
+        `0x4FBEA0`): allocates the per-unit ability record via `GetFor` instead of
+        silently dropping cooldowns written before the unit's first ability cast
+        (discovered by `TestGoldenGeneratedE2E/ability-consequences`).
+* **End-to-end replay verification (`TestGoldenReplayE2E`, `TestGoldenGeneratedE2E`)**:
+  * Runs each trusted completed recording (and an isolated deterministic generated
+    session in `TestGoldenGeneratedE2E`) once through the headless OpenNox
     client/server with passive trace hooks (`replay_trace.go`, inactive during
     normal play), verifying unchanged checkpoint digests, music output, and
     exact dispatch order/slot/byte-range/pause-boundary equivalence against
@@ -354,13 +400,23 @@ go test -count=1 ./...
     `MSG_TRY_ABILITY` and `MSG_TRY_DEQUIP`, with asset-free regression tests in
     `TestGoldenProjectionPreservesMouseAfterCommands` and
     `TestGoldenReplayDispatchNegative`).
-  * Verifies all distinct `MSG_PLAYER_INPUT` payloads against `0x51AAA0` and
-    all real decision-point `(cursor - playerPos)` facing vectors against
-    `0x509ED0` in bounded chunks without sampling caps.
+  * Verifies all distinct `MSG_PLAYER_INPUT` payloads against `0x51AAA0`, all
+    real decision-point `(cursor - playerPos)` facing vectors against `0x509ED0`,
+    real recorded inventory/equipment packets (`MSG_TRY_EQUIP`, `MSG_TRY_DEQUIP`,
+    `MSG_REPORT_SECONDARY_WEAPON`, `MSG_TRY_GET`, `MSG_TRY_DROP`) against
+    `0x53A420`/`0x53A140`/`0x53E650`/`0x53E430`/`0x53AB90`/`0x4F3070`/`0x4ED0C0`
+    with real weapon/armor tables (`0x58F128`/`0x58F820`) and modifier definitions,
+    and real `MSG_TRY_ABILITY` requests against `0x4FBB70` in bounded chunks.
   * Executes continuous carried-state movement intervals against `Game.exe`
     (`0x51AAA0`, `0x4FA020`, `0x5486D0`, 5× `0x5118A0(0.2)`, 5× `0x548B60`,
-    `0x509ED0`) with real solid map walls loaded via `0x410250` and cross-checks
-    every tick bit-for-bit against the live E2E playback trace.
+    `0x509ED0`) with real solid map walls (`Wall.Dir0`/`Flags4` written via
+    `cmdWriteReg`) and cross-checks every tick bit-for-bit against the live E2E
+    playback trace.
+  * **Note on historical OpenNox recordings**: recordings created by OpenNox
+    before the x87 physics fixes above contain checkpoint digests computed under
+    the old unchopped float32 formulas and will diverge at the first fixed
+    diagonal-movement or wall-collision tick; re-recording on the fixed engine
+    produces matching checkpoints bit-for-bit aligned with `Game.exe`.
   * **Harness-supplied phases (explicitly documented)**: `unitUpdatePlayerImplA`
     movement force (`SinCosDir(dir2) * speed` and walk/run 100px check),
     `unitUpdatePlayerImplB` control-to-state/direction dispatch, and

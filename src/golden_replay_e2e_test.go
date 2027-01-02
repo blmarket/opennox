@@ -8,6 +8,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"image"
+	"log/slog"
 	"math"
 	"os"
 	"os/exec"
@@ -19,11 +20,15 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/opennox/libs/client/seat"
+	"github.com/opennox/libs/common"
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/player"
 	"github.com/opennox/libs/types"
 
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/internal/difftest/golden"
 	codec "github.com/opennox/opennox/v1/internal/replay"
 	"github.com/opennox/opennox/v1/internal/replay/timeline"
@@ -40,8 +45,23 @@ func isProtocolOpcode(op netmsg.Op) bool {
 	}
 }
 
+const (
+	vaWeaponTable = 0x58F128 // weaponTable[i]: stride 12, TypeInd at +4, Bit at +8
+	vaArmorTable  = 0x58F820 // armorTable[i]: stride 24, TypeInd at +8, Bit at +12
+)
+
 func e2eMovementSide(t *testing.T) *golden.GoSide {
-	var rngIdx uint32
+	var rngIdx, frameVal, gameFlags uint32
+	var abilDelay, abilDur [server.AbilityMax]int32
+	syncE2E := func() {
+		noxServer.SetFrame(frameVal)
+		noxflags.SetGame(noxflags.GameFlag(gameFlags))
+		noxServer.Rand.Logic.Reset(int(rngIdx))
+		for ab := server.Ability(1); ab < server.AbilityMax; ab++ {
+			noxServer.abilities.defs[ab].delay = int(abilDelay[ab])
+			noxServer.abilities.defs[ab].duration = int(abilDur[ab])
+		}
+	}
 	side := goldenSide(t, worldFuncs(t, map[uint32]func(*golden.GoCall){
 		vaDirFromVec: func(c *golden.GoCall) {
 			c.EAX = uint32(legacy.Nox_xxx_math_509ED0(*arenaPt(c.Args[0])))
@@ -83,7 +103,7 @@ func e2eMovementSide(t *testing.T) *golden.GoSide {
 		vaWallCreate: func(c *golden.GoCall) {
 			wl := noxServer.Walls.CreateAtGrid(image.Pt(int(c.Args[0]), int(c.Args[1])))
 			if wl != nil {
-				c.EAX = 1
+				c.EAX = uint32(uintptr(unsafe.Pointer(wl)))
 			}
 		},
 		vaAllocHitArray: func(c *golden.GoCall) {
@@ -103,8 +123,84 @@ func e2eMovementSide(t *testing.T) *golden.GoSide {
 		vaApplyForce: func(c *golden.GoCall) {
 			asObjectS(arenaObj(c.Args[1])).applyForce(*arenaPt(c.Args[0]), float64(f32(c.Args[2])))
 		},
+		// Inventory & equipment consequence routines for E2E verification.
+		vaInvPut: func(c *golden.GoCall) {
+			legacy.Nox_xxx_inventoryPutImpl_4F3070(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int(c.Args[2]))
+		},
+		vaInvRemove: func(c *golden.GoCall) {
+			legacy.Sub_4ED0C0(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
+		},
+		vaPlayerEquipWep: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerEquipWeapon_53A420(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerDequipWep: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerDequipWeapon_53A140(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerEquipArm: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerEquipArmor_53E650(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaPlayerDequipArm: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenPlayerDequipArmor_53E430(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]), int32(c.Args[3])))
+		},
+		vaRecalcArmor: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenRecalcArmor_53E300(arenaObj(c.Args[0])))
+		},
+		vaSetSecWeapon: func(c *golden.GoCall) {
+			legacy.GoldenSetSecondaryWeapon_53AB90(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
+		},
+		// Ability consequence routines for E2E verification.
+		vaNetListInit: func(c *golden.GoCall) {
+			noxServer.NetList.Init()
+		},
+		vaAbilInit: func(c *golden.GoCall) {
+			noxServer.Abils.Reset()
+			c.EAX = 1
+		},
+		vaAbilExec: func(c *golden.GoCall) {
+			syncE2E()
+			u := attachArenaServer(arenaObj(c.Args[0]))
+			if u != nil && u.UpdateData != nil {
+				u.UpdateDataPlayer().Player = noxServer.Players.ByIndRaw(0)
+			}
+			noxServer.abilities.Do(u, server.Ability(c.Args[1]))
+		},
+		vaAbilGetCD: func(c *golden.GoCall) {
+			syncE2E()
+			c.EAX = uint32(noxServer.Abils.GetCooldown(arenaObj(c.Args[0]), server.Ability(c.Args[1])))
+		},
+		vaAbilSetCD: func(c *golden.GoCall) {
+			syncE2E()
+			noxServer.Abils.SetCooldown(arenaObj(c.Args[0]), server.Ability(c.Args[1]), int(int32(c.Args[2])))
+		},
+		vaAbilIsActive: func(c *golden.GoCall) {
+			syncE2E()
+			if noxServer.Abils.IsActive(arenaObj(c.Args[0]), server.Ability(c.Args[1])) {
+				c.EAX = 1
+			}
+		},
 	}))
-	side.Globals = append(side.Globals, golden.Var(vaRandLogicIndex, &rngIdx))
+	noxServer.Weapons.InitDefaults()
+	noxServer.Armor.InitDefaults()
+	side.Globals = append(side.Globals,
+		golden.Var(vaRandLogicIndex, &rngIdx),
+		golden.Var(vaGameFrame, &frameVal),
+		golden.Var(vaGameFlags, &gameFlags),
+		golden.Var(vaWepModHead, &noxServer.Modif.Dword_5d4594_251600),
+		golden.Var(vaArmModHead, &noxServer.Modif.Dword_5d4594_251608),
+		golden.Var(vaPlayerSlot0, noxServer.Players.ByIndRaw(0)),
+	)
+	for ab := server.Ability(1); ab < server.AbilityMax; ab++ {
+		side.Globals = append(side.Globals,
+			golden.Var(vaAbilDefDelay+52*uint32(ab), &abilDelay[ab]),
+			golden.Var(vaAbilDefDur+52*uint32(ab), &abilDur[ab]),
+		)
+	}
+	for i := 0; i < noxServer.Weapons.TableLen(); i++ {
+		side.Globals = append(side.Globals, golden.Var(vaWeaponTable+uint32(i)*12+4, noxServer.Weapons.TypeIndPtr(i)))
+	}
+	for i := 0; i < noxServer.Armor.TableLen(); i++ {
+		side.Globals = append(side.Globals, golden.Var(vaArmorTable+uint32(i)*24+8, noxServer.Armor.TypeIndPtr(i)))
+	}
 	return side
 }
 
@@ -135,12 +231,12 @@ func TestGoldenReplayE2E(t *testing.T) {
 	for _, path := range files {
 		fixture := filepath.Base(path)
 		t.Run(fixture, func(t *testing.T) {
-			runGoldenReplayE2E(t, root, path, fixture)
+			runGoldenReplayE2E(t, root, path, fixture, golden.SourceRecordedE2E, "^TestGoldenReplayE2E$")
 		})
 	}
 }
 
-func runGoldenReplayE2E(t *testing.T, root, path, fixture string) {
+func runGoldenReplayE2E(t *testing.T, root, path, fixture, source, workerFilter string) {
 	t.Helper()
 	start := time.Now()
 	raw, err := os.ReadFile(path)
@@ -155,7 +251,7 @@ func runGoldenReplayE2E(t *testing.T, root, path, fixture string) {
 	if sum.UnparsedBytes != 0 || sum.BadInputs != 0 {
 		t.Fatalf("%s: unparsed=%d badInputs=%d", fixture, sum.UnparsedBytes, sum.BadInputs)
 	}
-	tracker := golden.NewOpcodeTracker(fixture, golden.SourceRecordedE2E)
+	tracker := golden.NewOpcodeTracker(fixture, source)
 	for _, e := range tl.Entries {
 		if e.Op != codec.OpMsg {
 			continue
@@ -217,7 +313,7 @@ func runGoldenReplayE2E(t *testing.T, root, path, fixture string) {
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 45*time.Second+time.Duration(count)*time.Second/10)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, self, "-test.run=^TestGoldenReplayE2E$")
+	cmd := exec.CommandContext(ctx, self, "-test.run="+workerFilter)
 	cmd.Env = append(os.Environ(),
 		"NOX_DATA="+root,
 		"NOX_PLAYBACK_WORKER="+path,
@@ -266,7 +362,7 @@ func runGoldenReplayE2E(t *testing.T, root, path, fixture string) {
 			Scenario:    "replay.e2e-dispatch",
 			Fixture:     fixture,
 			Scope:       golden.ScopeDigest,
-			Source:      golden.SourceRecordedE2E,
+			Source:      source,
 			MapGen:      1,
 			Checkpoint:  tr.Checked,
 			Frame:       tl.Entries[len(tl.Entries)-1].Frame,
@@ -296,8 +392,22 @@ func runGoldenReplayE2E(t *testing.T, root, path, fixture string) {
 
 	// 4. Continuous carried-state movement comparison against Game.exe across all supported intervals.
 	t.Run("movement", func(t *testing.T) {
-		verifyE2EMovement(t, fixture, tl, tr, tracker)
+		verifyE2EMovement(t, fixture, source, tl, tr, tracker)
 	})
+
+	// 5. Real recorded inventory & equipment consequence verification against Game.exe.
+	if len(tr.InvEvents) > 0 {
+		t.Run("inventory-consequences", func(t *testing.T) {
+			verifyE2EInventory(t, fixture, source, tl, tr, tracker)
+		})
+	}
+
+	// 6. Real recorded ability consequence verification against Game.exe.
+	if len(tr.AbilEvents) > 0 {
+		t.Run("ability-consequences", func(t *testing.T) {
+			verifyE2EAbilities(t, fixture, source, tl, tr, tracker)
+		})
+	}
 
 	rep := tracker.Report()
 	golden.ObserveOpcodes(rep)
@@ -710,8 +820,10 @@ func classifyMovementTick(tk replayTickTrace, inp tickInput, prev *replayTickTra
 			return false, "shield-auto-state"
 		}
 	}
-	// Check for object-to-object collisions or external forces not modeled in the wall-only sandbox.
-	if tk.PostControl.Pos24X != 0 || tk.PostControl.Pos24Y != 0 || tk.PostCollide.Pos24X != 0 || tk.PostCollide.Pos24Y != 0 {
+	// Reject object-to-object collisions (Pos24 != 0 when another collidable object
+	// is nearby), but ALLOW pure wall collisions (NearbyObjects == 0) so real map
+	// wall contacts are verified directly against Game.exe!
+	if (tk.PostControl.Pos24X != 0 || tk.PostControl.Pos24Y != 0 || tk.PostCollide.Pos24X != 0 || tk.PostCollide.Pos24Y != 0) && tk.Pre.NearbyObjects > 0 {
 		return false, "entity-collision-repulsion"
 	}
 	if tk.PostCommit.PosX != tk.PostTick.PosX || tk.PostCommit.PosY != tk.PostTick.PosY ||
@@ -745,15 +857,18 @@ func expectedPlayerMovementForce(st playerTickSnap, inp tickInput) types.Pointf 
 	}
 	posX := math.Float32frombits(st.PosX)
 	posY := math.Float32frombits(st.PosY)
-	dx := float64(float32(curX) - posX)
-	dy := float64(float32(curY) - posY)
+	dx := fpu.Sub(float64(curX), float64(posX))
+	dy := fpu.Sub(float64(curY), float64(posY))
 	speed := math.Float32frombits(st.SpeedCur)
-	running := !(st.PlayerState != uint32(server.PlayerState5) && (dy*dy+dx*dx <= 100*100))
+	running := !(st.PlayerState != uint32(server.PlayerState5) && (fpu.Add(fpu.Mul(dy, dy), fpu.Mul(dx, dx)) <= 100*100))
 	if running {
 		speed *= 2
 	}
-	f := server.Dir16(st.Dir2).Vec().Mul(speed)
-	return f
+	dirVec := server.Dir16(st.Dir2).Vec()
+	return types.Pointf{
+		X: fpu.F32(fpu.Mul(float64(dirVec.X), float64(speed))),
+		Y: fpu.F32(fpu.Mul(float64(dirVec.Y), float64(speed))),
+	}
 }
 
 // buildIntervalProgram builds ONE deterministic golden.Program for an entire
@@ -796,6 +911,9 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 	for _, w := range mapWalls {
 		if int(w.X) >= gMinX && int(w.X) <= gMaxX && int(w.Y) >= gMinY && int(w.Y) <= gMaxY {
 			p.CallVoid(vaWallCreate, uint32(w.X), uint32(w.Y))
+			p.SaveRet(0)
+			// Write exact Dir0 (offset 0) and Flags4 (offset 4) onto the created Wall.
+			p.WriteReg(0, 0, []byte{w.Dir, 0, 0, 0, w.Flags})
 		}
 	}
 
@@ -803,7 +921,7 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 	initSnap := ticks[iv.StartTick].Pre
 	var o server.Object
 	o.ObjClass = object.Class(initSnap.ObjClass)
-	o.ObjFlags = object.Flags(initSnap.ObjFlags) | object.FlagActive | object.FlagNoCollide
+	o.ObjFlags = (object.Flags(initSnap.ObjFlags) &^ object.FlagNoCollide) | object.FlagActive
 	o.TypeInd = initSnap.TypeInd
 	o.NetCode = initSnap.NetCode
 	o.PosVec = types.Pointf{X: math.Float32frombits(initSnap.PosX), Y: math.Float32frombits(initSnap.PosY)}
@@ -827,6 +945,7 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 	o.Buffs = initSnap.Buffs
 	o.Shape.Kind = server.ShapeKind(initSnap.ShapeKind)
 	o.Shape.Circle.R = math.Float32frombits(initSnap.CircleR)
+	o.UpdateCollider(o.PosVec)
 	p.Write(objAddr, objBytes(&o))
 	p.Fill(plUD, 0x200, 0)
 	p.Fill(plRec, 0x1300, 0)
@@ -841,7 +960,10 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 	curState := initSnap.PlayerState
 	curDir2 := initSnap.Dir2
 	curCursorX, curCursorY := initSnap.CursorX, initSnap.CursorY
-	baseSpeedCur := (o.SpeedBonus + o.SpeedBase) * (1 - 0.2*float32(o.Field541))
+	baseSpeedCur := fpu.F32(fpu.Mul(
+		fpu.Mul(fpu.Add(float64(o.SpeedBonus), float64(o.SpeedBase)), fpu.Sub(5.0, float64(o.Field541))),
+		float64(float32(0.2)),
+	))
 	curSpeedCur := o.SpeedCur
 	estPos := o.PosVec
 	estVel := o.VelVec
@@ -878,18 +1000,22 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 		}
 
 		// 2. UnitUpdatePlayerImplA: compute running flag and movement force
-		// purely from carried state + shared cursor input.
+		// purely from carried state + shared cursor input (matching Game.exe 0x4F8460).
 		running := false
 		var force types.Pointf
 		if curState == uint32(server.PlayerState0) || curState == uint32(server.PlayerState5) {
-			dx := float64(float32(curCursorX) - estPos.X)
-			dy := float64(float32(curCursorY) - estPos.Y)
-			running = !(curState != uint32(server.PlayerState5) && (dy*dy+dx*dx <= 100*100))
+			dx := fpu.Sub(float64(curCursorX), float64(estPos.X))
+			dy := fpu.Sub(float64(curCursorY), float64(estPos.Y))
+			running = !(curState != uint32(server.PlayerState5) && (fpu.Add(fpu.Mul(dy, dy), fpu.Mul(dx, dx)) <= 100*100))
 			spd := curSpeedCur
 			if running {
 				spd *= 2
 			}
-			force = server.Dir16(curDir2).Vec().Mul(spd)
+			dirVec := server.Dir16(curDir2).Vec()
+			force = types.Pointf{
+				X: fpu.F32(fpu.Mul(float64(dirVec.X), float64(spd))),
+				Y: fpu.F32(fpu.Mul(float64(dirVec.Y), float64(spd))),
+			}
 		}
 		p.WriteF32(objAddr+88, force.X, force.Y)
 
@@ -910,7 +1036,7 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 				}
 			}
 		}
-		if perturbFacing != 0 && !perturbed && (curState == uint32(server.PlayerState0) || curState == uint32(server.PlayerState5) || nextState == uint32(server.PlayerState0) || nextState == uint32(server.PlayerState5)) {
+		if perturbFacing != 0 && !perturbed && (curState == uint32(server.PlayerState0) || curState == uint32(server.PlayerState5) || nextState == uint32(server.PlayerState0) || nextState == uint32(server.PlayerState5) || curDir2 != tk.Pre.Dir2) {
 			// Negative control: change ONLY facing on the OpenNox side (or both
 			// vs live E2E) without altering any other input.
 			curDir2 = (curDir2 + perturbFacing) & 0xff
@@ -970,7 +1096,7 @@ func buildIntervalProgram(ticks []replayTickTrace, inputs []tickInput, mapWalls 
 	return p, fields, mask, objReadIndices
 }
 
-func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr replayE2ETrace, tracker *golden.OpcodeTracker) {
+func verifyE2EMovement(t *testing.T, fixture, source string, tl *timeline.Timeline, tr replayE2ETrace, tracker *golden.OpcodeTracker) {
 	t.Helper()
 	inputs := extractTickInputs(tl)
 	if len(tr.Ticks) == 0 {
@@ -1050,8 +1176,8 @@ func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr r
 	const maxChunkTicks = 300
 	var agg golden.Result
 	agg.Status = "match"
-	var firstStateChange moveInterval
-	foundStateChange := false
+	var firstStateChange, firstPosChange moveInterval
+	foundStateChange, foundPosChange := false, false
 	for ivIdx, iv := range verifiedIntervals {
 		ivLen := iv.EndTick - iv.StartTick
 		// Split very long intervals into bounded chunks ONLY at chunk boundaries,
@@ -1145,6 +1271,10 @@ func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr r
 						breakReasons["unmodeled-nearby-object-collision"]++
 					} else {
 						breakReasons["live-e2e-drift"]++
+						t.Logf("%s: live-e2e-drift at interval %d k=%d tick %d (frame %d, pos24=%#x,%#x): Game.exe pos=(%#x,%#x) vel=(%#x,%#x) dir=(%d,%d) state=%d vs live pos=(%#x,%#x) vel=(%#x,%#x) dir=(%d,%d) state=%d",
+							fixture, ivIdx, k, tickIdx, tk.Frame, tk.PostCollide.Pos24X, tk.PostCollide.Pos24Y,
+							gotPosX, gotPosY, gotVelX, gotVelY, gotDir1, gotDir2, gotState,
+							tk.PostTick.PosX, tk.PostTick.PosY, tk.PostTick.VelX, tk.PostTick.VelY, tk.PostTick.Dir1, tk.PostTick.Dir2, tk.PostTick.PlayerState)
 					}
 					break
 				}
@@ -1176,17 +1306,30 @@ func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr r
 			if runContinuous > longestRun {
 				longestRun = runContinuous
 			}
-			if runContinuous >= 5 && !foundStateChange {
-				// Pick a moving slice (starting at the first unpaused position-changing tick)
-				// for the negative controls so they exercise actual motion & facing!
+			if runContinuous >= 5 && (!foundPosChange || !foundStateChange) {
+				// Pick a moving slice (or turn slice for turn-only recordings)
+				// for the negative controls so they exercise actual motion & facing.
 				for m := cStart; m < cStart+runContinuous-1; m++ {
 					tk := tr.Ticks[m]
-					if !tk.Paused && (tk.Pre.PosX != tk.PostTick.PosX || tk.Pre.PosY != tk.PostTick.PosY) {
+					if tk.Paused {
+						continue
+					}
+					if !foundPosChange && (tk.Pre.PosX != tk.PostTick.PosX || tk.Pre.PosY != tk.PostTick.PosY) {
+						firstPosChange = sub
+						firstPosChange.StartTick = m
+						firstPosChange.EndTick = min(m+15, cStart+runContinuous)
+						foundPosChange = true
+						if !foundStateChange {
+							firstStateChange = firstPosChange
+							foundStateChange = true
+						}
+						break
+					}
+					if !foundStateChange && tk.Pre.Dir2 != tk.PostTick.Dir2 {
 						firstStateChange = sub
 						firstStateChange.StartTick = m
 						firstStateChange.EndTick = min(m+15, cStart+runContinuous)
 						foundStateChange = true
-						break
 					}
 				}
 			}
@@ -1204,43 +1347,47 @@ func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr r
 	// Negative control 1 on the real recorded movement interval: omitting one
 	// 0.2 integration substep (4 instead of 5) MUST fail against the real E2E
 	// playback position on the very first moving tick!
-	t.Run("negative-omit-substep", func(t *testing.T) {
-		iv := firstStateChange
-		if iv.EndTick-iv.StartTick > 15 {
-			iv.EndTick = iv.StartTick + 15
-		}
-		p, _, _, objReads := buildIntervalProgram(tr.Ticks, inputs, wallsByMG[iv.MapGen], iv, 4, 0)
-		recs := (golden.Machine{}).Run(t, p)
-		var reads [][]byte
-		for _, r := range recs {
-			if r.Kind == "read" {
-				reads = append(reads, r.Data)
+	if foundPosChange {
+		t.Run("negative-omit-substep", func(t *testing.T) {
+			iv := firstPosChange
+			if iv.EndTick-iv.StartTick > 15 {
+				iv.EndTick = iv.StartTick + 15
 			}
-		}
-		detectedFrame := uint32(0)
-		detectedField := ""
-		for k, readIdx := range objReads {
-			tickIdx := iv.StartTick + k
-			tk := tr.Ticks[tickIdx]
-			objBuf := reads[readIdx]
-			gotPosX := binary.LittleEndian.Uint32(objBuf[56:60])
-			gotPosY := binary.LittleEndian.Uint32(objBuf[60:64])
-			if gotPosX != tk.PostTick.PosX {
-				detectedFrame = tk.Frame
-				detectedField = fmt.Sprintf("PosVec.X (Game.exe-4sub=%#x vs live-5sub=%#x)", gotPosX, tk.PostTick.PosX)
-				break
+			p, _, _, objReads := buildIntervalProgram(tr.Ticks, inputs, wallsByMG[iv.MapGen], iv, 4, 0)
+			recs := (golden.Machine{}).Run(t, p)
+			var reads [][]byte
+			for _, r := range recs {
+				if r.Kind == "read" {
+					reads = append(reads, r.Data)
+				}
 			}
-			if gotPosY != tk.PostTick.PosY {
-				detectedFrame = tk.Frame
-				detectedField = fmt.Sprintf("PosVec.Y (Game.exe-4sub=%#x vs live-5sub=%#x)", gotPosY, tk.PostTick.PosY)
-				break
+			detectedFrame := uint32(0)
+			detectedField := ""
+			for k, readIdx := range objReads {
+				tickIdx := iv.StartTick + k
+				tk := tr.Ticks[tickIdx]
+				objBuf := reads[readIdx]
+				gotPosX := binary.LittleEndian.Uint32(objBuf[56:60])
+				gotPosY := binary.LittleEndian.Uint32(objBuf[60:64])
+				if gotPosX != tk.PostTick.PosX {
+					detectedFrame = tk.Frame
+					detectedField = fmt.Sprintf("PosVec.X (Game.exe-4sub=%#x vs live-5sub=%#x)", gotPosX, tk.PostTick.PosX)
+					break
+				}
+				if gotPosY != tk.PostTick.PosY {
+					detectedFrame = tk.Frame
+					detectedField = fmt.Sprintf("PosVec.Y (Game.exe-4sub=%#x vs live-5sub=%#x)", gotPosY, tk.PostTick.PosY)
+					break
+				}
 			}
-		}
-		if detectedField == "" {
-			t.Fatalf("%s: omitting one 0.2 integration substep on recorded interval t%d..%d was NOT detected!", fixture, iv.StartTick, iv.EndTick)
-		}
-		t.Logf("%s: negative control (omit 1 of 5 substeps) detected at frame %d, field %s", fixture, detectedFrame, detectedField)
-	})
+			if detectedField == "" {
+				t.Fatalf("%s: omitting one 0.2 integration substep on recorded interval t%d..%d was NOT detected!", fixture, iv.StartTick, iv.EndTick)
+			}
+			t.Logf("%s: negative control (omit 1 of 5 substeps) detected at frame %d, field %s", fixture, detectedFrame, detectedField)
+		})
+	} else {
+		t.Logf("%s: turn-only recording (0 position changes); skipping velocity substep negative control", fixture)
+	}
 
 	// Negative control 2 on the real recorded movement interval: changing ONLY
 	// facing (Direction2 += 1) MUST fail at the earliest affected boundary!
@@ -1292,7 +1439,7 @@ func verifyE2EMovement(t *testing.T, fixture string, tl *timeline.Timeline, tr r
 		Scenario:    "move.e2e-continuous",
 		Fixture:     fixture,
 		Scope:       golden.ScopeSequence,
-		Source:      golden.SourceRecordedE2E,
+		Source:      source,
 		MapGen:      firstStateChange.MapGen,
 		Checkpoint:  firstStateChange.StartTick,
 		Frame:       tr.Ticks[firstStateChange.StartTick].Frame,
@@ -1383,4 +1530,719 @@ func TestGoldenReplayDispatchNegative(t *testing.T) {
 	if _, _, _, err := validateE2EDispatch("neg.rep", tl, sum, earlyEOF, nil); err == nil || !strings.Contains(err.Error(), "early EOF") {
 		t.Fatalf("early EOF not caught: %v", err)
 	}
+}
+
+// verifyE2EInventory compares real recorded MSG_TRY_EQUIP, MSG_TRY_DEQUIP,
+// MSG_REPORT_SECONDARY_WEAPON, MSG_TRY_GET and MSG_TRY_DROP events captured
+// during live E2E playback against Game.exe using the real player class,
+// strength, inventory items and weapon/armor Modifier definitions.
+func verifyE2EInventory(t *testing.T, fixture, source string, tl *timeline.Timeline, tr replayE2ETrace, tracker *golden.OpcodeTracker) {
+	t.Helper()
+	// Map dispatch index -> packet key ("e<entry>:p<pkt>") for OpcodeTracker attribution.
+	pktKeyByDisp := map[int]string{}
+	{
+		dispIdx := 0
+		for _, e := range tl.Entries {
+			switch e.Op {
+			case codec.OpCheckpoint, codec.OpQuestShutdown, codec.OpInit, codec.OpFrame,
+				codec.OpInputEnd, codec.OpPausedInputEnd, codec.OpRunningInputEnd,
+				codec.OpSaveGame, codec.OpLoadSave, codec.OpConsole:
+				dispIdx++
+			case codec.OpMsg:
+				dispIdx++ // OpMsg record
+				for pi := range e.Packets {
+					pktKeyByDisp[dispIdx] = fmt.Sprintf("e%d:p%d", e.Index, pi)
+					dispIdx++
+				}
+			}
+		}
+	}
+
+	verified, skipped := 0, 0
+	var equipCases, dequipCases int
+	var equipAgg, dequipAgg golden.Result
+	equipAgg.Status, dequipAgg.Status = "match", "match"
+	for evIdx, ev := range tr.InvEvents {
+		key := pktKeyByDisp[ev.DispatchIdx]
+		if !ev.Pre.TargetFound && ev.Op != netmsg.MSG_REPORT_SECONDARY_WEAPON {
+			skipped++
+			if key != "" {
+				tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+			}
+			continue
+		}
+		// Skip only when the specific operation would invoke an unmodeled
+		// modifier callback or active warcry/berserk blocker.
+		const blockEquipAbils = (1 << uint(server.AbilityBerserk)) | (1 << uint(server.AbilityWarcry))
+		if (ev.Pre.ActiveAbilities&blockEquipAbils) != 0 || ev.Pre.Field3680&3 != 0 {
+			skipped++
+			if key != "" {
+				tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+			}
+			continue
+		}
+		// Equip/dequip/secondary weapon require a modifier definition for weapon/armor class/strength checks.
+		switch ev.Op {
+		case netmsg.MSG_TRY_EQUIP, netmsg.MSG_TRY_DEQUIP:
+			hasCallback := ev.Pre.Target.HasEngageCallback
+			if ev.Pre.Target.IsArmorMod {
+				if ev.Pre.Target.HasArmorDefendCallback {
+					hasCallback = true
+				}
+				for _, it := range ev.Pre.Items {
+					if it.IsArmorMod && (it.ObjFlags&0x100 != 0) && (it.HasEngageCallback || it.HasArmorDefendCallback) {
+						hasCallback = true
+						break
+					}
+				}
+			} else if ev.Op == netmsg.MSG_TRY_EQUIP && ev.Pre.ActiveWepCode != 0 {
+				for _, it := range ev.Pre.Items {
+					if it.NetCode == ev.Pre.ActiveWepCode && it.HasEngageCallback {
+						hasCallback = true
+						break
+					}
+				}
+			}
+			if !ev.Pre.Target.HasModDef || hasCallback {
+				skipped++
+				if key != "" {
+					tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+				}
+				continue
+			}
+			// Only compare equip/dequip when the player meets class/strength checks (otherwise Game.exe calls netPriMsg/audio).
+			if ev.Op == netmsg.MSG_TRY_EQUIP {
+				if ((byte(1)<<ev.Pre.PlayerClass)&ev.Pre.Target.ModClasses) == 0 || uint16(ev.Pre.PlayerStrength) < ev.Pre.Target.ReqStrength {
+					skipped++
+					if key != "" {
+						tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+					}
+					continue
+				}
+			}
+		case netmsg.MSG_REPORT_SECONDARY_WEAPON:
+			if ev.RawCode != 0 && (!ev.Pre.TargetFound || !ev.Pre.Target.HasModDef ||
+				((byte(1)<<ev.Pre.PlayerClass)&ev.Pre.Target.ModClasses) == 0 || uint16(ev.Pre.PlayerStrength) < ev.Pre.Target.ReqStrength) {
+				skipped++
+				if key != "" {
+					tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+				}
+				continue
+			}
+		case netmsg.MSG_TRY_GET, netmsg.MSG_TRY_DROP:
+			// Compare core inventory list/owner linkage (0x4F3070 / 0x4ED0C0) when the live
+			// event actually changed ownership (non-gold, non-instant-consume).
+			inPre := false
+			for _, it := range ev.Pre.Items {
+				if it.NetCode == ev.Pre.Target.NetCode {
+					inPre = true
+					break
+				}
+			}
+			inPost := false
+			for _, it := range ev.Post.Items {
+				if it.NetCode == ev.Pre.Target.NetCode {
+					inPost = true
+					break
+				}
+			}
+			if (ev.Op == netmsg.MSG_TRY_GET && (inPre || !inPost)) || (ev.Op == netmsg.MSG_TRY_DROP && (!inPre || inPost)) {
+				skipped++
+				if key != "" {
+					tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "unsupported")
+				}
+				continue
+			}
+		default:
+			continue
+		}
+
+		// Build isolated Game.exe + OpenNox program with the REAL player, items, and modifiers.
+		p := golden.NewProgram()
+		const (
+			plObj    = golden.ArenaBase + 0x1000
+			itemBase = golden.ArenaBase + 0x1400
+			plUD     = golden.ArenaBase + 0x20000
+			plRec    = golden.ArenaBase + 0x21000
+			zeroInit = golden.ArenaBase + 0x23000
+			modBase  = golden.ArenaBase + 0x24000
+		)
+		p.Fill(plUD, 0x200, 0)
+		p.Fill(plRec, 0x1300, 0)
+		p.Fill(zeroInit, 64, 0)
+
+		var u server.Object
+		u.ObjClass = object.ClassPlayer
+		u.ObjFlags = object.Flags(ev.Pre.ObjFlags) | object.FlagActive
+		u.CarryCapacity = ev.Pre.CarryCapacity
+		u.NetCode = 1
+		p.Write(plObj, objBytes(&u))
+		p.WriteU32(plObj+748, plUD)
+		p.WriteU32(plUD+276, plRec)
+		p.Write(plUD+88, []byte{byte(ev.Pre.PlayerState)})
+		p.WriteU32(plUD+0xe4, ev.Pre.ArmorVal)
+		p.WriteU32(plRec+0, ev.Pre.ArmorEquip, ev.Pre.WeaponEquip)
+		p.WriteU32(plRec+0x808, plObj)
+		p.Write(plRec+0x810, []byte{0})
+		p.Write(plRec+2238, []byte{ev.Pre.PlayerClass, ev.Pre.PlayerStrength})
+		p.WriteU32(plRec+offPlayerGold, uint32(ev.Pre.GoldVal))
+		p.WriteU32(plRec+offPlayerOver, ev.Pre.Field3656)
+
+		// Collect all distinct items (inventory items + optional ground target).
+		items := append([]replayInvItemSnap(nil), ev.Pre.Items...)
+		targetAddr := uint32(0)
+		itemAddrByCode := map[uint32]uint32{}
+		for i, it := range items {
+			addr := itemBase + uint32(i)*0x400
+			itemAddrByCode[it.NetCode] = addr
+		}
+		if ev.Pre.TargetFound {
+			if addr, ok := itemAddrByCode[ev.Pre.Target.NetCode]; ok {
+				targetAddr = addr
+			} else {
+				addr := itemBase + uint32(len(items))*0x400
+				itemAddrByCode[ev.Pre.Target.NetCode] = addr
+				items = append(items, ev.Pre.Target)
+				targetAddr = addr
+			}
+		}
+
+		// Register unique weapon & armor Modifier definitions in the shared arena.
+		var wepHead, armHead uint32
+		seenWepMod := map[uint16]bool{}
+		seenArmMod := map[uint16]bool{}
+		modSlot := uint32(0)
+		for _, it := range items {
+			if !it.HasModDef {
+				continue
+			}
+			if it.IsArmorMod {
+				if seenArmMod[it.TypeInd] {
+					continue
+				}
+				seenArmMod[it.TypeInd] = true
+			} else {
+				if seenWepMod[it.TypeInd] {
+					continue
+				}
+				seenWepMod[it.TypeInd] = true
+			}
+			mAddr := modBase + modSlot*0x80
+			modSlot++
+			p.Fill(mAddr, 88, 0)
+			p.WriteU32(mAddr+4, uint32(it.TypeInd))
+			var b [4]byte
+			binary.LittleEndian.PutUint16(b[0:2], it.ReqStrength)
+			b[2] = it.ModClasses
+			p.Write(mAddr+60, b[:])
+			p.WriteU32(mAddr+64, it.DamageOrArmor)
+			var dm [2]byte
+			binary.LittleEndian.PutUint16(dm[:], it.DamageMin)
+			p.Write(mAddr+72, dm[:])
+			if it.IsArmorMod {
+				p.WriteU32(mAddr+80, armHead)
+				armHead = mAddr
+			} else {
+				p.WriteU32(mAddr+80, wepHead)
+				wepHead = mAddr
+			}
+		}
+		p.WriteU32(vaWepModHead, wepHead)
+		p.WriteU32(vaArmModHead, armHead)
+
+		// Write items into arena and insert existing inventory items in reverse order
+		// so InvFirstItem list order matches the live E2E pre-state identically.
+		for _, it := range items {
+			addr := itemAddrByCode[it.NetCode]
+			var io server.Object
+			io.ObjClass = object.Class(it.ObjClass)
+			io.ObjSubClass = object.SubClass(it.ObjSubClass)
+			io.ObjFlags = object.Flags(it.ObjFlags)
+			io.TypeInd = it.TypeInd
+			io.Weight = it.Weight
+			io.NetCode = it.NetCode
+			p.Write(addr, objBytes(&io))
+			p.WriteU32(addr+692, zeroInit)
+			if it.EquipTableIdx >= 0 {
+				if uint32(it.ObjClass)&0x2000000 != 0 {
+					p.WriteU32(vaArmorTable+uint32(it.EquipTableIdx)*24+8, uint32(it.TypeInd))
+				} else if uint32(it.ObjClass)&0x1001000 != 0 {
+					p.WriteU32(vaWeaponTable+uint32(it.EquipTableIdx)*12+4, uint32(it.TypeInd))
+				}
+			}
+		}
+		for i := len(ev.Pre.Items) - 1; i >= 0; i-- {
+			addr := itemAddrByCode[ev.Pre.Items[i].NetCode]
+			p.CallVoid(vaInvPut, plObj, addr, 0)
+		}
+		if a := itemAddrByCode[ev.Pre.ActiveWepCode]; a != 0 {
+			p.WriteU32(plUD+104, a)
+		}
+		if a := itemAddrByCode[ev.Pre.SecWepCode]; a != 0 {
+			p.WriteU32(plUD+108, a)
+		}
+
+		p.Mark(uint32(evIdx))
+		switch ev.Op {
+		case netmsg.MSG_TRY_EQUIP:
+			if ev.Pre.Target.IsArmorMod {
+				p.Call(vaPlayerEquipArm, plObj, targetAddr, 0, 0)
+			} else {
+				p.Call(vaPlayerEquipWep, plObj, targetAddr, 0, 0)
+			}
+		case netmsg.MSG_TRY_DEQUIP:
+			if ev.Pre.Target.IsArmorMod {
+				p.Call(vaPlayerDequipArm, plObj, targetAddr, 0, 0)
+			} else {
+				p.Call(vaPlayerDequipWep, plObj, targetAddr, 0, 0)
+			}
+		case netmsg.MSG_REPORT_SECONDARY_WEAPON:
+			p.CallVoid(vaSetSecWeapon, plObj, targetAddr)
+		case netmsg.MSG_TRY_GET:
+			p.CallVoid(vaInvPut, plObj, targetAddr, 0)
+		case netmsg.MSG_TRY_DROP:
+			p.CallVoid(vaInvRemove, plObj, targetAddr)
+		}
+		p.Read(plRec, 8)         // ArmorEquip, WeaponEquip
+		p.Read(plUD+0xe4, 4)     // ArmorVal
+		p.Read(plUD+104, 8)      // ActiveWep, SecWep
+		p.Read(plObj+504, 4)     // InvFirstItem
+		if targetAddr != 0 {
+			p.Read(targetAddr+16, 4) // Target.ObjFlags
+		}
+		fields := []golden.Field{
+			wordsField("player.ArmorEquip", "player.WeaponEquip"),
+			wordsField("playerUD.ArmorVal"),
+			wordsField("playerUD.ActiveWep", "playerUD.SecWep"),
+			wordsField("player.InvFirstItem"),
+		}
+		if targetAddr != 0 {
+			fields = append(fields, wordsField("target.ObjFlags"))
+		}
+		res := golden.Check{Program: p, Setup: e2eMovementSide, Fields: fields}.Run(t)
+		if res.Status != "match" && res.Status != "known" {
+			if key != "" {
+				tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "fail")
+			}
+			t.Errorf("%s inv[%d] frame %d %v (code=%d): %s: %s", fixture, evIdx, ev.Frame, ev.Op, ev.RawCode, res.Status, res.Detail)
+			continue
+		}
+		// Cross-check Game.exe's post-state against live E2E post-state!
+		var reads [][]byte
+		for _, r := range (golden.Machine{}).Run(t, p) {
+			if r.Kind == "read" {
+				reads = append(reads, r.Data)
+			}
+		}
+		gotArmEq := binary.LittleEndian.Uint32(reads[0][0:4])
+		gotWepEq := binary.LittleEndian.Uint32(reads[0][4:8])
+		gotArmVal := binary.LittleEndian.Uint32(reads[1][0:4])
+		if ev.Op == netmsg.MSG_TRY_EQUIP || ev.Op == netmsg.MSG_TRY_DEQUIP {
+			if gotArmEq != ev.Post.ArmorEquip || gotWepEq != ev.Post.WeaponEquip || gotArmVal != ev.Post.ArmorVal {
+				t.Errorf("%s inv[%d] frame %d %v live post-state mismatch: Game.exe (armEq=%#x wepEq=%#x armVal=%#x) vs live (armEq=%#x wepEq=%#x armVal=%#x)",
+					fixture, evIdx, ev.Frame, ev.Op, gotArmEq, gotWepEq, gotArmVal, ev.Post.ArmorEquip, ev.Post.WeaponEquip, ev.Post.ArmorVal)
+				if key != "" {
+					tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "fail")
+				}
+				continue
+			}
+		}
+		verified++
+		if ev.Op == netmsg.MSG_TRY_EQUIP {
+			equipCases++
+			equipAgg.Calls += res.Calls
+			equipAgg.Reads += res.Reads
+			equipAgg.Records += res.Records
+		} else if ev.Op == netmsg.MSG_TRY_DEQUIP {
+			dequipCases++
+			dequipAgg.Calls += res.Calls
+			dequipAgg.Reads += res.Reads
+			dequipAgg.Records += res.Records
+		}
+		if key != "" {
+			tracker.MarkPacketScope(ev.Op.String(), false, golden.ScopeRoutine, key, "match")
+		}
+	}
+	if equipCases > 0 {
+		goldenObserveDetail(t, golden.Observation{
+			Scenario:    "inv.equip",
+			Fixture:     fixture,
+			Scope:       golden.ScopeRoutine,
+			Source:      source,
+			Slot:        int(server.HostPlayerIndex),
+			Phase:       "dispatch",
+			Transitions: []string{"equipped-flag"},
+			Cases:       equipCases,
+			Result:      equipAgg,
+		})
+	}
+	if dequipCases > 0 {
+		goldenObserveDetail(t, golden.Observation{
+			Scenario:    "inv.unequip",
+			Fixture:     fixture,
+			Scope:       golden.ScopeRoutine,
+			Source:      source,
+			Slot:        int(server.HostPlayerIndex),
+			Phase:       "dispatch",
+			Transitions: []string{"unequipped-flag"},
+			Cases:       dequipCases,
+			Result:      dequipAgg,
+		})
+	}
+	t.Logf("%s E2E inventory consequences: %d/%d verified against Game.exe (%d skipped for custom enchants/rejections)",
+		fixture, verified, len(tr.InvEvents), skipped)
+}
+
+// verifyE2EAbilities compares real recorded MSG_TRY_ABILITY requests captured
+// during live E2E playback against Game.exe 0x4FBB70.
+func verifyE2EAbilities(t *testing.T, fixture, source string, tl *timeline.Timeline, tr replayE2ETrace, tracker *golden.OpcodeTracker) {
+	t.Helper()
+	pktKeyByDisp := map[int]string{}
+	{
+		dispIdx := 0
+		for _, e := range tl.Entries {
+			switch e.Op {
+			case codec.OpCheckpoint, codec.OpQuestShutdown, codec.OpInit, codec.OpFrame,
+				codec.OpInputEnd, codec.OpPausedInputEnd, codec.OpRunningInputEnd,
+				codec.OpSaveGame, codec.OpLoadSave, codec.OpConsole:
+				dispIdx++
+			case codec.OpMsg:
+				dispIdx++
+				for pi := range e.Packets {
+					pktKeyByDisp[dispIdx] = fmt.Sprintf("e%d:p%d", e.Index, pi)
+					dispIdx++
+				}
+			}
+		}
+	}
+
+	verified, skipped := 0, 0
+	var abilAgg golden.Result
+	abilAgg.Status = "match"
+	var abilTrans, abilRej []string
+	for evIdx, ev := range tr.AbilEvents {
+		key := pktKeyByDisp[ev.DispatchIdx]
+		ab := server.Ability(ev.Abil)
+		// Compare abilities that execute without external object/map allocations
+		// (Infravis, TreadLightly, or any rejected-by-cooldown/state/class/level retry).
+		isSimpleExec := ab == server.AbilityInfravis || ab == server.AbilityTreadLightly
+		isRejection := ev.PreCooldown > 0 || ev.PreActive || ev.PlayerClass != byte(player.Warrior) ||
+			(ev.ObjFlags&uint32(object.FlagDead|object.FlagDestroyed)) != 0 || ev.PlayerState == uint32(server.PlayerState12) ||
+			(ev.SpellLvl == 0 && (ev.GameFlags&uint32(noxflags.GameOnline) == 0 || ev.GameFlags&uint32(noxflags.GameModeQuest) != 0))
+		if !ab.Valid() || (!isSimpleExec && !isRejection) || ev.PreOtherActive != 0 || ev.HasFlagItem {
+			skipped++
+			if key != "" {
+				tracker.MarkPacketScope(netmsg.MSG_TRY_ABILITY.String(), false, golden.ScopeRoutine, key, "unsupported")
+			}
+			continue
+		}
+		p := golden.NewProgram()
+		const (
+			uWar  = golden.ArenaBase + 0x1000
+			udWar = golden.ArenaBase + 0x4000
+		)
+		p.WriteU32(vaGameFlags, ev.GameFlags)
+		p.WriteU32(vaGameFrame, ev.Frame)
+		p.WriteU32(vaAbilDefDelay+52*uint32(ab), uint32(ev.Delay))
+		p.WriteU32(vaAbilDefDur+52*uint32(ab), uint32(ev.Duration))
+
+		var war server.Object
+		war.ObjClass = object.ClassPlayer
+		war.ObjFlags = object.Flags(ev.ObjFlags)
+		war.Buffs = ev.PreBuffs
+		war.NetCode = 760
+		p.Write(uWar, objBytes(&war))
+		p.Fill(udWar, 0x200, 0)
+		p.Write(udWar+88, []byte{byte(ev.PlayerState)})
+		p.WriteU32(uWar+748, udWar)
+		p.Only(golden.Original)
+		p.WriteU32(udWar+276, vaPlayerSlot0)
+		p.Only(golden.Both)
+		p.Fill(vaPlayerSlot0, 0x12dc, 0)
+		p.WriteU32(vaPlayerSlot0+2056, uWar)
+		p.WriteU32(vaPlayerSlot0+2060, 760)
+		p.WriteU32(vaPlayerSlot0+2092, 1)
+		p.Write(vaPlayerSlot0+2238, []byte{ev.PlayerClass})
+		p.WriteU32(vaPlayerSlot0+offPlayerOver, ev.Field3656)
+		p.WriteU32(vaPlayerSlot0+3696+4*uint32(ab), ev.SpellLvl)
+
+		p.Mark(uint32(evIdx))
+		p.CallVoid(vaNetListInit)
+		p.CallVoid(vaAbilInit)
+		if ev.PreCooldown > 0 {
+			p.CallVoid(vaAbilSetCD, uWar, uint32(ab), uint32(ev.PreCooldown))
+		}
+		p.CallVoid(vaAbilExec, uWar, uint32(ab))
+		p.Call(vaAbilGetCD, uWar, uint32(ab))
+		p.Call(vaAbilIsActive, uWar, uint32(ab))
+		p.Read(uWar+340, 4)
+
+		res := golden.Check{Program: p, Setup: e2eMovementSide, Fields: []golden.Field{wordsField("war.Buffs")}}.Run(t)
+		if res.Status != "match" && res.Status != "known" {
+			if key != "" {
+				tracker.MarkPacketScope(netmsg.MSG_TRY_ABILITY.String(), false, golden.ScopeRoutine, key, "fail")
+			}
+			t.Errorf("%s abil[%d] frame %d abil=%d: %s: %s", fixture, evIdx, ev.Frame, ev.Abil, res.Status, res.Detail)
+			continue
+		}
+		// Cross-check Game.exe's post-state against live E2E post-state!
+		var calls []uint32
+		var buffs uint32
+		for _, r := range (golden.Machine{}).Run(t, p) {
+			if r.Kind == "call" {
+				calls = append(calls, r.EAX)
+			} else if r.Kind == "read" && len(r.Data) >= 4 {
+				buffs = binary.LittleEndian.Uint32(r.Data[:4])
+			}
+		}
+		if len(calls) >= 2 {
+			gotCD := int32(calls[len(calls)-2])
+			gotAct := calls[len(calls)-1] != 0
+			if gotCD != ev.PostCooldown || (!ev.PreActive && gotAct != ev.PostActive) || buffs != ev.PostBuffs {
+				t.Errorf("%s abil[%d] frame %d abil=%d live post-state mismatch: Game.exe (cd=%d act=%v buffs=%#x) vs live (cd=%d act=%v buffs=%#x)",
+					fixture, evIdx, ev.Frame, ev.Abil, gotCD, gotAct, buffs, ev.PostCooldown, ev.PostActive, ev.PostBuffs)
+				if key != "" {
+					tracker.MarkPacketScope(netmsg.MSG_TRY_ABILITY.String(), false, golden.ScopeRoutine, key, "fail")
+				}
+				continue
+			}
+		}
+		verified++
+		abilAgg.Calls += res.Calls
+		abilAgg.Reads += res.Reads
+		abilAgg.Records += res.Records
+		if ev.PreCooldown > 0 {
+			abilRej = append(abilRej, "cooldown-retry")
+			abilTrans = append(abilTrans, "cooldown")
+		} else {
+			abilTrans = append(abilTrans, "cast")
+		}
+		if key != "" {
+			tracker.MarkPacketScope(netmsg.MSG_TRY_ABILITY.String(), false, golden.ScopeRoutine, key, "match")
+		}
+	}
+	if verified > 0 {
+		goldenObserveDetail(t, golden.Observation{
+			Scenario:    "spell.cast",
+			Fixture:     fixture,
+			Scope:       golden.ScopeRoutine,
+			Source:      source,
+			Slot:        int(server.HostPlayerIndex),
+			Phase:       "dispatch",
+			Transitions: abilTrans,
+			Rejections:  abilRej,
+			Cases:       verified,
+			Result:      abilAgg,
+		})
+	}
+	t.Logf("%s E2E ability consequences: %d/%d verified against Game.exe (%d skipped for active world-object abilities)",
+		fixture, verified, len(tr.AbilEvents), skipped)
+}
+
+// buildIsolatedTempDataDir creates a temporary Nox data directory containing
+// read-only symlinks to game assets from srcRoot, with completely private
+// writable save/ and recordings/ subdirectories (never linking user saves or
+// writing into the real installation).
+func buildIsolatedTempDataDir(t *testing.T, srcRoot string) string {
+	t.Helper()
+	dst := t.TempDir()
+	entries, err := os.ReadDir(srcRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, ent := range entries {
+		lower := strings.ToLower(ent.Name())
+		switch lower {
+		case "save", "recordings", "logs", "opennox.yml", "nox.cfg":
+			continue
+		}
+		if err := os.Symlink(filepath.Join(srcRoot, ent.Name()), filepath.Join(dst, ent.Name())); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, sub := range []string{"save", "recordings", "logs"} {
+		if err := os.MkdirAll(filepath.Join(dst, sub), 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dst
+}
+
+// runGenerateE2EWorker drives a deterministic short solo session through real
+// mouse/button input on a headless mock seat, writing a completed recording to
+// outRep inside the isolated temp installation.
+func runGenerateE2EWorker(t *testing.T, slot, outRep string) {
+	t.Helper()
+	newSeatSDL = func(_ *slog.Logger, _ string, sz image.Point) (seat.Seat, error) {
+		ms := newDiffMockSeat(sz)
+		var lastFrame uint32 = ^uint32(0)
+		rightDown := false
+		leftDown := false
+		reloaded := false
+		postReloadTicks := 0
+		exiting := false
+		ms.onInputTick = func() {
+			if exiting {
+				if replay.writer == nil {
+					nox_exit(0)
+				}
+				return
+			}
+			if noxServer == nil || noxServer.Frame() == 0 {
+				return
+			}
+			f := noxServer.Frame()
+			if f == lastFrame {
+				return
+			}
+			lastFrame = f
+			moveTo := func(x, y int) {
+				ms.emit(&seat.MouseMoveEvent{Relative: false, Pos: image.Pt(x, y)})
+			}
+			setRight := func(down bool) {
+				if down != rightDown {
+					rightDown = down
+					ms.emit(&seat.MouseButtonEvent{Button: seat.MouseButtonRight, Pressed: down})
+				}
+			}
+			setLeft := func(down bool) {
+				if down != leftDown {
+					leftDown = down
+					ms.emit(&seat.MouseButtonEvent{Button: seat.MouseButtonLeft, Pressed: down})
+				}
+			}
+			if reloaded {
+				postReloadTicks++
+				switch {
+				case postReloadTicks >= 2 && postReloadTicks < 18:
+					moveTo(300, 420)
+					setRight(true) // post-load movement
+				case postReloadTicks >= 18 && postReloadTicks < 24:
+					setRight(false)
+				case postReloadTicks >= 24 && !exiting:
+					setRight(false)
+					exiting = true
+					nox_xxx_replayWriteFrame_4D39B0()
+					noxServer.nox_xxx_replayStopSave_4D33B0()
+					nox_exit(0)
+				}
+				return
+			}
+			switch {
+			case f >= 5 && f < 10:
+				moveTo(420, 310)
+			case f >= 10 && f < 35:
+				moveTo(450, 325)
+				setRight(true) // walk east-southeast
+			case f >= 35 && f < 65:
+				moveTo(640, 390)
+				setRight(true) // run east-southeast
+			case f >= 65 && f < 118:
+				moveTo(120, 120)
+				setRight(true) // turn & run northwest into solid wall!
+			case f >= 118 && f < 126:
+				setRight(false) // decelerate & stop
+			case f == 127:
+				noxClient.ctrl.nox_ctrlevent_action_42E780(player.CCNextWeapon, 0) // swap weapons -> MSG_TRY_DEQUIP/EQUIP/SECONDARY
+			case f == 130:
+				noxClient.ctrl.nox_ctrlevent_action_42E780(player.CCCastSpell4, 0) // MSG_TRY_ABILITY (EyeOfTheWolf)
+			case f == 132:
+				noxClient.ctrl.nox_ctrlevent_action_42E780(player.CCCastSpell4, 0) // rejected cooldown retry
+			case f == 135:
+				moveTo(520, 300)
+				setLeft(true) // melee action
+			case f == 137:
+				setLeft(false)
+			case f == 148:
+				noxClient.ctrl.nox_ctrlevent_action_42E780(player.CCNextWeapon, 0) // swap weapons back
+			case f == 151:
+				noxClient.ctrl.nox_ctrlevent_action_42E670(player.CCAutoSave, 0) // OpSaveGame
+			case f >= 155 && f < 175:
+				moveTo(620, 200)
+				setRight(true) // move before reload
+			case f >= 175:
+				setRight(false)
+				reloaded = true
+				clientLoadCoopGame(common.SaveAuto) // real OpLoadSave reload!
+			}
+		}
+		return ms, nil
+	}
+	dir := t.TempDir()
+	args := []string{
+		"opennox", "-window", "-nolimit",
+		"-config", filepath.Join(dir, "test.yml"),
+		"-logs", dir,
+		"-load-save", slot,
+		"-record", outRep,
+	}
+	if err := RunArgs(args); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// TestGoldenGeneratedE2E creates a deterministic short solo session through
+// normal game input and recording in an isolated temporary installation, then
+// replays it in a fresh worker process through the full E2E verification suite
+// (labeled SourceGeneratedE2E, kept separate from user recordings).
+func TestGoldenGeneratedE2E(t *testing.T) {
+	golden.RequireData(t)
+	if golden.IsWorker() {
+		golden.Check{Setup: e2eMovementSide}.Compare(t)
+		return
+	}
+	if path := os.Getenv("NOX_PLAYBACK_WORKER"); path != "" {
+		runPlaybackWorker(t, path)
+		return
+	}
+	if outRep := os.Getenv("NOX_GENERATE_E2E_OUT"); outRep != "" {
+		runGenerateE2EWorker(t, os.Getenv("NOX_GENERATE_E2E_SLOT"), outRep)
+		return
+	}
+	files := timeline.Recordings(t)
+	var snap *soloSnapshot
+	for _, path := range files {
+		f, err := os.Open(path)
+		if err != nil {
+			continue
+		}
+		s, err := readSoloSnapshot(f)
+		f.Close()
+		if err == nil && s != nil && s.Session.Slot != "" {
+			snap = s
+			break
+		}
+	}
+	if snap == nil {
+		t.Skip("no embedded solo snapshot available to seed isolated generated E2E session")
+	}
+	srcRoot, err := filepath.Abs(os.Getenv("NOX_DATA"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmpData := buildIsolatedTempDataDir(t, srcRoot)
+	if err := snap.restoreSave(tmpData); err != nil {
+		t.Fatalf("restore isolated save: %v", err)
+	}
+	genRep := filepath.Join(t.TempDir(), "generated-warrior.rep")
+	self, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 45*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, self, "-test.run=^TestGoldenGeneratedE2E$")
+	cmd.Env = append(os.Environ(),
+		"NOX_DATA="+tmpData,
+		"NOX_GENERATE_E2E_SLOT="+snap.Session.Slot,
+		"NOX_GENERATE_E2E_OUT="+genRep,
+		"ALSOFT_DRIVERS=null",
+		"SDL_AUDIODRIVER=dummy",
+		"NOX_NET_NAT=false",
+		"NOX_XWIS=false",
+	)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("generate E2E session failed: %v\n%s", err, out[max(0, len(out)-3000):])
+	}
+	runGoldenReplayE2E(t, srcRoot, genRep, "generated-warrior.rep", golden.SourceGeneratedE2E, "^TestGoldenGeneratedE2E$")
 }

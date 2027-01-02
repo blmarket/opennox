@@ -145,12 +145,13 @@ func (s *Server) unitUpdatePlayerImplA(u *server.Object) (a1, v68 bool, _ bool) 
 			return a1, v68, true
 		}
 		v68 = true
-		dp := pl.CursorPos().Sub(u.Pos())
-		dx := float64(dp.X)
-		dy := float64(dp.Y)
+		// Match Game.exe 0x4f8c4b..0x4f8c7c under x87 control word 0x0e7f:
+		// cursor int32 -> float64 minus PosVec float32 in 53-bit chop precision.
+		dx := fpu.Sub(float64(pl.CursorVec.X), float64(u.PosVec.X))
+		dy := fpu.Sub(float64(pl.CursorVec.Y), float64(u.PosVec.Y))
 		a1 = false
 		const runCursorDist = 100
-		if !(ud.State != server.PlayerState5 && (dy*dy+dx*dx <= runCursorDist*runCursorDist) || s.Abils.IsActive(u, server.AbilityTreadLightly)) {
+		if !(ud.State != server.PlayerState5 && (fpu.Add(fpu.Mul(dy, dy), fpu.Mul(dx, dx)) <= runCursorDist*runCursorDist) || s.Abils.IsActive(u, server.AbilityTreadLightly)) {
 			// switch from walking to running
 			a1 = true
 			u.SpeedCur *= 2
@@ -189,8 +190,10 @@ func (s *Server) unitUpdatePlayerImplA(u *server.Object) (a1, v68 bool, _ bool) 
 			if u.HasEnchant(server.ENCHANT_CONFUSED) {
 				u.Direction2 = legacy.Nox_xxx_playerConfusedGetDirection_4F7A40(u)
 			}
-			// update force based on direction, speed, etc
-			u.ForceVec = u.ForceVec.Add(u.Direction2.Vec().Mul(u.SpeedCur))
+			// Match Game.exe 0x4f8e18..0x4f8e38 under x87 control word 0x0e7f.
+			dirVec := u.Direction2.Vec()
+			u.ForceVec.X = fpu.F32(fpu.Add(fpu.Mul(float64(dirVec.X), float64(u.SpeedCur)), float64(u.ForceVec.X)))
+			u.ForceVec.Y = fpu.F32(fpu.Add(fpu.Mul(float64(dirVec.Y), float64(u.SpeedCur)), float64(u.ForceVec.Y)))
 		}
 		if ud.State == server.PlayerState0 {
 			v67, v69 := s.PlayerAnimFrames(4)

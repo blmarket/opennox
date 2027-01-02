@@ -195,6 +195,9 @@ func runPlaybackWorker(t *testing.T, path string) {
 		rec = newPlaybackMusicRecorder()
 		defer func() {
 			music.SetTraceHook(nil)
+			if !replay.reachedEnd {
+				return
+			}
 			data, err := json.Marshal(rec.finish())
 			if err != nil {
 				t.Errorf("marshal music trace: %v", err)

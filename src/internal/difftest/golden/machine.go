@@ -35,8 +35,9 @@ const (
 	cmdFill    = 5
 	cmdMark    = 6
 	cmdCopy    = 10
-	cmdSaveRet = 11
-	cmdReadReg = 12
+	cmdSaveRet  = 11
+	cmdReadReg  = 12
+	cmdWriteReg = 13
 
 	recFault  = 7
 	recSignal = 8
@@ -176,6 +177,14 @@ func (p *Program) ReadReg(slot, off, n uint32) {
 	p.both("readreg")
 	p.word(cmdReadReg, slot&15, off, n)
 	p.steps = append(p.steps, fmt.Sprintf("read r%d+%#x+%d", slot&15, off, n))
+}
+
+// WriteReg writes data starting at regs[slot]+off on each side independently.
+func (p *Program) WriteReg(slot, off uint32, data []byte) {
+	p.word(cmdWriteReg, slot&15, off, uint32(len(data)))
+	p.raw(data)
+	p.raw(make([]byte, (4-len(data)%4)%4))
+	p.steps = append(p.steps, fmt.Sprintf("write r%d+%#x+%d", slot&15, off, len(data)))
 }
 
 // Mark appends a sequence marker, for example a tick number.
@@ -498,6 +507,9 @@ func maxRead(prog []byte) int {
 		case cmdReadReg:
 			n = max(n, int(binary.LittleEndian.Uint32(prog[i+12:])))
 			i += 16
+		case cmdWriteReg:
+			l := int(binary.LittleEndian.Uint32(prog[i+12:]))
+			i += 16 + (l+3)&^3
 		default:
 			i += 4
 		}

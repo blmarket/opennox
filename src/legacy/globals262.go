@@ -6,6 +6,7 @@ import (
 
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/server"
@@ -177,8 +178,9 @@ func nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5 int32) {
 	for v7 := unsafe.Pointer(AsObjectP(p1).InvFirstItem); v7 != nil; v7 = unsafe.Pointer(AsObjectP(v7).InvNextItem) {
 		if uint32(AsObjectP(v7).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(v7).ObjFlags)&0x100 != 0 {
 			it := int32(uintptr(v7))
-			v11 := float32(float64(nox_xxx_itemApplyDefendEffect_415C00(it)) / float64(v10) * float64(a4))
-			nox_xxx_equipDamage_4E16D0(it, a1, a2, a3, float32(v11), a5)
+			// Match Game.exe 0x4E21DF..0x4E21F1 under x87 control word 0x0e7f.
+			v11 := fpu.F32(fpu.Mul(fpu.Div(nox_xxx_itemApplyDefendEffect_415C00(it), float64(v10)), float64(a4)))
+			nox_xxx_equipDamage_4E16D0(it, a1, a2, a3, v11, a5)
 		}
 	}
 }
@@ -194,7 +196,8 @@ func sub_4E2220(a1 *server.Object) float64 {
 				} else {
 					v3 = float64(sub_415BD0((*server.Object)(v1)))
 				}
-				v5 = float32(v3 + float64(v5))
+				// Match Game.exe 0x4E2274..0x4E2278 under x87 control word 0x0e7f.
+				v5 = fpu.F32(fpu.Add(v3, float64(v5)))
 			}
 		}
 	}
@@ -232,17 +235,22 @@ func sub_4E2330(a1, a2, a3, a4 int32, a5 float32, a6 int32) int32 {
 func sub_4E6CE0(a1, a2 *float2) int32 {
 	p1 := (*types.Pointf)(unsafe.Pointer(a1))
 	p2 := (*types.Pointf)(unsafe.Pointer(a2))
-	dx := p2.X - p1.X
-	dy := p2.Y - p1.Y
+	// Match Game.exe 0x4E6CE8..0x4E6D58 under x87 control word 0x0e7f and exact .rdata float32 slopes.
+	dx := fpu.F32(fpu.Sub(float64(p2.X), float64(p1.X)))
+	dy := fpu.F32(fpu.Sub(float64(p2.Y), float64(p1.Y)))
 	dword_5d4594_1565628 = uint32(math.Float32bits(dx))
 	dword_5d4594_1565632 = uint32(math.Float32bits(dy))
-	f652 := float32(float64(dx)*0.41304299 - float64(dy))
+	c583bf0 := float64(math.Float32frombits(0x3ed37a5f))
+	c583bec := float64(math.Float32frombits(0x401af288))
+	c583be8 := float64(math.Float32frombits(0xc01af288))
+	c583be4 := float64(math.Float32frombits(0xbed37a5f))
+	f652 := fpu.F32(fpu.Sub(fpu.Mul(float64(dx), c583bf0), float64(dy)))
 	*memmap.PtrFloat32(0x5D4594, 1565652) = f652
-	v2 := float64(dx)*2.4210529 - float64(dy)
-	*memmap.PtrFloat32(0x5D4594, 1565656) = float32(v2)
-	f636 := float32(float64(dx)*-2.4210529 - float64(dy))
+	v2 := fpu.Sub(fpu.Mul(float64(dx), c583bec), float64(dy))
+	*memmap.PtrFloat32(0x5D4594, 1565656) = fpu.F32(v2)
+	f636 := fpu.F32(fpu.Sub(fpu.Mul(float64(dx), c583be8), float64(dy)))
 	*memmap.PtrFloat32(0x5D4594, 1565636) = f636
-	f708 := float32(float64(dx)*-0.41304299 - float64(dy))
+	f708 := fpu.F32(fpu.Sub(fpu.Mul(float64(dx), c583be4), float64(dy)))
 	*memmap.PtrFloat32(0x5D4594, 1567708) = f708
 	var mask uint32
 	if !(f652 < 0.0) {

@@ -7,6 +7,7 @@ import (
 	"image"
 	"math"
 	"testing"
+	"unsafe"
 
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
@@ -34,6 +35,12 @@ const (
 	vaElevTypesInit        = 0x5D4594 + 2491792 // 4 excluded type IDs + init flag at +2491808
 	vaUpdateFall           = 0x51B870           // nox_xxx_updateFallLogic_51B870
 	vaPlayerSetState       = 0x4FA020           // nox_xxx_playerSetState_4FA020
+	vaCircleBoxCollide     = 0x54AD50           // sub_54AD50 (circle vs box)
+	vaBoxBoxCollide        = 0x550F80           // sub_550F80 (box vs box)
+	vaCircleDoorCollide    = 0x5488B0           // sub_5488B0 (circle vs door)
+	vaBoxWallCollide       = 0x5504B0           // sub_5504B0 (box vs wall)
+	vaPlayerUpdateImpl     = 0x4F8460           // unitUpdatePlayerImplA + unitUpdatePlayerImplB
+	vaSetPlayerAnimFrames  = 0x4F9FB0           // nox_xxx_animPlayerSetFrameRange_4F9FB0
 )
 
 type velocityStep struct {
@@ -125,12 +132,14 @@ func emptyWorld(p *golden.Program) {
 }
 
 func velocitySide(t *testing.T) *golden.GoSide {
-	return goldenSide(t, worldFuncs(t, map[uint32]func(*golden.GoCall){
+	var frameVal, tickRateVal, rngIdx uint32
+	tickRateVal = 30
+	side := goldenSide(t, worldFuncs(t, map[uint32]func(*golden.GoCall){
 		vaUpdateVelocity: func(c *golden.GoCall) { legacy.Nox_xxx_updateObjectsVelocity_5118A0(f32(c.Args[0])) },
 		vaWallCreate: func(c *golden.GoCall) {
 			wl := noxServer.Walls.CreateAtGrid(image.Pt(int(c.Args[0]), int(c.Args[1])))
 			if wl != nil {
-				c.EAX = 1
+				c.EAX = uint32(uintptr(unsafe.Pointer(wl)))
 			}
 		},
 		vaAllocHitArray: func(c *golden.GoCall) { legacy.Nox_xxx_allocHitArray_5486D0() },
@@ -151,7 +160,38 @@ func velocitySide(t *testing.T) *golden.GoSide {
 				c.EAX = 1
 			}
 		},
+		vaCircleBoxCollide: func(c *golden.GoCall) {
+			legacy.GoldenCircleBoxCollide_54AD50(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]))
+		},
+		vaBoxBoxCollide: func(c *golden.GoCall) {
+			legacy.GoldenBoxBoxCollide_550F80(arenaObj(c.Args[0]), arenaObj(c.Args[1]))
+		},
+		vaCircleDoorCollide: func(c *golden.GoCall) {
+			legacy.GoldenCircleDoorCollide_5488B0(arenaObj(c.Args[0]), arenaObj(c.Args[1]), int32(c.Args[2]))
+		},
+		vaBoxWallCollide: func(c *golden.GoCall) {
+			legacy.GoldenBoxWallCollide_5504B0(arenaObj(c.Args[0]))
+		},
+		vaPlayerUpdateImpl: func(c *golden.GoCall) {
+			noxServer.SetFrame(frameVal)
+			noxServer.SetTickRate(tickRateVal)
+			noxServer.Rand.Logic.Reset(int(rngIdx))
+			u := arenaObj(c.Args[0])
+			if oa1, ov68, ok := noxServer.unitUpdatePlayerImplA(u); ok {
+				noxServer.unitUpdatePlayerImplB(u, oa1, ov68)
+			}
+			rngIdx = uint32(noxServer.Rand.Logic.Index())
+		},
+		vaSetPlayerAnimFrames: func(c *golden.GoCall) {
+			noxServer.SetPlayerAnimFrames(int(c.Args[0]), int(c.Args[1]), int(c.Args[2]))
+		},
 	}))
+	side.Globals = append(side.Globals,
+		golden.Var(0x84EA04, &frameVal),
+		golden.Var(0x85B3FC, &tickRateVal),
+		golden.Var(0x62EFD0, &rngIdx),
+	)
+	return side
 }
 
 // worldFuncs adds the OpenNox world initializers to a function table.
@@ -284,6 +324,261 @@ func TestGoldenMovementCollision(t *testing.T) {
 		}
 		t.Logf("wall-block: 6 ticks, final NewPos.X=%v (blocked by wall at grid 101,100)", lastX)
 		goldenObserve(t, "move.collision", 1, res, "wall-blocked")
+	})
+
+	t.Run("circle-wall", func(t *testing.T) {
+		// Exercises sub_54FEF0 -> sub_54FFC0 -> sub_550280 / sub_5502F0 -> sub_550380
+		// with FlagNoCollide OFF and real circle radius (13.0) across multiple wall
+		// directions (NW-SE, NE-SW, cross, corners) so x87 chop wall repulsion and
+		// velocity projection are verified bit-for-bit against Game.exe.
+		p := golden.NewProgram()
+		obj := uint32(golden.ArenaBase + 0x1000)
+		for i := uint32(0); i < 10; i++ {
+			p.WriteU32(vaFlameTypes+4*i, 0xffff)
+		}
+		emptyWorld(p)
+		p.CallVoid(vaAllocHitArray)
+		type wallCase struct {
+			name  string
+			dir   byte
+			wx    uint32
+			wy    uint32
+			pos   types.Pointf
+			force types.Pointf
+		}
+		cases := []wallCase{
+			{name: "dir0-nwse", dir: 0, wx: 100, wy: 100, pos: types.Pointf{X: 2304.5, Y: 2317.25}, force: types.Pointf{X: 4.5, Y: -3.25}},
+			{name: "dir1-nesw", dir: 1, wx: 105, wy: 100, pos: types.Pointf{X: 2420.25, Y: 2306.75}, force: types.Pointf{X: 3.75, Y: 4.1}},
+			{name: "dir2-cross", dir: 2, wx: 110, wy: 100, pos: types.Pointf{X: 2532.0, Y: 2318.5}, force: types.Pointf{X: 4.2, Y: -2.8}},
+			{name: "dir3-corner", dir: 3, wx: 115, wy: 100, pos: types.Pointf{X: 2648.75, Y: 2315.5}, force: types.Pointf{X: 3.3, Y: -3.1}},
+			{name: "dir7-half", dir: 7, wx: 120, wy: 100, pos: types.Pointf{X: 2763.5, Y: 2316.25}, force: types.Pointf{X: 4.0, Y: -3.5}},
+			{name: "dir9-half", dir: 9, wx: 125, wy: 100, pos: types.Pointf{X: 2880.25, Y: 2308.5}, force: types.Pointf{X: 3.5, Y: 3.8}},
+		}
+		for _, wc := range cases {
+			p.CallVoid(vaWallCreate, wc.wx, wc.wy)
+			p.SaveRet(0)
+			p.WriteReg(0, 0, []byte{wc.dir, 0, 0, 0, 0})
+		}
+		var fields []golden.Field
+		mask := map[int][][2]int{}
+		for ci, wc := range cases {
+			var o server.Object
+			o.ObjFlags = object.FlagActive
+			o.PosVec = wc.pos
+			o.NewPos, o.PrevPos = wc.pos, wc.pos
+			o.Float28 = 0.5
+			o.Mass = 50
+			o.NetCode = uint32(100 + ci)
+			o.TypeInd = 1
+			o.Shape.Kind = server.ShapeKindCircle
+			o.Shape.Circle.R = 13.0
+			o.UpdateCollider(o.PosVec)
+			p.Write(obj, objBytes(&o))
+			p.WriteU32(vaCollideHead, obj, obj)
+			for tick := uint32(0); tick < 8; tick++ {
+				p.Mark(uint32(ci*100) + tick)
+				p.WriteF32(obj+88, wc.force.X, wc.force.Y)
+				for j := 0; j < 5; j++ {
+					p.CallVoid(vaUpdateVelocity, math.Float32bits(0.2))
+				}
+				p.Read(obj, objSize)
+				mask[len(fields)] = callbackMask
+				fields = append(fields, objField(wc.name))
+				p.Copy(obj+72, obj+56, 8)
+				p.Copy(obj+56, obj+64, 8)
+			}
+		}
+		res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask}.Compare(t)
+		if golden.IsWorker() {
+			return
+		}
+		// Verify wall repulsion actually occurred on Game.exe (non-zero Pos24).
+		var reads [][]byte
+		for _, r := range (golden.Machine{}).Run(t, p) {
+			if r.Kind == "read" {
+				reads = append(reads, r.Data)
+			}
+		}
+		contacts := 0
+		for _, rd := range reads {
+			if binary.LittleEndian.Uint32(rd[96:100]) != 0 || binary.LittleEndian.Uint32(rd[100:104]) != 0 {
+				contacts++
+			}
+		}
+		if contacts == 0 {
+			t.Fatalf("circle-wall produced zero wall repulsion contacts across %d reads", len(reads))
+		}
+		t.Logf("circle-wall: %d wall directions x 8 ticks, %d wall-contact reads matched Game.exe bit-for-bit", len(cases), contacts)
+		goldenObserve(t, "move.collision", len(cases), res, "wall-blocked", "collision-response")
+	})
+
+	t.Run("shapes-door-box", func(t *testing.T) {
+		p := golden.NewProgram()
+		const (
+			u1     = golden.ArenaBase + 0x1000
+			u2     = golden.ArenaBase + 0x1400
+			door   = golden.ArenaBase + 0x1800
+			doorUD = golden.ArenaBase + 0x2000
+		)
+		emptyWorld(p)
+		p.CallVoid(vaAllocHitArray)
+		var fields []golden.Field
+		mask := map[int][][2]int{}
+
+		// 1. Circle vs Box (0x54AD50) with non-trivial velocities and diagonal overlap.
+		var c1, b1 server.Object
+		c1.ObjFlags, b1.ObjFlags = object.FlagActive, object.FlagActive
+		c1.PosVec, c1.NewPos, c1.VelVec = types.Pointf{X: 300.3, Y: 305.7}, types.Pointf{X: 300.3, Y: 305.7}, types.Pointf{X: 3.7, Y: -2.1}
+		b1.PosVec, b1.NewPos, b1.VelVec = types.Pointf{X: 315.1, Y: 312.4}, types.Pointf{X: 315.1, Y: 312.4}, types.Pointf{X: -1.3, Y: 0.9}
+		c1.Mass, b1.Mass = 35, 50
+		c1.Shape.Kind, c1.Shape.Circle.R = server.ShapeKindCircle, 13.0
+		b1.Shape.Kind = server.ShapeKindBox
+		b1.Shape.Box.W, b1.Shape.Box.H = 24, 24
+		b1.Shape.Box.Calc()
+		c1.NetCode, b1.NetCode = 201, 202
+		p.Mark(1)
+		p.Write(u1, objBytes(&c1))
+		p.Write(u2, objBytes(&b1))
+		p.CallVoid(vaCircleBoxCollide, u1, u2, 0)
+		p.Read(u1, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("circle-box.u1"))
+
+		// 2. Box vs Box (0x550F80) with rotated box overlap.
+		var b2, b3 server.Object
+		b2.ObjFlags, b3.ObjFlags = object.FlagActive, object.FlagActive
+		b2.PosVec, b2.NewPos = types.Pointf{X: 500.25, Y: 504.75}, types.Pointf{X: 500.25, Y: 504.75}
+		b3.PosVec, b3.NewPos = types.Pointf{X: 511.6, Y: 510.2}, types.Pointf{X: 511.6, Y: 510.2}
+		b2.Mass, b3.Mass = 40, 40
+		b2.Shape.Kind, b3.Shape.Kind = server.ShapeKindBox, server.ShapeKindBox
+		b2.Shape.Box.W, b2.Shape.Box.H = 24, 24
+		b2.Shape.Box.Calc()
+		b3.Shape.Box.W, b3.Shape.Box.H = 24, 24
+		b3.Shape.Box.Calc()
+		b2.NetCode, b3.NetCode = 203, 204
+		p.Mark(2)
+		p.Write(u1, objBytes(&b2))
+		p.Write(u2, objBytes(&b3))
+		p.CallVoid(vaBoxBoxCollide, u1, u2)
+		p.Read(u1, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("box-box.u1"))
+
+		// 3. Circle vs Door (0x5488B0) with non-zero velocity & repulsion.
+		var dObj, uDoor server.Object
+		dObj.ObjClass, dObj.ObjFlags = object.ClassDoor, object.FlagActive
+		dObj.PosVec, dObj.NewPos = types.Pointf{X: 700, Y: 700}, types.Pointf{X: 700, Y: 700}
+		dObj.NetCode = 205
+		uDoor.ObjFlags = object.FlagActive
+		uDoor.PosVec, uDoor.NewPos, uDoor.VelVec = types.Pointf{X: 708.5, Y: 695.25}, types.Pointf{X: 708.5, Y: 695.25}, types.Pointf{X: -3.25, Y: 2.75}
+		uDoor.Mass = 50
+		uDoor.Shape.Kind, uDoor.Shape.Circle.R = server.ShapeKindCircle, 13.0
+		uDoor.NetCode = 206
+		p.Mark(3)
+		p.Fill(doorUD, 64, 0)
+		p.WriteU32(doorUD+0, 32)  // Direction
+		p.WriteU32(doorUD+4, 4)   // Angle
+		p.WriteU32(doorUD+8, 4)   // TargetAngle
+		p.Write(door, objBytes(&dObj))
+		p.WriteU32(door+748, doorUD)
+		p.Write(u1, objBytes(&uDoor))
+		p.CallVoid(vaCircleDoorCollide, door, u1, 1)
+		p.Read(u1, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("circle-door.u1"))
+		p.Read(doorUD, 64)
+		fields = append(fields, wordsField("circle-door.doorUD"))
+
+		// 4. Box vs Wall (0x5504B0 -> sub_550580).
+		p.CallVoid(vaWallCreate, 130, 100)
+		p.SaveRet(0)
+		p.WriteReg(0, 0, []byte{0, 0, 0, 0, 0}) // NW-SE wall at X=2990..3013, Y=2300..2323
+		var bw server.Object
+		bw.ObjFlags = object.FlagActive
+		bw.PosVec, bw.NewPos, bw.PrevPos = types.Pointf{X: 2997.25, Y: 2314.75}, types.Pointf{X: 2997.25, Y: 2314.75}, types.Pointf{X: 2992.0, Y: 2319.0}
+		bw.VelVec = types.Pointf{X: 2.5, Y: -2.25}
+		bw.Mass = 40
+		bw.Shape.Kind = server.ShapeKindBox
+		bw.Shape.Box.W, bw.Shape.Box.H = 20, 20
+		bw.Shape.Box.Calc()
+		bw.UpdateCollider(bw.PosVec)
+		bw.NetCode = 207
+		p.Mark(4)
+		p.Write(u1, objBytes(&bw))
+		p.CallVoid(vaBoxWallCollide, u1)
+		p.Read(u1, objSize)
+		mask[len(fields)] = callbackMask
+		fields = append(fields, objField("box-wall.u1"))
+
+		res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask}.Compare(t)
+		t.Logf("shapes-door-box: 4 collision shape routines compared, %d calls and %d reads matched Game.exe", res.Calls, res.Reads)
+	})
+
+	t.Run("player-update-4F8460", func(t *testing.T) {
+		// Calls Game.exe 0x4F8460 (unitUpdatePlayerImplA + ImplB) directly across
+		// walking (<100px), running (>100px), and multiple non-cardinal directions
+		// to verify x87 53-bit chop movement force, SpeedCur doubling, and walk/run
+		// distance threshold bit-for-bit against OpenNox.
+		p := golden.NewProgram()
+		const (
+			uAddr = golden.ArenaBase + 0x1000
+			plUD  = golden.ArenaBase + 0x2000
+			plRec = golden.ArenaBase + 0x3000
+		)
+		emptyWorld(p)
+		p.WriteU32(0x84EA04, 100) // gameFrame = 100
+		p.WriteU32(0x85B3FC, 30)  // tickRate = 30
+		p.WriteU32(0x62EFD0, 17)  // Rand.Logic.Index = 17
+		p.CallVoid(vaSetPlayerAnimFrames, 4, 12, 1) // walk: 12 frames, div 1
+		p.CallVoid(vaSetPlayerAnimFrames, 6, 12, 1) // run: 12 frames, div 1
+		p.Fill(plUD, 0x200, 0)
+		p.Fill(plRec, 0x1300, 0)
+		p.WriteU32(plUD+0x114, plRec)      // ud.Player = plRec
+		p.WriteU32(plRec+0x808, uAddr)     // pl.PlayerUnit = uAddr
+		p.Write(plRec+0x810, []byte{0})    // pl.PlayerInd = 0
+		p.WriteU32(plRec+0xe60, 0x10)      // pl.Field3680 = 0x10 (input enabled)
+
+		type moveCase struct {
+			name    string
+			state   byte
+			dir     uint16
+			speed   float32
+			pos     types.Pointf
+			cursorX int32
+			cursorY int32
+		}
+		cases := []moveCase{
+			{name: "walk-diag-47", state: 0, dir: 47, speed: 3.0, pos: types.Pointf{X: 1000.25, Y: 1000.75}, cursorX: 1040, cursorY: 1040},
+			{name: "run-diag-47", state: 0, dir: 47, speed: 3.0, pos: types.Pointf{X: 1000.25, Y: 1000.75}, cursorX: 1200, cursorY: 1200},
+			{name: "run-state5-19", state: 5, dir: 19, speed: 2.35, pos: types.Pointf{X: 500.125, Y: 600.375}, cursorX: 510, cursorY: 610},
+			{name: "walk-near-100px", state: 0, dir: 113, speed: 2.7, pos: types.Pointf{X: 1000.0, Y: 1000.0}, cursorX: 1060, cursorY: 1080},
+			{name: "run-over-100px", state: 0, dir: 113, speed: 2.7, pos: types.Pointf{X: 1000.0, Y: 1000.0}, cursorX: 1061, cursorY: 1080},
+			{name: "run-diag-211", state: 5, dir: 211, speed: 1.9, pos: types.Pointf{X: 2300.5, Y: 2300.5}, cursorX: 2100, cursorY: 2050},
+		}
+		var fields []golden.Field
+		mask := map[int][][2]int{}
+		for i, c := range cases {
+			var o server.Object
+			o.ObjClass = object.ClassPlayer
+			o.ObjFlags = object.FlagActive
+			o.NetCode = uint32(300 + i)
+			o.PosVec, o.NewPos, o.PrevPos = c.pos, c.pos, c.pos
+			o.SpeedBase, o.SpeedCur = c.speed, c.speed
+			o.Direction1, o.Direction2 = server.Dir16(c.dir), server.Dir16(c.dir)
+			o.Mass = 50
+			p.Mark(uint32(i))
+			p.Write(uAddr, objBytes(&o))
+			p.WriteU32(uAddr+748, plUD)
+			p.Write(plUD+0x58, []byte{c.state})
+			p.WriteU32(plRec+0x8ec, uint32(c.cursorX), uint32(c.cursorY))
+			p.CallVoid(vaPlayerUpdateImpl, uAddr)
+			p.Read(uAddr, objSize)
+			mask[len(fields)] = callbackMask
+			fields = append(fields, objField(c.name))
+		}
+		res := golden.Check{Program: p, Setup: velocitySide, Fields: fields, Mask: mask}.Compare(t)
+		t.Logf("player-update-4F8460: %d movement force cases matched Game.exe bit-for-bit", len(cases))
+		goldenObserve(t, "move.start", len(cases), res, "velocity-from-force")
 	})
 
 	t.Run("circle-circle", func(t *testing.T) {

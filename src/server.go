@@ -27,6 +27,7 @@ import (
 	"github.com/opennox/libs/console"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/internal/alloc"
@@ -184,9 +185,13 @@ func (s *Server) updateUnitsCCC() {
 		if obj.Field541 > 4 {
 			obj.Field541 = 4
 		}
-		obj.SpeedCur = (obj.SpeedBonus + obj.SpeedBase) * (1 - 0.2*float32(obj.Field541))
+		// Match Game.exe 0x51b48c..0x51b4b9 under x87 control word 0x0e7f.
+		obj.SpeedCur = fpu.F32(fpu.Mul(
+			fpu.Mul(fpu.Add(float64(obj.SpeedBonus), float64(obj.SpeedBase)), fpu.Sub(5.0, float64(obj.Field541))),
+			float64(float32(0.2)),
+		))
 		if obj.HasEnchant(server.ENCHANT_SLOWED) {
-			obj.SpeedCur *= 0.5
+			obj.SpeedCur = fpu.F32(fpu.Mul(float64(obj.SpeedCur), 0.5))
 		}
 		if obj.Field541 != 0 || obj.Poison540 != 0 {
 			if obj.Field542 > 0 {

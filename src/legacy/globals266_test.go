@@ -306,5 +306,5 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 		}
 		res = append(res, k, ret)
 	}
-	require.Equal(t, "95423ed8f85b8e159447f3a18219399000356af0", hashResults(res...))
+	require.Equal(t, "f5f351c95304b9d71bfaa36a34a4f8fd1418c8ec", hashResults(res...))
 }

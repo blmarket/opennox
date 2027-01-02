@@ -134,8 +134,8 @@ func (a *serverAbilities) SetCooldown(a1 *Object, abil Ability, cd int) {
 	if pl == nil {
 		return
 	}
-	ad, ok := a.ByUnit[pl.PlayerUnit]
-	if !ok {
+	ad := a.GetFor(pl.PlayerUnit)
+	if ad == nil {
 		return
 	}
 	ad.Cooldowns[abil] = cd

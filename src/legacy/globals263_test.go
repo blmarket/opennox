@@ -581,5 +581,5 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 		}
 		res = append(res, ret, delRefs, dmgs, cbLogs, moveCalls, stateCalls, vm.refs(mems), net.sent(), nl.take(), snd.take(mems))
 	}
-	require.Equal(t, "b0c34ce9b9e6eed22ae95f1e1ec7152ddd73c06a", hashResults(res...))
+	require.Equal(t, "187b543d4c670d977a9e991f5bbaa82885b4cfbe", hashResults(res...))
 }

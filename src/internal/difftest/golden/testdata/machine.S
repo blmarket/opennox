@@ -18,6 +18,7 @@
 #  10 COPY  dst src len
 #  11 SAVERET slot                 (saves last call's raw EAX into regs[slot])
 #  12 READREG slot off len         -> 3 len bytes... (reads from regs[slot]+off)
+#  13 WRITEREG slot off len bytes... (padded to 4, writes to regs[slot]+off)
 # Faults: 7 import ret            (unsupported import, exit 3)
 #         8 signal eip addr       (crash, exit 4)
 .section .image,"awx"
@@ -137,6 +138,8 @@ next:
     je cmd_saveret
     cmp $12, %eax
     je cmd_readreg
+    cmp $13, %eax
+    je cmd_writereg
     jmp failed
 
 cmd_saveret:
@@ -154,6 +157,22 @@ cmd_readreg:
     add %eax, %ebx
     lodsl
     jmp do_read
+
+cmd_writereg:
+    lodsl
+    and $15, %eax
+    mov regs(,%eax,4), %edi
+    lodsl
+    add %eax, %edi
+    lodsl
+    mov %eax, %ecx
+    add $3, %eax
+    and $-4, %eax
+    mov %esi, %edx
+    add %eax, %edx
+    rep movsb
+    mov %edx, %esi
+    jmp next
 
 cmd_copy:
     lodsl

@@ -3,6 +3,8 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -293,6 +295,62 @@ func GoldenScriptDialog_548D30(u *server.Object, ans int8) {
 	nox_xxx_scriptDialog_548D30(asObjectC(u), ans)
 }
 
+func GoldenCircleBoxCollide_54AD50(a1, a2 *server.Object, a3 int32) {
+	sub_54AD50(int32(uintptr(unsafe.Pointer(a1))), int32(uintptr(unsafe.Pointer(a2))), a3)
+}
+
+func GoldenBoxBoxCollide_550F80(a1, a2 *server.Object) {
+	sub_550F80((*float32)(unsafe.Pointer(a1)), int32(uintptr(unsafe.Pointer(a2))))
+}
+
+func GoldenCircleDoorCollide_5488B0(door, obj *server.Object, a3 int32) {
+	sub_5488B0((*int32)(unsafe.Pointer(door)), (*float32)(unsafe.Pointer(obj)), a3)
+}
+
+func GoldenBoxWallCollide_5504B0(obj *server.Object) {
+	sub_5504B0(int32(uintptr(unsafe.Pointer(obj))))
+}
+
+func GoldenRecalcArmor_53E300(u *server.Object) int32 {
+	return nox_xxx_recalculateArmorVal_53E300(u)
+}
+
+func GoldenDamageItems_4E2180(u, attacker, src *server.Object, dmg, dmgType int32) {
+	nox_xxx_playerDamageItems_4E2180(int32(uintptr(unsafe.Pointer(u))), int32(uintptr(unsafe.Pointer(attacker))), int32(uintptr(unsafe.Pointer(src))), dmg, dmgType)
+}
+
+func GoldenCalcBoltDamage_4EF1E0(str int32, mod *server.Modifier) float64 {
+	return nox_xxx_calcBoltDamage_4EF1E0(str, mod)
+}
+
+func GoldenSetSecondaryWeapon_53AB90(u, item *server.Object) {
+	sub_53AB90(int32(uintptr(unsafe.Pointer(u))), int32(uintptr(unsafe.Pointer(item))))
+}
+
+func GoldenPlayerEquipWeapon_53A420(u, item *server.Object, a3, a4 int32) int32 {
+	return nox_xxx_playerEquipWeapon_53A420((*uint32)(unsafe.Pointer(u)), asObjectC(item), a3, a4)
+}
+
+func GoldenPlayerDequipWeapon_53A140(u, item *server.Object, a3, a4 int32) int32 {
+	return nox_xxx_playerDequipWeapon_53A140((*uint32)(unsafe.Pointer(u)), asObjectC(item), a3, a4)
+}
+
+func GoldenPlayerEquipArmor_53E650(u, item *server.Object, a3, a4 int32) int32 {
+	return nox_xxx_playerEquipArmor_53E650((*uint32)(unsafe.Pointer(u)), asObjectC(item), a3, a4)
+}
+
+func GoldenPlayerDequipArmor_53E430(u, item *server.Object, a3, a4 int32) int32 {
+	return sub_53E430((*uint32)(unsafe.Pointer(u)), asObjectC(item), a3, a4)
+}
+
+func GoldenMeleeTargetScan_5386A0(target, attacker *server.Object) {
+	sub_5386A0(int32(uintptr(unsafe.Pointer(target))), int32(uintptr(unsafe.Pointer(attacker))))
+}
+
+func GoldenTestTwoPointsDir_4E6E50(p1 *types.Pointf, dir int32, p2 *types.Pointf) int32 {
+	return nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(p1)), dir, (*float2)(unsafe.Pointer(p2)))
+}
+
 func init() {
 	registerGoldenVar(0x5D4594+2488604, &dword_5d4594_2488604) // collide/update list head
 	registerGoldenVar(0x5D4594+2488608, &dword_5d4594_2488608) // collide/update list tail
@@ -303,4 +361,6 @@ func init() {
 	registerGoldenVar(0x5D4594+2649712, &dword_5d4594_2649712) // active player bitmask for important messages
 	registerGoldenVar(0x5D4594+1565512, &dword_5d4594_1565512) // important message list head
 	registerGoldenVar(0x5D4594+1565516, &dword_5d4594_1565516) // important message list tail
+	registerGoldenVar(0x5D4594+2488652, &dword_5d4594_2488652) // melee best distance (0x833ee0)
+	registerGoldenVar(0x5D4594+2488660, &dword_5d4594_2488660) // melee best target (0x833ee8)
 }

@@ -220,6 +220,12 @@ func (g *GoSide) Exec(prog []byte) (out []byte) {
 			for len(out)%4 != 0 {
 				out = append(out, 0)
 			}
+		case cmdWriteReg:
+			slot, off, n := u32()&15, u32(), u32()
+			data := prog[:n]
+			base := regs[slot] + off
+			copy(unsafe.Slice((*byte)(unsafe.Pointer(uintptr(base))), n), data)
+			prog = prog[(n+3)&^3:]
 		case cmdRead:
 			addr, n := u32(), u32()
 			src := make([]byte, n)

@@ -1,9 +1,11 @@
 package opennox
 
 import (
+	"encoding/binary"
 	"encoding/gob"
 	"math"
 	"os"
+	"unsafe"
 
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/object"
@@ -118,11 +120,96 @@ type replayMapWalls struct {
 	Walls   []replayWallSnap
 }
 
+// replayInvItemSnap captures a real inventory or ground item's fixed-width
+// attributes and modifier definition (no pointers).
+type replayInvItemSnap struct {
+	NetCode          uint32
+	TypeInd          uint16
+	ObjClass         uint32
+	ObjSubClass      uint32
+	ObjFlags         uint32
+	Weight           uint8
+	HolderNetCode    uint32
+	OwnerNetCode     uint32
+	HasModDef        bool
+	IsArmorMod       bool
+	ReqStrength      uint16
+	ModClasses       byte
+	DamageOrArmor          uint32 // float32 bits
+	DamageMin              uint16
+	EquipTableIdx          int16
+	HasEngageCallback      bool
+	HasArmorDefendCallback bool
+}
+
+// replayInvStateSnap captures player inventory & equipment state before/after
+// a real recorded inventory packet.
+type replayInvStateSnap struct {
+	PlayerClass     byte
+	PlayerStrength  byte
+	CarryCapacity   uint16
+	GoldVal         int32
+	Field3656       uint32
+	Field3680       uint32
+	PlayerState     uint32
+	ObjFlags        uint32
+	ArmorEquip      uint32
+	WeaponEquip     uint32
+	ArmorVal        uint32 // float32 bits (ud.Field57)
+	ActiveWepCode   uint32
+	SecWepCode      uint32
+	ActiveAbilities uint32
+	Items           []replayInvItemSnap
+	TargetFound     bool
+	Target          replayInvItemSnap
+}
+
+// replayInvEvent records one live inventory packet (MSG_TRY_GET/EQUIP/DEQUIP/DROP/REPORT_SECONDARY_WEAPON).
+type replayInvEvent struct {
+	DispatchIdx int
+	Frame       uint32
+	MapGen      int
+	Slot        byte
+	Op          netmsg.Op
+	RawCode     uint16
+	Pre         replayInvStateSnap
+	Post        replayInvStateSnap
+}
+
+// replayAbilEvent records one live MSG_TRY_ABILITY packet before and after dispatch.
+type replayAbilEvent struct {
+	DispatchIdx      int
+	Frame            uint32
+	MapGen           int
+	Slot             byte
+	Abil             uint8
+	GameFlags        uint32
+	PlayerClass      byte
+	ObjFlags         uint32
+	PlayerState      uint32
+	Field3656        uint32
+	Field3680        uint32
+	SpellLvl         uint32
+	Delay            int32
+	Duration         int32
+	PreBuffs         uint32
+	PostBuffs        uint32
+	PreCooldown      int32
+	PostCooldown     int32
+	PreActive        bool
+	PostActive       bool
+	PreOtherActive   uint32 // bitmask of active abilities before call
+	PostOtherActive  uint32 // bitmask of active abilities after call
+	HasFlagItem      bool
+}
+
 // replayE2ETrace is the serialized passive trace emitted by the E2E playback worker.
 type replayE2ETrace struct {
 	Dispatches []replayDispatchRecord
 	Ticks      []replayTickTrace
 	Maps       []replayMapWalls
+	InvEvents  []replayInvEvent
+	AbilEvents []replayAbilEvent
 	ReachedEnd bool
 	Checked    int
 }
@@ -255,6 +342,191 @@ func (r *replayTraceRecorder) onAfterCommit(s *Server) {
 	}
 }
 
+func snapshotInvItem(s *Server, it *server.Object) replayInvItemSnap {
+	sn := replayInvItemSnap{
+		NetCode:       it.NetCode,
+		TypeInd:       it.TypeInd,
+		ObjClass:      uint32(it.ObjClass),
+		ObjSubClass:   uint32(it.ObjSubClass),
+		ObjFlags:      uint32(it.ObjFlags),
+		Weight:        it.Weight,
+		EquipTableIdx: -1,
+	}
+	if it.InvHolder != nil {
+		sn.HolderNetCode = it.InvHolder.NetCode
+	}
+	if it.ObjOwner != nil {
+		sn.OwnerNetCode = it.ObjOwner.NetCode
+	}
+	if it.InitData != nil && (uint32(it.ObjClass)&(0x1001000|0x2000000)) != 0 {
+		mi := (*server.ModifierInitData)(it.InitData)
+		for _, m := range mi.Modifiers[2:4] {
+			if m != nil && (m.Engage112 != nil || m.Disengage116 != nil) {
+				sn.HasEngageCallback = true
+				break
+			}
+		}
+		if uint32(it.ObjClass)&0x2000000 != 0 && mi.Modifiers[0] != nil && mi.Modifiers[0].Defend76.Fnc != nil {
+			sn.HasArmorDefendCallback = true
+		}
+	}
+	if uint32(it.ObjClass)&0x2000000 != 0 {
+		sn.EquipTableIdx = int16(s.Armor.TableIndex(int(it.TypeInd)))
+		if mod := s.Modif.Nox_xxx_equipClothFindDefByTT413270(int(it.TypeInd)); mod != nil {
+			sn.HasModDef = true
+			sn.IsArmorMod = true
+			sn.ReqStrength = mod.ReqStrength60
+			sn.ModClasses = mod.Classes62
+			sn.DamageOrArmor = math.Float32bits(mod.DamageCoeffOrArmor64)
+			sn.DamageMin = mod.DamageMin72
+		}
+	} else if uint32(it.ObjClass)&0x1001000 != 0 {
+		sn.EquipTableIdx = int16(s.Weapons.TableIndex(int(it.TypeInd)))
+		if mod := s.Modif.Nox_xxx_getProjectileClassById413250(int(it.TypeInd)); mod != nil {
+			sn.HasModDef = true
+			sn.ReqStrength = mod.ReqStrength60
+			sn.ModClasses = mod.Classes62
+			sn.DamageOrArmor = math.Float32bits(mod.DamageCoeffOrArmor64)
+			sn.DamageMin = mod.DamageMin72
+		}
+	}
+	return sn
+}
+
+func captureInvState(s *Server, pl *server.Player, u *server.Object, targetCode uint16) replayInvStateSnap {
+	st := replayInvStateSnap{
+		PlayerClass:   byte(pl.PlayerClass()),
+		PlayerStrength: byte(pl.Info().Field2239()),
+		CarryCapacity: u.CarryCapacity,
+		GoldVal:       int32(pl.GoldVal),
+		Field3656:     pl.Field3656,
+		Field3680:     pl.Field3680,
+		ObjFlags:      uint32(u.ObjFlags),
+		ArmorEquip:    pl.ArmorEquip,
+		WeaponEquip:   pl.WeaponEquip,
+	}
+	if ud := u.UpdateDataPlayer(); ud != nil {
+		st.PlayerState = uint32(ud.State)
+		st.ArmorVal = ud.Field57
+		if ud.Field26 != 0 {
+			st.ActiveWepCode = (*server.Object)(unsafe.Pointer(uintptr(ud.Field26))).NetCode
+		}
+		if ud.Field27 != 0 {
+			st.SecWepCode = (*server.Object)(unsafe.Pointer(uintptr(ud.Field27))).NetCode
+		}
+	}
+	for ab := server.Ability(1); ab < server.AbilityMax; ab++ {
+		if s.Abils.IsActive(u, ab) {
+			st.ActiveAbilities |= 1 << uint(ab)
+		}
+	}
+	dynCode := int(targetCode) & 0x7fff
+	for it := u.InvFirstItem; it != nil; it = it.InvNextItem {
+		is := snapshotInvItem(s, it)
+		st.Items = append(st.Items, is)
+		if int(it.NetCode) == dynCode {
+			st.TargetFound = true
+			st.Target = is
+		}
+	}
+	if !st.TargetFound && dynCode != 0 {
+		if obj := s.getObjectFromNetCode(dynCode); obj != nil {
+			st.TargetFound = true
+			st.Target = snapshotInvItem(s, obj)
+		}
+	}
+	return st
+}
+
+func (r *replayTraceRecorder) beforeInvPacket(s *Server, slot ntype.PlayerInd, op netmsg.Op, data []byte, pl *server.Player, u *server.Object) *replayInvEvent {
+	switch op {
+	case netmsg.MSG_TRY_GET, netmsg.MSG_TRY_EQUIP, netmsg.MSG_TRY_DEQUIP, netmsg.MSG_TRY_DROP, netmsg.MSG_REPORT_SECONDARY_WEAPON:
+	default:
+		return nil
+	}
+	if len(data) < 3 || pl == nil || u == nil {
+		return nil
+	}
+	code := binary.LittleEndian.Uint16(data[1:3])
+	return &replayInvEvent{
+		DispatchIdx: len(r.trace.Dispatches),
+		Frame:       s.Frame(),
+		MapGen:      r.mapGen,
+		Slot:        byte(slot),
+		Op:          op,
+		RawCode:     code,
+		Pre:         captureInvState(s, pl, u, code),
+	}
+}
+
+func (r *replayTraceRecorder) afterInvPacket(s *Server, ev *replayInvEvent, pl *server.Player, u *server.Object) {
+	if ev == nil || pl == nil || u == nil {
+		return
+	}
+	ev.Post = captureInvState(s, pl, u, ev.RawCode)
+	r.trace.InvEvents = append(r.trace.InvEvents, *ev)
+}
+
+func (r *replayTraceRecorder) beforeAbilPacket(s *Server, slot ntype.PlayerInd, op netmsg.Op, data []byte, pl *server.Player, u *server.Object) *replayAbilEvent {
+	if op != netmsg.MSG_TRY_ABILITY || len(data) < 2 || pl == nil || u == nil {
+		return nil
+	}
+	ab := server.Ability(data[1])
+	ev := &replayAbilEvent{
+		DispatchIdx: len(r.trace.Dispatches),
+		Frame:       s.Frame(),
+		MapGen:      r.mapGen,
+		Slot:        byte(slot),
+		Abil:        data[1],
+		GameFlags:   uint32(noxflags.GetGame()),
+		PlayerClass: byte(pl.PlayerClass()),
+		ObjFlags:    uint32(u.ObjFlags),
+		Field3656:   pl.Field3656,
+		Field3680:   pl.Field3680,
+		PreBuffs:    u.Buffs,
+	}
+	if ud := u.UpdateDataPlayer(); ud != nil {
+		ev.PlayerState = uint32(ud.State)
+	}
+	if ab.Valid() {
+		ev.SpellLvl = pl.SpellLvl[ab]
+		ev.Delay = int32(s.abilities.getDelay(ab))
+		ev.Duration = int32(s.abilities.getDuration(ab))
+		ev.PreCooldown = int32(s.Abils.GetCooldown(u, ab))
+		ev.PreActive = s.Abils.IsActive(u, ab)
+	}
+	for a := server.Ability(1); a < server.AbilityMax; a++ {
+		if a != ab && s.Abils.IsActive(u, a) {
+			ev.PreOtherActive |= 1 << uint(a)
+		}
+	}
+	for it := u.FirstItem(); it != nil; it = it.NextItem() {
+		if it.Class().Has(object.ClassFlag) {
+			ev.HasFlagItem = true
+			break
+		}
+	}
+	return ev
+}
+
+func (r *replayTraceRecorder) afterAbilPacket(s *Server, ev *replayAbilEvent, pl *server.Player, u *server.Object) {
+	if ev == nil || pl == nil || u == nil {
+		return
+	}
+	ab := server.Ability(ev.Abil)
+	ev.PostBuffs = u.Buffs
+	if ab.Valid() {
+		ev.PostCooldown = int32(s.Abils.GetCooldown(u, ab))
+		ev.PostActive = s.Abils.IsActive(u, ab)
+	}
+	for a := server.Ability(1); a < server.AbilityMax; a++ {
+		if s.Abils.IsActive(u, a) {
+			ev.PostOtherActive |= 1 << uint(a)
+		}
+	}
+	r.trace.AbilEvents = append(r.trace.AbilEvents, *ev)
+}
+
 func (r *replayTraceRecorder) finish(reachedEnd bool, checked int) replayE2ETrace {
 	if r.curTick != nil {
 		r.trace.Ticks = append(r.trace.Ticks, *r.curTick)
@@ -367,17 +639,24 @@ func capturePlayerSnap(s *Server) playerTickSnap {
 func captureSolidWalls(s *Server) []replayWallSnap {
 	var out []replayWallSnap
 	s.Walls.EachWallRaw(func(wl *server.Wall) bool {
-		if wl.Flags4.Has(wall.FlagBroken) {
+		if wl.Flags4.Has(wall.FlagBroken) || wl.Flags4.Has(wall.FlagDoor) {
 			return true
+		}
+		if wl.Flags4.Has(wall.FlagSecret) {
+			// Skip open secret walls; closed secret walls behave as solid walls.
+			if wl.Data != nil && (*server.SecretWallData)(wl.Data).Progress > 11 {
+				return true
+			}
 		}
 		if def := s.Walls.DefByInd(int(wl.Tile1)); def != nil && def.Flags32&0x2 != 0 {
 			return true
 		}
+		flags := wl.Flags4 &^ wall.FlagSecret
 		out = append(out, replayWallSnap{
 			X:     wl.X5,
 			Y:     wl.Y6,
 			Dir:   wl.Dir0,
-			Flags: byte(wl.Flags4),
+			Flags: byte(flags),
 			Tile:  wl.Tile1,
 		})
 		return true

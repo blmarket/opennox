@@ -7,6 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -285,7 +286,8 @@ func nox_xxx_recalculateArmorVal_53E300(a1 *server.Object) int32 {
 	var v4 float32
 	for i := unsafe.Pointer(a1.InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 		if uint32(AsObjectP(i).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(i).ObjFlags)&0x100 != 0 {
-			v4 = float32(float64(nox_xxx_itemApplyDefendEffect_415C00(int32(uintptr(i)))) + float64(v4))
+			// Match Game.exe 0x53E32B..0x53E337 under x87 control word 0x0e7f.
+			v4 = fpu.F32(fpu.Add(nox_xxx_itemApplyDefendEffect_415C00(int32(uintptr(i))), float64(v4)))
 		}
 	}
 	if float64(v4) > math.Float64frombits(uint64(qword_581450_9512)) {

@@ -62,9 +62,21 @@ func (s *Server) onPacketRaw(pli ntype.PlayerInd, data []byte) bool {
 	off := 0
 	for len(data) > 0 {
 		op = netmsg.Op(data[0])
+		var invEv *replayInvEvent
+		var abilEv *replayAbilEvent
+		if replayTrace != nil && replayTrace.inMsg {
+			invEv = replayTrace.beforeInvPacket(s, pli, op, data, pl, u)
+			abilEv = replayTrace.beforeAbilPacket(s, pli, op, data, pl, u)
+		}
 		n, ok := s.onPacketOp(pli, op, data, pl, u)
 		if replayTrace != nil {
 			replayTrace.onPacket(s, pli, op, off, n, ok)
+			if invEv != nil {
+				replayTrace.afterInvPacket(s, invEv, pl, u)
+			}
+			if abilEv != nil {
+				replayTrace.afterAbilPacket(s, abilEv, pl, u)
+			}
 		}
 		if !ok {
 			netstr.Log.Printf("SERVER: ERR: op=%d (%s) [%d:???]\n%02x %x", int(op), op.String(), op.Len(), data[0], data[1:])

@@ -7,6 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -432,14 +433,15 @@ func sub_57C790(a1 *float4, a2, a3 *float2, a4 float32) {
 	p20 := float32(a2.field_0)
 	p24 := float32(a2.field_4)
 
-	v8 := float32(float64(f8) - float64(f0))
-	v4 := float64(fC) - float64(f4)
-	v9 := float32(v4)
-	v5 := v4*(float64(p24)-float64(f4)) + float64(v8)*(float64(p20)-float64(f0))
-	v6 := float64(a4) * float64(a4)
-	v10 := float32(v5 * float64(v8) / v6)
-	out0 := float32(float64(v10) + float64(f0))
-	out4 := float32(v5*float64(v9)/v6 + float64(f4))
+	// Match Game.exe 0x57C790 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	v8 := fpu.F32(fpu.Sub(float64(f8), float64(f0)))
+	v4 := fpu.Sub(float64(fC), float64(f4))
+	v9 := fpu.F32(v4)
+	v5 := fpu.Add(fpu.Mul(v4, fpu.Sub(float64(p24), float64(f4))), fpu.Mul(float64(v8), fpu.Sub(float64(p20), float64(f0))))
+	v6 := fpu.Mul(float64(a4), float64(a4))
+	v10 := fpu.F32(fpu.Div(fpu.Mul(v5, float64(v8)), v6))
+	out0 := fpu.F32(fpu.Add(float64(v10), float64(f0)))
+	out4 := fpu.F32(fpu.Add(fpu.Div(fpu.Mul(v5, float64(v9)), v6), float64(f4)))
 
 	var v12, v13 float32
 	if f0 >= f8 {

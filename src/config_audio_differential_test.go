@@ -141,6 +141,41 @@ func TestDifferentialConfig(t *testing.T) {
 	}
 }
 
+func TestLegacyConfigMissingBindings(t *testing.T) {
+	s, c := setupDiffServerClient(t)
+	oldKeys, oldPickup, oldE2E := keyBinding, legacy.Nox_client_mousePriKey_430AF0(), isE2EFunc
+	t.Cleanup(func() {
+		keyBinding, isE2EFunc = oldKeys, oldE2E
+		legacy.Sub_430AA0(oldPickup)
+	})
+	keyBinding = keybind.New(s.Strings())
+	isE2EFunc = func() bool { return false }
+	t.Chdir(t.TempDir())
+	diffWriteFile(t, "default.cfg", []byte("Gamma = invalid\n---\nMousePickup = Left\nMOUSE_BUTTON_RIGHT = MoveForward\nSPACE = Jump\n---\n"))
+	for _, tc := range []struct {
+		name, bindings string
+		wantDefault    bool
+	}{
+		{"empty", "", true},
+		{"custom", "W = MoveForward\n", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			diffWriteFile(t, "nox.cfg", []byte("Version = 65540\n---\nMousePickup = Right\n"+tc.bindings+"---\n"))
+			if err := nox_common_readcfgfile("nox.cfg", false); err != nil {
+				t.Fatal(err)
+			}
+			if legacy.Nox_client_mousePriKey_430AF0() != 1 {
+				t.Error("lost mouse pickup preference")
+			}
+			if c.ctrl.hasDefBinding(keybind.EventMoveForward, keybind.KeyRightMouse) != tc.wantDefault ||
+				c.ctrl.hasDefBinding(keybind.EventJump, keybind.KeySpace) != tc.wantDefault ||
+				c.ctrl.hasDefBinding(keybind.EventMoveForward, keybind.KeyW) == tc.wantDefault {
+				t.Errorf("unexpected bindings: %v", c.ctrl.listBindings())
+			}
+		})
+	}
+}
+
 func TestDifferentialConfigLegacy(t *testing.T) {
 	s, c := setupDiffServerClient(t)
 	_ = s

@@ -6,6 +6,7 @@ import (
 
 	"github.com/opennox/libs/types"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -147,30 +148,31 @@ func sub_5386A0(a3, a2 int32) {
 	if curDist <= 0.0 {
 		return
 	}
+	// Match Game.exe 0x538735..0x53882f under x87 control word 0x0e7f.
 	a4, freeA4 := alloc.New(float2{})
 	defer freeA4()
-	a4.field_0 = float32(AsObjectP(p3).PosVec.X - AsObjectP(p2).PosVec.X)
-	v4 := float64(AsObjectP(p3).PosVec.Y) - float64(AsObjectP(p2).PosVec.Y)
-	a4.field_4 = float32(v4)
-	v5 := math.Sqrt(v4*float64(a4.field_4) + float64(a4.field_0)*float64(a4.field_0))
+	a4.field_0 = fpu.F32(fpu.Sub(float64(AsObjectP(p3).PosVec.X), float64(AsObjectP(p2).PosVec.X)))
+	v4 := fpu.Sub(float64(AsObjectP(p3).PosVec.Y), float64(AsObjectP(p2).PosVec.Y))
+	a4.field_4 = fpu.F32(v4)
+	v5 := fpu.Sqrt(fpu.Add(fpu.Mul(v4, float64(a4.field_4)), fpu.Mul(float64(a4.field_0), float64(a4.field_0))))
 	if v5 == 0.0 {
 		return
 	}
 	off := uintptr(194136 + 8*int32(int16(uint16(AsObjectP(p2).Direction1))))
 	vx := float64(memmap.Float32(0x587000, off))
 	vy := float64(memmap.Float32(0x587000, off+4))
-	if float64(a4.field_4)/v5*vy+float64(a4.field_0)/v5*vx <= 0.5 {
+	if fpu.Add(fpu.Mul(fpu.Div(float64(a4.field_4), v5), vy), fpu.Mul(fpu.Div(float64(a4.field_0), v5), vx)) <= 0.5 {
 		return
 	}
 	shape := uint32(AsObjectP(p3).Shape.Kind)
 	if shape == 2 {
-		v5 -= float64(AsObjectP(p3).Shape.Circle.R)
+		v5 = fpu.Sub(v5, float64(AsObjectP(p3).Shape.Circle.R))
 	} else if shape == 3 {
-		v7 := float64(sub_54A990((*float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), float32(curDist), (*server.Object)(intPtr(a3)), a4))
+		v7 := sub_54A990((*float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), curDist, (*server.Object)(intPtr(a3)), a4)
 		if v7 < 0.0 {
 			return
 		}
-		v5 = float64(curDist) - v7
+		v5 = fpu.Sub(float64(curDist), v7)
 	}
 	if v5 < 0.0 {
 		v5 = 0.0
@@ -179,7 +181,7 @@ func sub_5386A0(a3, a2 int32) {
 	curDist = math.Float32frombits(uint32(dword_5d4594_2488652))
 	if (v5 < float64(curDist) || (best != 0 && uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0 && uint8(AsObjectP(p3).ObjClass)&2 == 2)) &&
 		(best == 0 || uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0) {
-		dword_5d4594_2488652 = uint32(math.Float32bits(float32(v5)))
+		dword_5d4594_2488652 = uint32(math.Float32bits(fpu.F32(v5)))
 		dword_5d4594_2488660 = uint32(a3)
 	}
 }

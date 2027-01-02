@@ -1079,6 +1079,13 @@ func (s *Server) PlayerAnimFrames(i int) (_, _ int) {
 	return v[0], v[1]
 }
 
+// SetPlayerAnimFrames sets the frame count and divisor for player animation i (Game.exe 0x4F9FB0).
+func (s *Server) SetPlayerAnimFrames(i, frames, div int) {
+	if i >= 0 && i < len(s.Types.playerAnimFrames) {
+		s.Types.playerAnimFrames[i] = [2]int{frames, div}
+	}
+}
+
 var playerAnimTypes = []player.AnimType{
 	player.AnimIdle,
 	player.AnimDie,

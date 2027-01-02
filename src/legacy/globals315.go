@@ -45,6 +45,18 @@ func floorColumn(x int32) []floorCell {
 	return unsafe.Slice((*floorCell)(unsafe.Pointer(cols[x])), int(ptr_5D4594_2650668_cap))
 }
 
+// Scrolling reuses pixels from the opposite side of the floor buffer.
+// Each cell has two independently optional, staggered diamonds.
+func clearMissingFloorTiles(flags byte, x, y int32) {
+	if flags&3 == 3 {
+		return
+	}
+	buf := currentTilePixels()
+	pitch := int(dword_5d4594_3798804)
+	start := tileStart(&int2{field_0: x, field_4: y}, 1, pitch)
+	buf.clearMissingTiles(flags, start, pitch)
+}
+
 func nox_xxx_tileDrawMB_481C20_A(vp *nox_draw_viewport_t, v3 int32) {
 	var v4, j int32
 	if int32(v3) >= int32(dword_5d4594_3798820)+23 {
@@ -99,6 +111,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *nox_draw_viewport_t, v3 int32) {
 	hi := uint32(uintptr(unsafe.Pointer(ptr_5D4594_2650668)) & 0xFFFF0000)
 	for y := startY; y < endY; y++ {
 		v14 := &floorColumn(j)[y]
+		clearMissingFloorTiles(v14.Flags, v76, v11)
 		if (v14.Flags & 2) != 0 {
 			v15 := v14.Second.Tile
 			v62 := g315TileImg(int(v15), uint32(v14.Second.Image))
@@ -174,6 +187,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *nox_draw_viewport_t, v78 int32) {
 
 	for i := startX; i < endX; i++ {
 		v30 := &floorColumn(i)[v19]
+		clearMissingFloorTiles(v30.Flags, v26, v76)
 		if (v30.Flags & 2) != 0 {
 			v31 := v30.Second.Tile
 			v64 := g315TileImg(int(v31), uint32(v30.Second.Image))
@@ -201,6 +215,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *nox_draw_viewport_t, v78 int32) {
 }
 
 func nox_xxx_tileDrawImpl_4826A0(vp *nox_draw_viewport_t) int32 {
+	clear(currentTilePixels())
 	v1 := int32(vp.field_4 - vp.x1)
 	v2 := int32(vp.field_5 - vp.y1)
 	dword_5d4594_3798836 = 0

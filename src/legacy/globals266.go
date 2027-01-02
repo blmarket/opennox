@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/common/fpu"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -235,10 +236,11 @@ func sub_54FBF0(a3 int32) int32 {
 }
 
 func sub_550280(a1 *float2, a2, a3 float32, a4 int32, a5 int32, a6 *float2, a7 *float2) int32 {
-	p1 := a1
-	p6 := a6
-	p7f := a7
-	v7 := (float64(p6.field_0) - float64(p1.field_0) + float64(p6.field_4) - float64(p1.field_4)) * 0.70709997 * 0.70709997
+	// Match Game.exe 0x550280 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	c707 := float64(math.Float32frombits(0x3f350481)) // 0x583a18
+	dx := fpu.Sub(float64(a6.field_0), float64(a1.field_0))
+	dy := fpu.Sub(float64(a6.field_4), float64(a1.field_4))
+	v7 := fpu.Mul(fpu.Mul(fpu.Add(dx, dy), c707), c707)
 	if v7 < float64(a2) {
 		if a4 == 0 {
 			return 0
@@ -251,13 +253,19 @@ func sub_550280(a1 *float2, a2, a3 float32, a4 int32, a5 int32, a6 *float2, a7 *
 		}
 		v7 = float64(a3)
 	}
-	p7f.field_0 = float32(float32(v7 + float64(p1.field_0)))
-	p7f.field_4 = float32(float32(v7 + float64(p1.field_4)))
+	a7.field_0 = fpu.F32(fpu.Add(v7, float64(a1.field_0)))
+	a7.field_4 = fpu.F32(fpu.Add(v7, float64(a1.field_4)))
 	return 1
 }
 
 func sub_5502F0(a1 *float2, a2, a3 float32, a4, a5 int32, a6, a7 *float2) int32 {
-	v7 := 23.0 - ((float64(a6.field_4)-float64(a1.field_4))*0.70709997-(float64(a6.field_0)-(float64(a1.field_0)+23.0))*0.70709997)*0.70709997
+	// Match Game.exe 0x5502F0 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	c707 := float64(math.Float32frombits(0x3f350481)) // 0x583a18
+	c23 := float64(float32(23.0))                     // 0x583a04
+	t0 := fpu.Sub(float64(a6.field_0), fpu.Add(float64(a1.field_0), c23))
+	t1 := fpu.Mul(fpu.Sub(float64(a6.field_4), float64(a1.field_4)), c707)
+	t2 := fpu.Mul(t0, c707)
+	v7 := fpu.Sub(c23, fpu.Mul(fpu.Sub(t1, t2), c707))
 	if v7 < float64(a2) {
 		if a4 == 0 {
 			return 0
@@ -270,8 +278,8 @@ func sub_5502F0(a1 *float2, a2, a3 float32, a4, a5 int32, a6, a7 *float2) int32 
 		}
 		v7 = float64(a3)
 	}
-	a7.field_0 = float32(float32(v7 + float64(a1.field_0)))
-	a7.field_4 = float32(float32(23.0 - v7 + float64(a1.field_4)))
+	a7.field_0 = fpu.F32(fpu.Add(v7, float64(a1.field_0)))
+	a7.field_4 = fpu.F32(fpu.Add(fpu.Sub(c23, v7), float64(a1.field_4)))
 	return 1
 }
 

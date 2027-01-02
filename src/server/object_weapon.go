@@ -105,6 +105,30 @@ func (s *serverWeapons) Sub_4159B0(bit uint32) string {
 	return ""
 }
 
+func (s *serverWeapons) InitDefaults() {
+	s.table = weaponTable
+}
+
+func (s *serverWeapons) TableLen() int {
+	return len(s.table)
+}
+
+func (s *serverWeapons) TableIndex(typ int) int {
+	if typ == 0 {
+		return -1
+	}
+	for i := range s.table {
+		if s.table[i].TypeInd == typ {
+			return i
+		}
+	}
+	return -1
+}
+
+func (s *serverWeapons) TypeIndPtr(i int) *int {
+	return &s.table[i].TypeInd
+}
+
 var weaponTable = [PlayerWeaponCnt]weaponRecord{
 	{"Bow", 0, 0x4},
 	{"CrossBow", 0, 0x8},

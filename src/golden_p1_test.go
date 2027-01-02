@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"math"
 	"os"
+	"strings"
 	"testing"
 	"unsafe"
 
@@ -63,6 +64,10 @@ const (
 	vaBuffOff         = 0x4FF5B0 // nox_xxx_spellBuffOff_4FF5B0
 	vaUpdateBuffs     = 0x4FF620 // nox_xxx_updateUnitBuffs_4FF620
 	vaMobActionGet    = 0x50A020 // nox_xxx_mobActionGet_50A020
+	vaMeleeTargetScan = 0x5386A0 // sub_5386A0 (melee target selection)
+	vaTestTwoPtsDir   = 0x4E6E50 // nox_server_testTwoPointsAndDirection_4E6E50
+	vaMeleeBestDist   = 0x5D4594 + 2488652
+	vaMeleeBestTarg   = 0x5D4594 + 2488660
 	vaMobScheduled    = 0x50A090 // nox_xxx_monsterIsActionScheduled_50A090
 	vaMobPopAction    = 0x50A160 // nox_xxx_monsterPopAction_50A160
 	vaMobPushAction   = 0x50A260 // nox_xxx_monsterPushAction_50A260
@@ -103,7 +108,7 @@ func p1Side(t *testing.T) *golden.GoSide {
 	saveRNG := func() {
 		rngIdx = uint32(noxServer.Rand.Logic.Index())
 	}
-	side := goldenSide(t, map[uint32]func(*golden.GoCall){
+	side := goldenSide(t, worldFuncs(t, map[uint32]func(*golden.GoCall){
 		vaDamageDefault: func(c *golden.GoCall) {
 			syncGlobals()
 			c.EAX = uint32(legacy.GoldenDamageDefaultProc_4E0B30(
@@ -268,6 +273,18 @@ func p1Side(t *testing.T) *golden.GoSide {
 			syncGlobals()
 			c.EAX = uint32(legacy.GoldenMobActionGet_50A020(attachArenaServer(arenaObj(c.Args[0]))))
 		},
+		vaMeleeTargetScan: func(c *golden.GoCall) {
+			syncGlobals()
+			legacy.GoldenMeleeTargetScan_5386A0(attachArenaServer(arenaObj(c.Args[0])), attachArenaServer(arenaObj(c.Args[1])))
+		},
+		vaTestTwoPtsDir: func(c *golden.GoCall) {
+			c.EAX = uint32(legacy.GoldenTestTwoPointsDir_4E6E50(arenaPt(c.Args[0]), int32(c.Args[1]), arenaPt(c.Args[2])))
+		},
+		vaRandLogicInt: func(c *golden.GoCall) {
+			syncGlobals()
+			c.EAX = uint32(noxServer.Rand.Logic.Int(int(int32(c.Args[0])), int(int32(c.Args[1]))))
+			saveRNG()
+		},
 		vaMobScheduled: func(c *golden.GoCall) {
 			syncGlobals()
 			c.EAX = uint32(legacy.GoldenMobActionScheduled_50A090(attachArenaServer(arenaObj(c.Args[0])), int32(c.Args[1])))
@@ -345,7 +362,7 @@ func p1Side(t *testing.T) *golden.GoSide {
 			syncGlobals()
 			c.EAX = uint32(nox_server_questNextStageThreshold_4D74F0(int(c.Args[0])))
 		},
-	})
+	}))
 	side.Globals = append(side.Globals,
 		golden.Var(vaDeletedList, &noxServer.Objs.DeletedList),
 		golden.Var(vaDurSpellList, &noxServer.Spells.Dur.List),
@@ -951,10 +968,17 @@ func TestGoldenP1AbilityCooldownAndInterrupt(t *testing.T) {
 	p.WriteU32(vaPlayerSlot0+3696+4*abil, 1)
 
 	var fields []golden.Field
-	// Step 0: init netlist & abilities, execute AbilityInfravis -> cooldown=3, active=1, remDur=4, buff 21 set.
+	// Step 0: init netlist & abilities; verify SetCooldown BEFORE first ability
+	// execution persists (matches Game.exe static cooldown array 0x4FBEA0) and
+	// rejects an execution retry while on cooldown, then clear and execute.
 	p.Mark(0)
 	p.CallVoid(vaNetListInit)
 	p.CallVoid(vaAbilInit)
+	p.CallVoid(vaAbilSetCD, uWar, abil, 7)
+	p.Call(vaAbilGetCD, uWar, abil) // 7
+	p.CallVoid(vaAbilExec, uWar, abil)
+	p.Call(vaAbilGetCD, uWar, abil) // still 7 (rejected)
+	p.CallVoid(vaAbilSetCD, uWar, abil, 0)
 	p.CallVoid(vaAbilExec, uWar, abil)
 	p.Call(vaAbilGetCD, uWar, abil)    // 3
 	p.Call(vaAbilIsActive, uWar, abil) // 1
@@ -1498,4 +1522,259 @@ func TestGoldenP1ScriptsQuestAndReloadTimers(t *testing.T) {
 	}
 	t.Logf("scripts/quest/reload-timers: journal wildcard reset + quest stage 0->20 + post-reload sorted timers matched Game.exe")
 	goldenObserve(t, "ai.actions", 10, res, "script-state", "quest-change", "timer-reload")
+}
+
+// TestGoldenP1MeleeTargetSelection verifies melee cone/distance target
+// selection (sub_5386A0) across circle & box targets, behind-attacker cone
+// rejection, closer target replacement, and monster priority against Game.exe.
+func TestGoldenP1MeleeTargetSelection(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	const (
+		uAtt    = golden.ArenaBase + 0x1000
+		uBehind = golden.ArenaBase + 0x1400
+		uProp   = golden.ArenaBase + 0x1800
+		uMobFar = golden.ArenaBase + 0x1C00
+		uMobCls = golden.ArenaBase + 0x2000
+		uBox    = golden.ArenaBase + 0x2400
+		mudFar  = golden.ArenaBase + 0x4000
+		mudCls  = golden.ArenaBase + 0x4900
+	)
+	emptyWorld(p)
+	p.WriteU32(vaGameFlags, 0)
+	p.Fill(mudFar, 0x900, 0)
+	p.Fill(mudCls, 0x900, 0)
+
+	var att server.Object
+	att.ObjClass, att.ObjFlags, att.NetCode = object.ClassPlayer, object.FlagActive, 800
+	att.PosVec, att.NewPos = types.Pointf{X: 1000, Y: 1000}, types.Pointf{X: 1000, Y: 1000}
+	att.Direction1 = 0 // facing east (+X)
+	att.Shape.Kind, att.Shape.Circle.R = server.ShapeKindCircle, 13
+	p.Write(uAtt, objBytes(&att))
+
+	// Target 1: monster behind attacker (rejected by >0.5 cone dot check).
+	var tBehind server.Object
+	tBehind.ObjClass, tBehind.ObjFlags, tBehind.NetCode = object.ClassMonster, object.FlagActive, 801
+	tBehind.PosVec, tBehind.NewPos = types.Pointf{X: 970, Y: 1000}, types.Pointf{X: 970, Y: 1000}
+	tBehind.Shape.Kind, tBehind.Shape.Circle.R = server.ShapeKindCircle, 12
+	p.Write(uBehind, objBytes(&tBehind))
+	p.WriteU32(uBehind+748, mudFar)
+
+	// Target 2: destructible prop in front (distance ~25 - 8 = 17).
+	var tProp server.Object
+	tProp.ObjClass, tProp.ObjFlags, tProp.NetCode = object.ClassSimple, object.FlagActive, 802
+	tProp.PosVec, tProp.NewPos = types.Pointf{X: 1025.5, Y: 1004.25}, types.Pointf{X: 1025.5, Y: 1004.25}
+	tProp.Shape.Kind, tProp.Shape.Circle.R = server.ShapeKindCircle, 8
+	p.Write(uProp, objBytes(&tProp))
+
+	// Target 3: monster farther than prop (distance ~38 - 12 = 26), still overrides prop due to monster priority!
+	var tMobFar server.Object
+	tMobFar.ObjClass, tMobFar.ObjFlags, tMobFar.NetCode = object.ClassMonster, object.FlagActive, 803
+	tMobFar.PosVec, tMobFar.NewPos = types.Pointf{X: 1037.75, Y: 1006.5}, types.Pointf{X: 1037.75, Y: 1006.5}
+	tMobFar.Shape.Kind, tMobFar.Shape.Circle.R = server.ShapeKindCircle, 12
+	p.Write(uMobFar, objBytes(&tMobFar))
+	p.WriteU32(uMobFar+748, mudFar)
+
+	// Target 4: closer monster (distance ~29 - 12 = 17) beats farther monster.
+	var tMobCls server.Object
+	tMobCls.ObjClass, tMobCls.ObjFlags, tMobCls.NetCode = object.ClassMonster, object.FlagActive, 804
+	tMobCls.PosVec, tMobCls.NewPos = types.Pointf{X: 1028.25, Y: 1003.75}, types.Pointf{X: 1028.25, Y: 1003.75}
+	tMobCls.Shape.Kind, tMobCls.Shape.Circle.R = server.ShapeKindCircle, 12
+	p.Write(uMobCls, objBytes(&tMobCls))
+	p.WriteU32(uMobCls+748, mudCls)
+
+	// Target 5: box-shaped prop tested on a fresh reach scan.
+	var tBox server.Object
+	tBox.ObjClass, tBox.ObjFlags, tBox.NetCode = object.ClassSimple, object.FlagActive, 805
+	tBox.PosVec, tBox.NewPos = types.Pointf{X: 1024.5, Y: 1001.25}, types.Pointf{X: 1024.5, Y: 1001.25}
+	tBox.Shape.Kind = server.ShapeKindBox
+	tBox.Shape.Box.W, tBox.Shape.Box.H = 20, 20
+	tBox.Shape.Box.Calc()
+	p.Write(uBox, objBytes(&tBox))
+
+	var fields []golden.Field
+	p.Mark(0)
+	p.WriteF32(vaMeleeBestDist, 45.0)
+	p.WriteU32(vaMeleeBestTarg, 0)
+	p.CallVoid(vaMeleeTargetScan, uBehind, uAtt)
+	p.Read(vaMeleeBestDist, 4)
+	p.Read(vaMeleeBestTarg, 4)
+	fields = append(fields, wordsField("dist_behind"), wordsField("targ_behind"))
+
+	p.Mark(1)
+	p.CallVoid(vaMeleeTargetScan, uProp, uAtt)
+	p.Read(vaMeleeBestDist, 4)
+	p.Read(vaMeleeBestTarg, 4)
+	fields = append(fields, wordsField("dist_prop"), wordsField("targ_prop"))
+
+	p.Mark(2)
+	p.CallVoid(vaMeleeTargetScan, uMobFar, uAtt)
+	p.Read(vaMeleeBestDist, 4)
+	p.Read(vaMeleeBestTarg, 4)
+	fields = append(fields, wordsField("dist_mobFar"), wordsField("targ_mobFar"))
+
+	p.Mark(3)
+	p.CallVoid(vaMeleeTargetScan, uMobCls, uAtt)
+	p.Read(vaMeleeBestDist, 4)
+	p.Read(vaMeleeBestTarg, 4)
+	fields = append(fields, wordsField("dist_mobCls"), wordsField("targ_mobCls"))
+
+	p.Mark(4)
+	p.WriteF32(vaMeleeBestDist, 45.0)
+	p.WriteU32(vaMeleeBestTarg, 0)
+	p.CallVoid(vaMeleeTargetScan, uBox, uAtt)
+	p.Read(vaMeleeBestDist, 4)
+	p.Read(vaMeleeBestTarg, 4)
+	fields = append(fields, wordsField("dist_box"), wordsField("targ_box"))
+
+	// Mark 5: 8-sector direction test (0x4E6E50 / 0x4E6CE0) across boundary slopes.
+	const (
+		ptA = golden.ArenaBase + 0x7000
+		ptB = golden.ArenaBase + 0x7010
+	)
+	p.Mark(5)
+	p.WriteF32(ptA, 100.3, 200.7)
+	for _, tc := range []struct {
+		bx, by float32
+		dir    uint32
+	}{
+		{110.3, 204.83043, 0},  // near +0.41304299 slope boundary
+		{110.3, 224.91053, 32}, // near +2.4210529 slope boundary
+		{90.3, 196.56957, 128}, // near -0.41304299 slope boundary
+		{100.3, 190.0, 192},    // straight north
+		{120.7, 215.2, 64},     // diagonal
+	} {
+		p.WriteF32(ptB, tc.bx, tc.by)
+		p.Call(vaTestTwoPtsDir, ptA, tc.dir, ptB)
+	}
+
+	res := golden.Check{Program: p, Setup: p1Side, Fields: fields}.Compare(t)
+	if golden.IsWorker() {
+		return
+	}
+	var reads [][]byte
+	for _, r := range (golden.Machine{}).Run(t, p) {
+		if r.Kind == "read" {
+			reads = append(reads, r.Data)
+		}
+	}
+	if binary.LittleEndian.Uint32(reads[1]) != 0 ||
+		binary.LittleEndian.Uint32(reads[3]) != uProp ||
+		binary.LittleEndian.Uint32(reads[5]) != uMobFar ||
+		binary.LittleEndian.Uint32(reads[7]) != uMobFar ||
+		binary.LittleEndian.Uint32(reads[9]) != uBox {
+		t.Fatalf("unexpected melee target selection: behind=%#x prop=%#x mobFar=%#x afterMobCls=%#x box=%#x",
+			binary.LittleEndian.Uint32(reads[1]), binary.LittleEndian.Uint32(reads[3]),
+			binary.LittleEndian.Uint32(reads[5]), binary.LittleEndian.Uint32(reads[7]),
+			binary.LittleEndian.Uint32(reads[9]))
+	}
+	t.Logf("melee target selection (0x5386A0): cone reject -> prop -> monster priority -> first-monster lock -> box target matched Game.exe")
+	goldenObserve(t, "combat.damage", 5, res, "hit", "miss")
+}
+
+// Negative control (plan Section 6): omitted damage is detected on HealthData.Cur.
+func TestGoldenP1OmitDamageNegative(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	const (
+		uTarget = golden.ArenaBase + 0x1000
+		hpTarg  = golden.ArenaBase + 0x3000
+	)
+	var u server.Object
+	u.ObjClass, u.ObjFlags, u.NetCode = object.ClassSimple, object.FlagActive, 901
+	p.Write(uTarget, objBytes(&u))
+	p.WriteU32(hpTarg, 100|(100<<16), 100, 0, 0, 0)
+	p.WriteU32(uTarget+556, hpTarg)
+	p.Mark(0)
+	p.Call(vaDamageDefault, uTarget, 0, 0, 25, 0)
+	// Omit the damage effect on OpenNox side only.
+	p.Only(golden.OpenNox)
+	p.WriteU32(hpTarg, 100|(100<<16))
+	p.Only(golden.Both)
+	p.Read(hpTarg, 8)
+	res := golden.Check{Program: p, Setup: p1Side, Fields: []golden.Field{wordsField("target.HP", "target.MaxHP")}}.Run(t)
+	if golden.IsWorker() {
+		return
+	}
+	if res.Status != "mismatch" || !strings.Contains(res.Detail, "target.HP") {
+		t.Fatalf("omitted damage negative control not detected at target.HP: %s %s", res.Status, res.Detail)
+	}
+	t.Logf("omitted damage negative control detected: %s", res.Detail)
+}
+
+// Negative control (plan Section 6): an extra RNG draw is detected on Rand.Logic.Index.
+func TestGoldenP1ExtraRNGDrawNegative(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	p.WriteU32(vaRandLogicIndex, 42)
+	p.Mark(0)
+	p.Call(vaRandLogicInt, 0, 100)
+	p.Only(golden.OpenNox)
+	p.WriteU32(vaRandLogicIndex, 44) // simulate an extra RNG draw on OpenNox
+	p.Only(golden.Both)
+	p.Read(vaRandLogicIndex, 4)
+	res := golden.Check{Program: p, Setup: p1Side, Fields: []golden.Field{wordsField("Rand.Logic.Index")}}.Run(t)
+	if golden.IsWorker() {
+		return
+	}
+	if res.Status != "mismatch" || !strings.Contains(res.Detail, "Rand.Logic.Index") {
+		t.Fatalf("extra RNG draw negative control not detected at Rand.Logic.Index: %s %s", res.Status, res.Detail)
+	}
+	t.Logf("extra RNG draw negative control detected: %s", res.Detail)
+}
+
+// Negative control (plan Section 6): stale state left after a reload snapshot restore
+// is detected on the restored timer queue head.
+func TestGoldenP1StaleReloadStateNegative(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	const (
+		tObj1   = golden.ArenaBase + 0x1000
+		tObj2   = golden.ArenaBase + 0x1400
+		saveBuf = golden.ArenaBase + 0x5000
+	)
+	p.WriteU32(vaDecayListHead, 0)
+	p.WriteU32(vaDeletedList, 0)
+	p.WriteU32(vaGameFrame, 50)
+	var o1, o2 server.Object
+	o1.ObjFlags, o1.NetCode = object.FlagActive, 911
+	o2.ObjFlags, o2.NetCode = object.FlagActive, 912
+	p.Write(tObj1, objBytes(&o1))
+	p.Write(tObj2, objBytes(&o2))
+	p.CallVoid(vaSetDecayTime, tObj1, 5)
+	p.CallVoid(vaSetDecayTime, tObj2, 12)
+	p.Copy(saveBuf, vaDecayListHead, 4)
+	// Advance and mutate decay queue, then restore on Original while leaving stale head on OpenNox.
+	p.WriteU32(vaGameFrame, 56)
+	p.CallVoid(vaDecayUpdate)
+	p.Mark(0)
+	p.Only(golden.Original)
+	p.Copy(vaDecayListHead, saveBuf, 4)
+	p.Only(golden.Both)
+	p.Read(vaDecayListHead, 4)
+	res := golden.Check{Program: p, Setup: p1Side, Fields: []golden.Field{wordsField("DecayHead_afterReload")}}.Run(t)
+	if golden.IsWorker() {
+		return
+	}
+	if res.Status != "mismatch" || !strings.Contains(res.Detail, "DecayHead_afterReload") {
+		t.Fatalf("stale reload state negative control not detected: %s %s", res.Status, res.Detail)
+	}
+	t.Logf("stale reload state negative control detected: %s", res.Detail)
+}
+
+// Passing control (plan Section 6): independently heap-allocated structs at
+// relocated process-local addresses compare equal when inspected via
+// SaveRet/RegArg/ReadReg (logical fields match even though heap addresses differ).
+func TestGoldenRelocatedPointerControl(t *testing.T) {
+	golden.RequireData(t)
+	p := golden.NewProgram()
+	emptyWorld(p)
+	p.Mark(0)
+	p.CallVoid(vaWallCreate, 42, 77)
+	p.SaveRet(0)
+	p.WriteReg(0, 0, []byte{3, 0, 0, 0, 1}) // Dir0=3, Flags4=1
+	// Read only the logical non-pointer prefix (Dir0..Field12 = 16 bytes); heap pointers differ across processes.
+	p.ReadReg(0, 0, 16)
+	res := golden.Check{Program: p, Setup: velocitySide, Fields: []golden.Field{wordsField("Wall.Dir/Tile", "Wall.Flags/XY/HP", "Wall.Field8_10", "Wall.Field12")}}.Compare(t)
+	t.Logf("relocated pointer passing control: %d calls and %d reads matched across independent heap addresses", res.Calls, res.Reads)
 }

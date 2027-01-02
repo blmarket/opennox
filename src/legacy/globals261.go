@@ -327,10 +327,11 @@ func nox_xxx_calcBoltDamage_4EF1E0(a1 int32, a2 *server.Modifier) float64 {
 	if memmap.Uint32(0x5D4594, 1568264) == 0 {
 		*memmap.PtrUint32(0x5D4594, 1568264) = objectTypeIndByIDC(internCStr("ArcherBolt"))
 	}
+	// Match Game.exe 0x4EF236..0x4EF268 under x87 control word 0x0e7f.
 	mod := a2
-	delta := float64(int(a1)-int(mod.ReqStrength60)) * float64(mod.DamageCoeffOrArmor64)
+	delta := fpu.Mul(float64(int(a1)-int(mod.ReqStrength60)), float64(mod.DamageCoeffOrArmor64))
 	if !nox_common_gameFlags_check_40A5C0(2048) || mod.TypeInd != memmap.Uint32(0x5D4594, 1568264) {
-		return float64(delta + float64(mod.DamageMin72))
+		return fpu.Add(delta, float64(mod.DamageMin72))
 	}
-	return float64(GetServer().S().Balance.Float("BoltSoloDamageMin") + delta)
+	return fpu.Add(GetServer().S().Balance.Float("BoltSoloDamageMin"), delta)
 }

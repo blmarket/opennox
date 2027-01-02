@@ -419,6 +419,9 @@ func sub_54FFC0(a1 *int2, a2 int32) int32 {
 }
 
 func sub_550580(a1 *int2, a2 *float32) int32 {
+	// Match Game.exe 0x550580 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	c707 := float64(math.Float32frombits(0x3f3504f3)) // 0x583b80
+	c16 := float64(float32(16.263456))
 	p2 := unsafe.Pointer(a2)
 	obj2 := AsObjectP(p2)
 	v2 := int32(0)
@@ -443,25 +446,25 @@ func sub_550580(a1 *int2, a2 *float32) int32 {
 	v7 := (*wallBoxColEntry)(memmap.PtrOff(0x587000, uintptr(292520+24*v3)))
 	var a1a, a2a, a3, a5 float2
 	var a4 float4
-	a1a.field_0 = float32(float64(obj2.NewPos.Y+obj2.NewPos.X) * 0.70710677)
-	a1a.field_4 = float32(float64(obj2.NewPos.Y-obj2.NewPos.X) * 0.70710677)
-	a3.field_0 = float32(float64(obj2.PrevPos.Y+obj2.PrevPos.X) * 0.70710677)
-	a3.field_4 = float32(float64(obj2.PrevPos.Y-obj2.PrevPos.X) * 0.70710677)
-	v8 := float64(AsObjectP(p2).Shape.Box.W) * 0.5
-	a4.field_0 = float32(float64(a1a.field_0) - v8)
-	v16 := float32(float64(AsObjectP(p2).Shape.Box.H) * 0.5)
-	a4.field_4 = a1a.field_4 - float32(v16)
-	a4.field_8 = float32(v8 + float64(a1a.field_0))
-	a4.field_C = float32(v16) + a1a.field_4
-	a2a.field_0 = float32((v6 + v5) * 0.70710677)
-	a2a.field_4 = float32((v6 - v5) * 0.70710677)
+	a1a.field_0 = fpu.F32(fpu.Mul(fpu.Add(float64(obj2.NewPos.Y), float64(obj2.NewPos.X)), c707))
+	a1a.field_4 = fpu.F32(fpu.Mul(fpu.Sub(float64(obj2.NewPos.Y), float64(obj2.NewPos.X)), c707))
+	a3.field_0 = fpu.F32(fpu.Mul(fpu.Add(float64(obj2.PrevPos.Y), float64(obj2.PrevPos.X)), c707))
+	a3.field_4 = fpu.F32(fpu.Mul(fpu.Sub(float64(obj2.PrevPos.Y), float64(obj2.PrevPos.X)), c707))
+	v8 := fpu.Mul(float64(AsObjectP(p2).Shape.Box.W), 0.5)
+	a4.field_0 = fpu.F32(fpu.Sub(float64(a1a.field_0), v8))
+	v16 := fpu.F32(fpu.Mul(float64(AsObjectP(p2).Shape.Box.H), 0.5))
+	a4.field_4 = fpu.F32(fpu.Sub(float64(a1a.field_4), float64(v16)))
+	a4.field_8 = fpu.F32(fpu.Add(v8, float64(a1a.field_0)))
+	a4.field_C = fpu.F32(fpu.Add(float64(v16), float64(a1a.field_4)))
+	a2a.field_0 = fpu.F32(fpu.Mul(fpu.Add(v6, v5), c707))
+	a2a.field_4 = fpu.F32(fpu.Mul(fpu.Sub(v6, v5), c707))
 	v9 := uint8(sub_550CB0(&a1a, &a2a))
 	if v7.HasA != 0 {
 		if v9&v7.MaskA == 0 {
-			a5.field_0 = float32(float64(a2a.field_0) + 16.263456)
-			v10 := float64(a2a.field_4) - 16.263456
-			a5.field_4 = float32(v10)
-			a5.field_4 = float32(v10 + float64(v7.OffA))
+			a5.field_0 = fpu.F32(fpu.Add(float64(a2a.field_0), c16))
+			v10 := fpu.Sub(float64(a2a.field_4), c16)
+			a5.field_4 = fpu.F32(v10)
+			a5.field_4 = fpu.F32(fpu.Add(v10, float64(v7.OffA)))
 			if sub_550A10(int32(uintptr(p2)), &a1a, &a3, &a4, &a5, float32(v7.LenA)) != 0 {
 				v2 = 1
 			}
@@ -469,7 +472,7 @@ func sub_550580(a1 *int2, a2 *float32) int32 {
 	}
 	if v7.HasB != 0 && v9&v7.MaskB == 0 {
 		a5 = a2a
-		a5.field_0 = a2a.field_0 + float32(v7.OffB)
+		a5.field_0 = fpu.F32(fpu.Add(float64(a2a.field_0), float64(v7.OffB)))
 		if sub_550760(int32(uintptr(p2)), &a1a, &a3, &a4, &a5, float32(v7.LenB)) != 0 {
 			v2 = 1
 		}
@@ -554,31 +557,33 @@ func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 int32) {
 }
 
 func sub_550F80(a1 *float32, a2 int32) {
+	// Match Game.exe 0x550F80 under x87 control word 0x0e7f (_PC_53 | _RC_CHOP).
+	c707 := float64(math.Float32frombits(0x3f3504f3)) // 0x583b80
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
 	v3 := 1
-	v17 := float32(float64(obj1.NewPos.X+obj1.NewPos.Y) * 0.70710677)
-	v18 := float32(float64(obj1.NewPos.Y-obj1.NewPos.X) * 0.70710677)
-	v19 := float32(float64(obj2.NewPos.X+obj2.NewPos.Y) * 0.70710677)
-	v20 := float32(float64(obj2.NewPos.Y-obj2.NewPos.X) * 0.70710677)
-	v4 := float64(AsObjectP(p1).Shape.Box.W) * 0.5
-	v21 := float32(float64(v17) - v4)
-	v29 := float32(float64(AsObjectP(p1).Shape.Box.H) * 0.5)
-	v22 := v18 - v29
-	v23 := float32(v4 + float64(v17))
-	v24 := v29 + v18
-	v5 := float64(AsObjectP(p2).Shape.Box.W) * 0.5
-	v25 := float32(float64(v19) - v5)
-	v30 := float32(float64(AsObjectP(p2).Shape.Box.H) * 0.5)
-	v26 := v20 - v30
-	v27 := float32(v5 + float64(v19))
-	v28 := v30 + v20
+	v17 := fpu.F32(fpu.Mul(fpu.Add(float64(obj1.NewPos.X), float64(obj1.NewPos.Y)), c707))
+	v18 := fpu.F32(fpu.Mul(fpu.Sub(float64(obj1.NewPos.Y), float64(obj1.NewPos.X)), c707))
+	v19 := fpu.F32(fpu.Mul(fpu.Add(float64(obj2.NewPos.X), float64(obj2.NewPos.Y)), c707))
+	v20 := fpu.F32(fpu.Mul(fpu.Sub(float64(obj2.NewPos.Y), float64(obj2.NewPos.X)), c707))
+	v4 := fpu.Mul(float64(AsObjectP(p1).Shape.Box.W), 0.5)
+	v21 := fpu.F32(fpu.Sub(float64(v17), v4))
+	v29 := fpu.F32(fpu.Mul(float64(AsObjectP(p1).Shape.Box.H), 0.5))
+	v22 := fpu.F32(fpu.Sub(float64(v18), float64(v29)))
+	v23 := fpu.F32(fpu.Add(v4, float64(v17)))
+	v24 := fpu.F32(fpu.Add(float64(v29), float64(v18)))
+	v5 := fpu.Mul(float64(AsObjectP(p2).Shape.Box.W), 0.5)
+	v25 := fpu.F32(fpu.Sub(float64(v19), v5))
+	v30 := fpu.F32(fpu.Mul(float64(AsObjectP(p2).Shape.Box.H), 0.5))
+	v26 := fpu.F32(fpu.Sub(float64(v20), float64(v30)))
+	v27 := fpu.F32(fpu.Add(v5, float64(v19)))
+	v28 := fpu.F32(fpu.Add(float64(v30), float64(v20)))
 	if float64(v21) <= float64(v27) && float64(v22) <= float64(v28) && float64(v23) >= float64(v25) && float64(v24) >= float64(v26) {
 		var v16 float2
-		v16.field_0 = float32(obj2.NewPos.X - obj1.NewPos.X)
-		v16.field_4 = float32(obj2.NewPos.Y - obj1.NewPos.Y)
+		v16.field_0 = fpu.F32(fpu.Sub(float64(obj2.NewPos.X), float64(obj1.NewPos.X)))
+		v16.field_4 = fpu.F32(fpu.Sub(float64(obj2.NewPos.Y), float64(obj1.NewPos.Y)))
 		nox_xxx_collSysAddCollision_548630(a2, uint32(uintptr(p1)), &v16)
 		if byte(obj1.ObjFlags)&8 == 8 || byte(obj2.ObjFlags)&8 == 8 {
 			v3 = 0
@@ -606,14 +611,14 @@ func sub_550F80(a1 *float32, a2 int32) {
 				} else {
 					v10 = float64(v24)
 				}
-				v16.field_0 = float32(v8 - v7)
-				v16.field_4 = float32(v10 - v9)
+				v16.field_0 = fpu.F32(fpu.Sub(v8, v7))
+				v16.field_4 = fpu.F32(fpu.Sub(v10, v9))
 				var v11 float64
 				if float64(v16.field_0) >= float64(v16.field_4) {
 					if float64(v18) >= float64(v20) {
-						v20 = float32(v16.field_4)
+						v20 = v16.field_4
 					} else {
-						v20 = -float32(v16.field_4)
+						v20 = -v16.field_4
 					}
 					v11 = 0.0
 				} else {
@@ -623,13 +628,12 @@ func sub_550F80(a1 *float32, a2 int32) {
 					}
 					v20 = 0.0
 				}
-				v12 := math.Float32frombits(uint32(dword_587000_292488))
-				v13 := v11 * float64(v12)
-				v14 := math.Float32frombits(uint32(dword_587000_292488))
-				v15 := float64(v20 * v14)
-				v19 = float32((v13 - v15) * 0.70710677)
-				v20 = float32((v15 + v13) * 0.70710677)
-				sub_548600((*nox_object_t)(p1), float32(v19), float32(v20))
+				v12 := float64(math.Float32frombits(uint32(dword_587000_292488)))
+				v13 := fpu.Mul(v11, v12)
+				v15 := fpu.Mul(float64(v20), v12)
+				v19 = fpu.F32(fpu.Mul(fpu.Sub(v13, v15), c707))
+				v20 = fpu.F32(fpu.Mul(fpu.Add(v15, v13), c707))
+				sub_548600((*nox_object_t)(p1), v19, v20)
 			}
 		}
 		if uint32(obj1.ObjFlags)&0x8000000 != 0 {

@@ -109,6 +109,26 @@ func tileRowSpan(row int) (start, size int) {
 	return 46 - 2*k, 2 * (2*k + 1)
 }
 
+func (buf tilePixels) clearMissingTiles(flags byte, start, pitch int) {
+	if len(buf) == 0 {
+		return
+	}
+	for row := 0; row < 46; row++ {
+		off, n := tileRowSpan(row)
+		if flags&1 == 0 {
+			a, b := buf.spans(start+23*2+off, n)
+			clear(a)
+			clear(b)
+		}
+		if flags&2 == 0 {
+			a, b := buf.spans(start+23*pitch+off, n)
+			clear(a)
+			clear(b)
+		}
+		start += pitch
+	}
+}
+
 func fillTileBytes(b []byte, color uint32) {
 	for len(b) >= 4 {
 		binary.LittleEndian.PutUint32(b, color)
